@@ -261,7 +261,7 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     setup_style()
     if english:
         labels = ["Aging", "Catalytic", "Battery"]
-        t_a, t_b = "Journal share", "Journal-set overlap"
+        t_a, t_b = "Journal share", "Journal overlap"
         xlab_b = ""
         ylab_a = ""
         series_names = ["Jaccard (all)", "Cosine (all)", "Jaccard (excl. PDS)", "Cosine (excl. PDS)"]

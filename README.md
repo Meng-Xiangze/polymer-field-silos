@@ -25,13 +25,13 @@ Papers in the three samples are **completely disjoint**. PI overlap is **~1%**. 
 
 ## 图 / Figures
 
-主图为中文标签；同目录提供英文对照 `*_en.png` / `*_en.pdf`。图中不含总标题、脚注或数字 KPI 栏；方法细节见本说明。
+主图为英文出版级矢量图（`*_en.svg`）；同目录保留中文对照版。图中不含总标题、脚注或数字 KPI 栏；方法细节见本说明。
 
-Main figures use concise Chinese labels; English twins are saved as `*_en.png` / `*_en.pdf`. Figures have no overall title, footnote, or numeric callout column.
+Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twins are also retained. Figures have no overall title, footnote, or numeric callout column.
 
 ### 图 1　作者交叉与互引 / Author overlap and directed citation
 
-![overlap_summary](overlap_summary.svg)
+![overlap_summary](overlap_summary_en.svg)
 
 **图 1.** 2020–2026 年三个领域抽样中的作者与互引交叉。(a) 通讯/末位作者（PI）Venn；(b) 全部作者 Venn；(c) 论文样本 Venn（三组完全不相交）；(d) **有向**互引率（行引用列，单位 %；对角线为样本内自引覆盖率）。样本：老化 400、催化 309、电池 264。PI = 论文标注的通讯作者，若无则取末位作者。互引只相对本三组样本计算，绝对百分比偏低，相对差异更有解释力。
 
@@ -39,7 +39,7 @@ Main figures use concise Chinese labels; English twins are saved as `*_en.png` /
 
 ### 图 2　方法与研究对象 / Methods and research objects
 
-![method_object_overlap](method_object_overlap.svg)
+![method_object_overlap](method_object_overlap_en.svg)
 
 **图 2.** 题名+摘要中的方法与研究对象出现率，及其与 PI/互引交叉的对比。(a) 成对方法余弦、对象余弦、PI 重合率（占较小集合）、互引率（双向平均）；(b) 实验/计算方法出现率（%）；(c) 聚合物家族与物化要素出现率（%）。分母为**有非空摘要**的论文（老化 170/400 = 42.5%，催化 172/309 = 55.7%，电池 184/264 = 69.7%）。条目在某领域“出现”的规则：该领域摘要子集中出现率 ≥ 5% 或篇数 ≥ 3。正则词典见 `results/taxonomies.json`。OpenAlex 的 topics/concepts/keywords 未包含在原始缓存中，故未使用。
 
@@ -47,7 +47,7 @@ Main figures use concise Chinese labels; English twins are saved as `*_en.png` /
 
 ### 图 3　期刊分布与重合 / Journal distribution and overlap
 
-![journal_overlap](journal_overlap.svg)
+![journal_overlap](journal_overlap_en.svg)
 
 **图 3.** 期刊份额与期刊集合重合。(a) 各领域 Top-8 期刊的并集，格子为占该领域样本的百分比（· 表示 < 1%）；第一行 PDS = *Polymer Degradation and Stability*。(b) 成对 Jaccard 与分布余弦，分别在“全部期刊”和“剔除 PDS”两种口径下。PDS 占老化样本 137/400（34.2%）、催化样本 85/309（27.5%）、电池样本 0 篇。老化样本把 PDS 2020–2026 全文作为种子源之一，因此计入 PDS 会显著抬高老化–催化的分布余弦（0.91 → 剔除后 0.28）；集合 Jaccard 变化很小（0.182 → 0.178），因为 PDS 只是一套期刊里的一本。
 
