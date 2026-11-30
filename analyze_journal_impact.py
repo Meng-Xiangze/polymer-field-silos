@@ -718,10 +718,14 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     fig = plt.figure(figsize=(7.2, 3.70), dpi=300)
     fig.patch.set_facecolor("white")
     y0, h = 0.16, 0.70
-    ax_a = fig.add_axes([0.085, y0, 0.50, h])
+    gap = 0.025
+    h_top = 0.14
+    h_bot = h - h_top - gap
+    ax_bot = fig.add_axes([0.085, y0, 0.50, h_bot])
+    ax_top = fig.add_axes([0.085, y0 + h_bot + gap, 0.50, h_top], sharex=ax_bot)
     ax_b = fig.add_axes([0.66, y0, 0.25, h])
 
-    # --- panel a ---
+    # --- panel a (broken y-axis: 0-32 linear main + 36-72 outlier top) ---
     series = [
         ("aging", "all", POS["aging_all"], True),
         ("aging", "excl_pds", POS["aging_excl"], False),
@@ -729,67 +733,67 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         ("catalytic", "excl_pds", POS["catalytic_excl"], False),
         ("battery", "all", POS["battery_all"], True),
     ]
-    for field, scope, x, filled in series:
-        _raincloud(ax_a, x, oa[field][scope], FIELD_COLORS[field], rng, filled=filled)
+    for ax in (ax_bot, ax_top):
+        rng_i = np.random.default_rng(42)
+        for field, scope, x, filled in series:
+            _raincloud(ax, x, oa[field][scope], FIELD_COLORS[field], rng_i, filled=filled)
+        ax.set_xlim(-0.40, 3.40)
+        ax.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        thin_spines(ax)
 
-    # Mann–Whitney brackets on the three "all papers" distributions
+    ax_bot.set_ylim(0, 32)
+    ax_bot.set_yticks([0, 5, 10, 15, 20, 25, 30])
+    ax_top.set_ylim(36, 72)
+    ax_top.set_yticks([40, 60])
+    ax_top.spines["bottom"].set_visible(False)
+    ax_top.tick_params(axis="x", bottom=False, labelbottom=False)
+
+    # Axis break slashes
+    d_brk = 0.012
+    brk_kw = dict(transform=ax_top.transAxes, color="#444444", clip_on=False, lw=0.7)
+    ax_top.plot((-d_brk, +d_brk), (-0.06, +0.06), **brk_kw)
+    brk_kw.update(transform=ax_bot.transAxes)
+    ax_bot.plot((-d_brk, +d_brk), (1 - 0.018, 1 + 0.018), **brk_kw)
+
+    # Reference lines (PDS = 8.71 and tier >=15) with non-overlapping left labels
+    pds_lab = "PDS (8.7)" if english else "PDS (8.7)"
+    t15_lab = "tier ≥15" if english else "≥15 档"
+    ax_bot.axhline(8.71, color="#666666", lw=0.7, ls="--", zorder=1.5)
+    ax_bot.text(1.02, 8.71 + 0.45, pds_lab, ha="center", va="bottom", fontsize=5.6, color="#555555", bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.85), zorder=4)
+    ax_bot.axhline(15.0, color=OKABE["vermillion"], lw=0.7, ls=":", alpha=0.85, zorder=1.5)
+    ax_bot.text(-0.36, 15.0 + 0.35, t15_lab, ha="left", va="bottom", fontsize=5.6, color=OKABE["vermillion"])
+
+    # Pairwise significance brackets on top panel
     mw = summary["openalex_2yr"]["mannwhitney_all"]
-    ymax_data = max(float(np.max(oa[f]["all"])) for f in FIELD_ORDER)
-    # Leave a clear slot above the highest outlier for the significance brackets.
-    y_top = max(64.0, ymax_data + 10.0)
-    ax_a.set_ylim(0, y_top)
-    _bracket(
-        ax_a,
-        POS["aging_all"],
-        POS["catalytic_all"],
-        ymax_data + 4.6,
-        stars(mw["aging|catalytic"]["p"]),
-    )
-    _bracket(
-        ax_a,
-        POS["catalytic_all"],
-        POS["battery_all"],
-        ymax_data + 4.6,
-        stars(mw["catalytic|battery"]["p"]),
-    )
-    _bracket(
-        ax_a,
-        POS["aging_all"],
-        POS["battery_all"],
-        ymax_data + 8.4,
-        stars(mw["aging|battery"]["p"]),
-    )
+    _bracket(ax_top, POS["aging_all"], POS["catalytic_all"], 61.5, stars(mw["aging|catalytic"]["p"]), dh=2.2)
+    _bracket(ax_top, POS["catalytic_all"], POS["battery_all"], 61.5, stars(mw["catalytic|battery"]["p"]), dh=2.2)
+    _bracket(ax_top, POS["aging_all"], POS["battery_all"], 68.5, stars(mw["aging|battery"]["p"]), dh=2.2)
 
-    # two-level x labels
-    ax_a.set_xticks(
+    ax_bot.set_xticks(
         [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
     )
-    ax_a.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
-    ax_a.tick_params(axis="x", length=0, pad=2)
-    ymin, ymax = ax_a.get_ylim()
+    ax_bot.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
+    ax_bot.tick_params(axis="x", length=0, pad=2)
     for field, xmid in GROUP_MID.items():
-        ax_a.text(
+        ax_bot.text(
             xmid,
-            -0.11 * (ymax - ymin),
+            -0.145,
             field_labs[field],
             ha="center",
             va="top",
             fontsize=7.5,
             color="#1a1a1a",
+            transform=ax_bot.get_xaxis_transform(),
             clip_on=False,
         )
-    ax_a.set_ylabel(ylab_a, fontsize=8)
-    ax_a.set_xlim(-0.40, 3.40)
-    ax_a.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
-    ax_a.set_axisbelow(True)
-    thin_spines(ax_a)
-    # small legend for filled vs hatched
+    fig.text(0.022, y0 + h / 2.0, ylab_a, va="center", rotation="vertical", fontsize=8)
     handles = [
         Patch(facecolor="#666666", edgecolor="#666666", label=legend_all, alpha=0.9),
         Patch(facecolor="white", edgecolor="#666666", hatch="///", label=legend_excl),
     ]
-    ax_a.legend(handles=handles, loc="upper left", fontsize=6.5, frameon=False, handlelength=1.2)
-    panel_label(ax_a, "a", t_a, x=-0.14, y=1.06)
+    ax_bot.legend(handles=handles, loc="upper left", fontsize=6.3, frameon=False, handlelength=1.2)
+    panel_label(ax_top, "a", t_a, x=-0.14, y=1.30)
 
     # --- panel b: stacked bars of impact tiers ---
     tier_colors = {
