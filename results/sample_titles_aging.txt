@@ -1,0 +1,31 @@
+# 传统高分子老化与降解 / Traditional polymer aging & degradation
+# n=400
+
+## Top 10 by OpenAlex cited_by_count
+[ 683 | 2020] Determination of the carbonyl index of polyethylene and polypropylene using specified area under band methodology with ATR-FTIR spectroscopy
+[ 360 | 2021] Aging effects on low- and high-density polyethylene, polypropylene and polystyrene under UV irradiation: An insight into decomposition mechanism by Py-GC/MS for microplastic analysis
+[ 322 | 2020] UV degradation of natural and synthetic microfibers causes fragmentation and release of polymer degradation products and chemical additives
+[ 314 | 2020] Polyethylene terephthalate degradation under natural and accelerated weathering conditions
+[ 312 | 2022] Dissolved Organic Matter Promotes the Aging Process of Polystyrene Microplastics under Dark and Ultraviolet Light Conditions: The Crucial Role of Reactive Oxygen Species
+[ 278 | 2020] Changes during the weathering of polyolefins
+[ 264 | 2024] Recent advances in oxidative degradation of plastics
+[ 249 | 2021] Reconstructing the Environmental Degradation of Polystyrene by Accelerated Weathering
+[ 214 | 2020] Degradation Behavior of Polypropylene during Reprocessing and Its Biocomposites: Thermal and Oxidative Degradation Kinetics
+[ 200 | 2023] Characterization Techniques of Polymer Aging: From Beginning to End
+
+## Random 15 from the remaining sample (seed=42)
+[  14 | 2021] Thermal-Oxidative Membranes Based on Block Hydroxyl Polyimide for H2 Separation
+[  55 | 2022] A mild and efficient oxidative degradation system of epoxy thermosets: full recovery and degradation mechanism
+[ 115 | 2023] Recent progress in the accelerated aging and lifetime prediction of elastomers : A review
+[  12 | 2025] Thermo-Oxidative Aging Effects on Hyperelastic Behavior of EPDM Rubber: A Constitutive Modeling Approach
+[  33 | 2024] Comparison of the performances and aging mechanisms of XLPE and EVA insulation during their thermal oxidative aging
+[  35 | 2024] Functionalized lignin nanoparticles assembled with MXene reinforced polypropylene with favorable UV-aging resistance, electromagnetic shielding effects and superior fire-safety
+[  36 | 2020] Effect of additives on the thermal and thermo-oxidative stability of poly(ethylene furanoate) biobased polyester
+[  49 | 2024] Exploring the interplay between thermo-oxidative degradation and asphalt aging in thermoplastic polyurethane-modified asphalt: Mechanisms, properties, and performance evolution
+[  12 | 2024] Thermo-oxidative degradation behavior of vulcanized butadiene rubber under thermal recycling conditions
+[  58 | 2022] Evaluation of the aging coefficient and the aging lifetime of carbon black-filled styrene-isoprene-butadiene rubber after thermal-oxidative aging
+[  13 | 2022] Oxidative Degradation of Thermosets Based on Thioketal Cleavable Linkages in Aqueous Environment
+[  17 | 2021] Effects of resin/curing agent stoichiometry and coalescence of emulsion particles on the properties of waterborne epoxy coatings upon accelerated weathering
+[  67 | 2020] Tribological behaviour of acrylonitrile-butadiene rubber under thermal oxidation ageing
+[  16 | 2025] Polyimide gas separation membrane with an ultrahigh molecule sieving ability by interchain hydrogen-bonding and thermo-oxidative cross-linking networks
+[  22 | 2023] Time-dependant degradation of highly cross-linked epoxy due to hygrothermal ageing at three different temperatures

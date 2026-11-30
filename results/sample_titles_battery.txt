@@ -1,0 +1,31 @@
+# 聚合物电池老化 / Polymer battery aging / degradation
+# n=264
+
+## Top 10 by OpenAlex cited_by_count
+[ 635 | 2022] Filler‐Integrated Composite Polymer Electrolyte for Solid‐State Lithium Batteries
+[ 552 | 2020] Deep‐Eutectic‐Solvent‐Based Self‐Healing Polymer Electrolyte for Safe and Long‐Life Lithium‐Metal Batteries
+[ 534 | 2020] Recent Advances in Polymer Electrolytes for Zinc Ion Batteries: Mechanisms, Properties, and Perspectives
+[ 512 | 2023] A reflection on polymer electrolytes for solid-state lithium metal batteries
+[ 484 | 2023] The Critical Role of Fillers in Composite Polymer Electrolytes for Lithium Battery
+[ 457 | 2021] 10 μm‐Thick High‐Strength Solid Polymer Electrolytes with Excellent Interface Compatibility for Flexible All‐Solid‐State Lithium‐Metal Batteries
+[ 452 | 2024] Single-phase local-high-concentration solid polymer electrolytes for lithium-metal batteries
+[ 438 | 2020] Reviewing the current status and development of polymer electrolytes for solid-state lithium batteries
+[ 434 | 2021] Polymer electrolytes and interfaces in solid-state lithium metal batteries
+[ 422 | 2021] Single‐Ion Conducting Polymer Electrolytes for Solid‐State Lithium–Metal Batteries: Design, Performance, and Challenges
+
+## Random 15 from the remaining sample (seed=42)
+[  90 | 2022] Enhancing Li ion transfer efficacy in PEO-based solid polymer electrolytes to promote cycling stability of Li-metal batteries
+[ 218 | 2020] Asymmetric Polymer Electrolyte Constructed by Metal–Organic Framework for Solid‐State, Dendrite‐Free Lithium Metal Battery
+[ 370 | 2024] Gel polymer electrolytes for rechargeable batteries toward wide-temperature applications
+[  83 | 2021] Low-Cost Gel Polymer Electrolyte for High-Performance Aluminum-Ion Batteries
+[ 139 | 2020] Effective Optimization of High Voltage Solid‐State Lithium Batteries by Using Poly(ethylene oxide)‐Based Polymer Electrolyte with Semi‐Interpenetrating Network
+[ 143 | 2020] Flexible, Self-Healing, and Fire-Resistant Polymer Electrolytes Fabricated via Photopolymerization for All-Solid-State Lithium Metal Batteries
+[ 152 | 2020] Stabilizing and understanding the interface between nickel-rich cathode and PEO-based electrolyte by lithium niobium oxide coating for high-performance all-solid-state batteries
+[ 195 | 2021] Safe, Flexible, and High-Performing Gel-Polymer Electrolyte for Rechargeable Lithium Metal Batteries
+[  83 | 2020] Facilitating Lithium-Ion Conduction in Gel Polymer Electrolyte by Metal-Organic Frameworks
+[ 226 | 2020] Self-Healing Solid Polymer Electrolyte Facilitated by a Dynamic Cross-Linked Polymer Matrix for Lithium-Ion Batteries
+[  87 | 2020] Toward high performance solid‐state lithium‐ion battery with a promising PEO / PPC blend solid polymer electrolyte
+[   3 | 2026] A step-channel gel polymer electrolyte for solid-state sodium batteries
+[  96 | 2024] Deep Eutectic Solvent‐Based Solid Polymer Electrolytes for High‐Voltage and High‐Safety Lithium Metal Batteries
+[ 243 | 2021] Quasi‐Ionic Liquid Enabling Single‐Phase Poly(vinylidene fluoride)‐Based Polymer Electrolytes for Solid‐State LiNi 0.6 Co 0.2 Mn 0.2 O 2 ||Li Batteries with Rigid‐Flexible Coupling Interphase
+[  92 | 2022] Composite polymer electrolytes: progress, challenges, and future outlook for sodium-ion batteries
