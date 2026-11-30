@@ -1,0 +1,928 @@
+#!/usr/bin/env python3
+"""Unified-year journal impact statistics for the three polymer-field samples.
+
+Primary metric
+--------------
+OpenAlex Sources ``summary_stats.2yr_mean_citedness``. In 2026 this is defined
+as citations received in **2025** by the source's works published in **2023 and
+2024**, divided by the number of those works (OpenAlex documentation, updated
+2026-11-17 / 2026-11-26). The window advances every 1 January, so every journal
+is scored on the same 2-year window. It is a journal-impact-factor-style mean
+citedness; unlike Clarivate JIF the denominator includes every work except peer
+reviews, not only articles and reviews.
+
+Source-level ``counts_by_year.cited_by_count`` cannot reconstruct this window
+(it counts citations received in that year to works of *any* publication year),
+so it is cached for provenance but is not used as an impact factor.
+
+A value of 0.0 is treated as *missing* when the source has no 2023–2024 works
+(the official denominator is empty). Chem Circularity (ISSN 3051-2948) is the
+only such case in this sample.
+
+Secondary metrics (not JIF, not CiteScore)
+------------------------------------------
+SCImago Journal & Country Rank **2025**: SJR and “Citations / Doc. (2years)”.
+These are official SCImago/Scopus-derived indicators, *not* Elsevier CiteScore
+(4-year) and *not* Clarivate Journal Impact Factor, neither of which is
+available here as a complete official public file. Unmatched journals are left
+blank; coverage is reported honestly.
+
+Offline
+-------
+Reads ``results/openalex_sources.json`` and ``results/scimago_2025_matched.csv``.
+No network calls unless invoked with ``--fetch``.
+
+Re-run:
+    /workspace/polymer-overlap/.venv/bin/python analyze_journal_impact.py
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+from scipy.stats import mannwhitneyu
+
+import analyze_overlap as ao
+from journal_style import FIELD_COLORS, OKABE, panel_label, setup_style, thin_spines
+
+ROOT = ao.ROOT
+OUT = ao.OUT
+SNAP = ROOT / "snapshot"
+FIELD_ORDER = ao.FIELD_ORDER
+QUERIES = ao.QUERIES
+PDS_ISSN = "0141-3910"
+PDS_NAME = "Polymer Degradation and Stability"
+OA_CACHE = OUT / "openalex_sources.json"
+SCIMAGO_MATCHED = OUT / "scimago_2025_matched.csv"
+WINDOW_LABEL = "2025 cites to 2023–2024 works"
+OA_METRIC = "openalex_2yr_mean_citedness"
+TIERS = [("<5", 0, 5), ("5–10", 5, 10), ("10–15", 10, 15), ("≥15", 15, None)]
+
+
+def norm_issn(s: str | None) -> str | None:
+    """Normalise an ISSN, restoring leading zeros stripped by some CSV exports."""
+    s = re.sub(r"[^0-9Xx]", "", s or "").upper()
+    if not s:
+        return None
+    if s.endswith("X"):
+        return s[:-1].zfill(7) + "X"
+    if s.isdigit():
+        return s.zfill(8)
+    return s
+
+
+def hyphenate(issn8: str | None) -> str | None:
+    if not issn8 or len(issn8) != 8:
+        return issn8
+    return issn8[:4] + "-" + issn8[4:]
+
+
+def parse_num(s) -> float | None:
+    if s is None or str(s).strip() in ("", "-", "NA", "nan"):
+        return None
+    return float(str(s).strip().replace(",", ".").replace(" ", ""))
+
+
+def works_in_years(source: dict, years: set[int]) -> int:
+    n = 0
+    for row in source.get("counts_by_year") or []:
+        if int(row.get("year") or 0) in years:
+            n += int(row.get("works_count") or 0)
+    return n
+
+
+def oa_2yr_or_missing(source: dict) -> float | None:
+    """Return 2yr_mean_citedness, or None if the 2023–2024 denominator is empty."""
+    ss = source.get("summary_stats") or {}
+    raw = ss.get("2yr_mean_citedness")
+    if raw is None:
+        return None
+    val = float(raw)
+    if val == 0.0 and works_in_years(source, {2023, 2024}) == 0:
+        return None
+    return val
+
+
+def load_papers() -> list[dict]:
+    rows = []
+    for f in FIELD_ORDER:
+        path = SNAP / f"works_{f}.jsonl"
+        if not path.exists():
+            raise FileNotFoundError(f"Missing snapshot: {path}")
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            w = json.loads(line)
+            src = (w.get("primary_location") or {}).get("source") or {}
+            rows.append(
+                {
+                    "field": f,
+                    "openalex_work_id": (w.get("id") or "").rsplit("/", 1)[-1],
+                    "journal": (src.get("display_name") or "").strip() or "(unknown)",
+                    "issn_l": src.get("issn_l"),
+                    "is_pds": src.get("issn_l") == PDS_ISSN,
+                }
+            )
+    return rows
+
+
+def load_oa_sources(fetch: bool = False) -> dict[str, dict]:
+    papers_issns = {p["issn_l"] for p in load_papers() if p["issn_l"]}
+    cache: list[dict] = []
+    if OA_CACHE.exists():
+        cache = json.loads(OA_CACHE.read_text(encoding="utf-8"))
+    by_any: dict[str, dict] = {}
+    for rec in cache:
+        for val in [rec.get("issn_l"), rec.get("_matched_issn_l"), *((rec.get("issn") or []))]:
+            if val:
+                by_any[val] = rec
+    missing = [i for i in papers_issns if i not in by_any]
+    if missing and fetch:
+        fetched = fetch_openalex_sources(sorted(papers_issns))
+        OA_CACHE.write_text(json.dumps(fetched, ensure_ascii=False, indent=2), encoding="utf-8")
+        by_any = {}
+        for rec in fetched:
+            for val in [rec.get("issn_l"), rec.get("_matched_issn_l"), *((rec.get("issn") or []))]:
+                if val:
+                    by_any[val] = rec
+        missing = [i for i in papers_issns if i not in by_any]
+    if missing:
+        raise SystemExit(
+            f"OpenAlex source cache missing {len(missing)} ISSN(s), e.g. {missing[:5]}. "
+            "Rerun with --fetch (requires network)."
+        )
+    return by_any
+
+
+def fetch_openalex_sources(issns: list[str]) -> list[dict]:
+    """List-by-ISSN filter (not search). Used only with --fetch."""
+    import time
+    from urllib.parse import quote
+    import requests
+
+    sess = requests.Session()
+    sess.headers.update(
+        {
+            "User-Agent": "polymer-overlap bibliometric analysis (reproducible sampling study)",
+            "Accept": "application/json",
+        }
+    )
+    cache: dict[str, dict] = {}
+    batch_size = 40
+    for i in range(0, len(issns), batch_size):
+        batch = issns[i : i + batch_size]
+        filt = "issn:" + "|".join(batch)
+        url = (
+            "https://api.openalex.org/sources?filter="
+            + quote(filt, safe=":|,")
+            + "&per-page=50&select=id,display_name,issn_l,issn,summary_stats,counts_by_year,"
+            "works_count,cited_by_count,updated_date,type"
+        )
+        r = sess.get(url, timeout=60)
+        r.raise_for_status()
+        for src in r.json().get("results") or []:
+            cache[src.get("issn_l") or src.get("id")] = src
+        time.sleep(0.2)
+    by_any: dict[str, dict] = {}
+    for rec in cache.values():
+        for val in [rec.get("issn_l"), *((rec.get("issn") or []))]:
+            if val:
+                by_any[val] = rec
+    out = []
+    for issn in issns:
+        rec = by_any.get(issn)
+        if rec:
+            item = dict(rec)
+            item["_matched_issn_l"] = issn
+            out.append(item)
+        else:
+            out.append({"issn_l": issn, "_matched_issn_l": issn, "error": "not found"})
+    return out
+
+
+def build_scimago_matched(raw_path: Path) -> list[dict]:
+    text = raw_path.read_text(encoding="utf-8-sig")
+    rows = list(csv.DictReader(text.splitlines(), delimiter=";"))
+    by_issn: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        for part in re.split(r"[,;]", r.get("Issn") or ""):
+            n = norm_issn(part)
+            if n:
+                by_issn[n].append(r)
+
+    sources = json.loads(OA_CACHE.read_text(encoding="utf-8"))
+    matched = []
+    for s in sources:
+        issn = s.get("_matched_issn_l") or s.get("issn_l")
+        cands = [issn, *((s.get("issn") or []))]
+        hits, seen = [], set()
+        for i in cands:
+            n = norm_issn(i)
+            for rec in by_issn.get(n or "", []):
+                if rec["Sourceid"] not in seen:
+                    seen.add(rec["Sourceid"])
+                    hits.append(rec)
+        if not hits:
+            continue
+        rec = hits[0]
+        matched.append(
+            {
+                "issn_l": issn,
+                "journal": s.get("display_name") or "",
+                "scimago_title": rec.get("Title") or "",
+                "scimago_sourceid": rec.get("Sourceid") or "",
+                "scimago_year": 2025,
+                "scimago_sjr": parse_num(rec.get("SJR")),
+                "scimago_cites_per_doc_2yr": parse_num(rec.get("Citations / Doc. (2years)")),
+                "scimago_sjr_best_quartile": rec.get("SJR Best Quartile") or "",
+                "scimago_h_index": parse_num(rec.get("H index")),
+                "source": (
+                    "SCImago Journal & Country Rank 2025; ISSN leading zeros restored; "
+                    "values verified against scimagojr.com for Nature, Nature Reviews "
+                    "Molecular Cell Biology, and Ca-A Cancer Journal for Clinicians"
+                ),
+            }
+        )
+    return matched
+
+
+def load_scimago() -> dict[str, dict]:
+    if not SCIMAGO_MATCHED.exists():
+        # Build from a local official/mirrored export if the caller provided one.
+        for cand in (
+            Path("/tmp/scimago/scimagojr_2025_ukzn.csv"),
+            ROOT / "data" / "scimagojr_2025.csv",
+        ):
+            if cand.exists() and cand.stat().st_size > 100_000:
+                rows = build_scimago_matched(cand)
+                with SCIMAGO_MATCHED.open("w", newline="", encoding="utf-8") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+                    w.writeheader()
+                    w.writerows(rows)
+                break
+    out: dict[str, dict] = {}
+    if SCIMAGO_MATCHED.exists():
+        with SCIMAGO_MATCHED.open(newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                out[row["issn_l"]] = row
+    return out
+
+
+def describe(vals: np.ndarray) -> dict:
+    if len(vals) == 0:
+        return {
+            "n": 0,
+            "n_with_metric": 0,
+            "coverage_pct": 0.0,
+            "median": None,
+            "q25": None,
+            "q75": None,
+            "iqr": None,
+            "mean": None,
+            "sd": None,
+            "min": None,
+            "max": None,
+            "pct_ge_10": None,
+            "pct_ge_15": None,
+            "tier_pct": {lab: None for lab, *_ in TIERS},
+        }
+    q25 = float(np.percentile(vals, 25))
+    q75 = float(np.percentile(vals, 75))
+    tier_pct = {}
+    for lab, lo, hi in TIERS:
+        if hi is None:
+            tier_pct[lab] = float(np.mean(vals >= lo) * 100.0)
+        else:
+            tier_pct[lab] = float(np.mean((vals >= lo) & (vals < hi)) * 100.0)
+    return {
+        "n": int(len(vals)),
+        "n_with_metric": int(len(vals)),
+        "median": float(np.median(vals)),
+        "q25": q25,
+        "q75": q75,
+        "iqr": q75 - q25,
+        "mean": float(np.mean(vals)),
+        "sd": float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0,
+        "min": float(np.min(vals)),
+        "max": float(np.max(vals)),
+        "pct_ge_10": float(np.mean(vals >= 10) * 100.0),
+        "pct_ge_15": float(np.mean(vals >= 15) * 100.0),
+        "tier_pct": tier_pct,
+    }
+
+
+def mw_u(a: np.ndarray, b: np.ndarray) -> dict:
+    if len(a) == 0 or len(b) == 0:
+        return {"U": None, "p": None, "n1": int(len(a)), "n2": int(len(b))}
+    res = mannwhitneyu(a, b, alternative="two-sided")
+    return {"U": float(res.statistic), "p": float(res.pvalue), "n1": int(len(a)), "n2": int(len(b))}
+
+
+def stars(p: float | None) -> str:
+    if p is None:
+        return ""
+    if p < 0.001:
+        return "***"
+    if p < 0.01:
+        return "**"
+    if p < 0.05:
+        return "*"
+    return "n.s."
+
+
+def paper_values(papers: list[dict], sources: dict, key: str = "oa_2yr") -> dict[str, dict[str, np.ndarray]]:
+    """Return {field: {"all": array, "excl_pds": array}} for a paper-level metric."""
+    buckets = {f: {"all": [], "excl_pds": []} for f in FIELD_ORDER}
+    for p in papers:
+        val = p.get(key)
+        if val is None:
+            continue
+        buckets[p["field"]]["all"].append(val)
+        if not p["is_pds"]:
+            buckets[p["field"]]["excl_pds"].append(val)
+    return {
+        f: {k: np.array(v, dtype=float) for k, v in d.items()} for f, d in buckets.items()
+    }
+
+
+def attach_metrics(papers: list[dict], sources: dict, scimago: dict) -> list[dict]:
+    for p in papers:
+        src = sources.get(p["issn_l"]) if p["issn_l"] else None
+        p["oa_2yr"] = oa_2yr_or_missing(src) if src else None
+        p["oa_h_index"] = (src.get("summary_stats") or {}).get("h_index") if src else None
+        p["oa_i10_index"] = (src.get("summary_stats") or {}).get("i10_index") if src else None
+        p["oa_source_id"] = (src.get("id") or "").rsplit("/", 1)[-1] if src else None
+        p["oa_updated_date"] = src.get("updated_date") if src else None
+        if src and p["oa_2yr"] is None and (src.get("summary_stats") or {}).get("2yr_mean_citedness") == 0.0:
+            p["oa_note"] = "2yr_mean_citedness undefined (no 2023–2024 works)"
+        else:
+            p["oa_note"] = ""
+        sci = scimago.get(p["issn_l"] or "")
+        if sci:
+            p["sjr"] = parse_num(sci.get("scimago_sjr"))
+            p["cites_doc_2yr"] = parse_num(sci.get("scimago_cites_per_doc_2yr"))
+            p["sjr_quartile"] = sci.get("scimago_sjr_best_quartile") or ""
+        else:
+            p["sjr"] = None
+            p["cites_doc_2yr"] = None
+            p["sjr_quartile"] = ""
+    return papers
+
+
+def journal_rows(papers: list[dict], sources: dict, scimago: dict) -> list[dict]:
+    counts = defaultdict(lambda: {f: 0 for f in FIELD_ORDER})
+    names = {}
+    for p in papers:
+        issn = p["issn_l"] or p["journal"]
+        counts[issn][p["field"]] += 1
+        names[issn] = p["journal"]
+    rows = []
+    for issn, cnt in sorted(names.items(), key=lambda kv: (-sum(counts[kv[0]].values()), kv[1])):
+        src = sources.get(issn) if issn else None
+        sci = scimago.get(issn, {})
+        oa_val = oa_2yr_or_missing(src) if src else None
+        raw = (src.get("summary_stats") or {}).get("2yr_mean_citedness") if src else None
+        note = ""
+        if src and oa_val is None and raw == 0.0:
+            note = "2yr_mean_citedness undefined (no 2023–2024 works)"
+        n = counts[issn]
+        rows.append(
+            {
+                "journal": names[issn],
+                "issn_l": issn if issn and re.search(r"\d", issn) else "",
+                "openalex_source_id": (src.get("id") or "").rsplit("/", 1)[-1] if src else "",
+                "openalex_2yr_mean_citedness": "" if oa_val is None else f"{oa_val:.2f}",
+                "openalex_2yr_window": WINDOW_LABEL,
+                "openalex_h_index": (src.get("summary_stats") or {}).get("h_index") if src else "",
+                "openalex_i10_index": (src.get("summary_stats") or {}).get("i10_index") if src else "",
+                "openalex_updated_date": (src.get("updated_date") or "") if src else "",
+                "n_aging": n["aging"],
+                "n_catalytic": n["catalytic"],
+                "n_battery": n["battery"],
+                "n_total": n["aging"] + n["catalytic"] + n["battery"],
+                "is_pds": issn == PDS_ISSN,
+                "scimago_sjr_2025": sci.get("scimago_sjr", ""),
+                "scimago_cites_per_doc_2yr_2025": sci.get("scimago_cites_per_doc_2yr", ""),
+                "scimago_sjr_best_quartile_2025": sci.get("scimago_sjr_best_quartile", ""),
+                "scimago_h_index": sci.get("scimago_h_index", ""),
+                "scimago_title": sci.get("scimago_title", ""),
+                "scimago_sourceid": sci.get("scimago_sourceid", ""),
+                "note": note,
+            }
+        )
+    return rows
+
+
+def coverage_block(papers: list[dict], key: str) -> dict:
+    out = {}
+    for f in [*FIELD_ORDER, "all"]:
+        subset = papers if f == "all" else [p for p in papers if p["field"] == f]
+        n = len(subset)
+        n_ok = sum(1 for p in subset if p.get(key) is not None)
+        out[f] = {"n_papers": n, "n_with_metric": n_ok, "coverage_pct": 100.0 * n_ok / n if n else 0.0}
+    return out
+
+
+def build_summary(papers: list[dict]) -> dict:
+    oa = paper_values(papers, {}, "oa_2yr")
+    sjr = paper_values(papers, {}, "sjr")
+    cites = paper_values(papers, {}, "cites_doc_2yr")
+
+    def pack(bucket, label_scope):
+        block = {}
+        for f in FIELD_ORDER:
+            d = describe(bucket[f][label_scope])
+            d["n_papers_in_scope"] = (
+                sum(1 for p in papers if p["field"] == f and (label_scope == "all" or not p["is_pds"]))
+            )
+            d["coverage_pct"] = (
+                100.0 * d["n"] / d["n_papers_in_scope"] if d["n_papers_in_scope"] else 0.0
+            )
+            block[f] = d
+        return block
+
+    def pairs(bucket, scope):
+        out = {}
+        for i, a in enumerate(FIELD_ORDER):
+            for b in FIELD_ORDER[i + 1 :]:
+                out[f"{a}|{b}"] = mw_u(bucket[a][scope], bucket[b][scope])
+        return out
+
+    return {
+        "metric": {
+            "name": "OpenAlex 2yr_mean_citedness",
+            "window": WINDOW_LABEL,
+            "definition": (
+                "Citations received in 2025 by the source's works published in 2023 and 2024, "
+                "divided by the number of those works. Unified window for every source; "
+                "advances every 1 January. Denominator includes every work except peer reviews "
+                "(unlike Clarivate JIF, which is restricted to articles and reviews)."
+            ),
+            "documentation": "https://help.openalex.org/data/common-attributes/",
+            "clarivate_jif": "not obtained (no complete official public 2024/2025 JCR file)",
+            "elsevier_citescore": "not obtained (no complete official public CiteScore file)",
+            "secondary": (
+                "SCImago Journal & Country Rank 2025: SJR and Citations/Doc. (2years). "
+                "These are not Elsevier CiteScore and not Clarivate JIF."
+            ),
+        },
+        "coverage_openalex_2yr": coverage_block(papers, "oa_2yr"),
+        "coverage_scimago_sjr": coverage_block(papers, "sjr"),
+        "coverage_scimago_cites_doc_2yr": coverage_block(papers, "cites_doc_2yr"),
+        "openalex_2yr": {
+            "all": pack(oa, "all"),
+            "excluding_PDS": pack(oa, "excl_pds"),
+            "mannwhitney_all": pairs(oa, "all"),
+            "mannwhitney_excluding_PDS": pairs(oa, "excl_pds"),
+        },
+        "scimago_cites_per_doc_2yr_2025": {
+            "all": pack(cites, "all"),
+            "excluding_PDS": pack(cites, "excl_pds"),
+            "mannwhitney_all": pairs(cites, "all"),
+            "mannwhitney_excluding_PDS": pairs(cites, "excl_pds"),
+        },
+        "scimago_sjr_2025": {
+            "all": pack(sjr, "all"),
+            "excluding_PDS": pack(sjr, "excl_pds"),
+        },
+    }
+
+
+def write_journal_csv(rows: list[dict]) -> None:
+    path = OUT / "journal_impact_by_journal.csv"
+    fields = list(rows[0].keys())
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Wrote {path}", flush=True)
+
+
+def write_summary_csv(summary: dict) -> None:
+    path = OUT / "journal_impact_summary.csv"
+    fields = [
+        "metric",
+        "scope",
+        "field",
+        "n_papers_in_scope",
+        "n_with_metric",
+        "coverage_pct",
+        "median",
+        "q25",
+        "q75",
+        "iqr",
+        "mean",
+        "sd",
+        "min",
+        "max",
+        "pct_ge_10",
+        "pct_ge_15",
+        "pct_lt_5",
+        "pct_5_10",
+        "pct_10_15",
+        "mw_vs_aging_U",
+        "mw_vs_aging_p",
+        "mw_vs_catalytic_U",
+        "mw_vs_catalytic_p",
+        "mw_vs_battery_U",
+        "mw_vs_battery_p",
+    ]
+    metric_map = [
+        ("openalex_2yr_mean_citedness", summary["openalex_2yr"]),
+        ("scimago_2025_cites_per_doc_2yr", summary["scimago_cites_per_doc_2yr_2025"]),
+        ("scimago_2025_sjr", summary["scimago_sjr_2025"]),
+    ]
+    rows = []
+    for metric_name, block in metric_map:
+        for scope, scope_key, mw_key in (
+            ("all", "all", "mannwhitney_all"),
+            ("excluding_PDS", "excluding_PDS", "mannwhitney_excluding_PDS"),
+        ):
+            mw = block.get(mw_key) or {}
+            for f in FIELD_ORDER:
+                d = block[scope_key][f]
+                rec = {
+                    "metric": metric_name,
+                    "scope": scope,
+                    "field": f,
+                    "n_papers_in_scope": d["n_papers_in_scope"],
+                    "n_with_metric": d["n"],
+                    "coverage_pct": f"{d['coverage_pct']:.4f}",
+                    "median": _fmt(d["median"]),
+                    "q25": _fmt(d["q25"]),
+                    "q75": _fmt(d["q75"]),
+                    "iqr": _fmt(d["iqr"]),
+                    "mean": _fmt(d["mean"]),
+                    "sd": _fmt(d["sd"]),
+                    "min": _fmt(d["min"]),
+                    "max": _fmt(d["max"]),
+                    "pct_ge_10": _fmt(d["pct_ge_10"]),
+                    "pct_ge_15": _fmt(d["pct_ge_15"]),
+                    "pct_lt_5": _fmt((d.get("tier_pct") or {}).get("<5")),
+                    "pct_5_10": _fmt((d.get("tier_pct") or {}).get("5–10")),
+                    "pct_10_15": _fmt((d.get("tier_pct") or {}).get("10–15")),
+                    "mw_vs_aging_U": "",
+                    "mw_vs_aging_p": "",
+                    "mw_vs_catalytic_U": "",
+                    "mw_vs_catalytic_p": "",
+                    "mw_vs_battery_U": "",
+                    "mw_vs_battery_p": "",
+                }
+                for a, b in [("aging", "catalytic"), ("aging", "battery"), ("catalytic", "battery")]:
+                    key = f"{a}|{b}"
+                    if key not in mw:
+                        continue
+                    if f not in (a, b):
+                        continue
+                    other = b if f == a else a
+                    rec[f"mw_vs_{other}_U"] = _fmt(mw[key]["U"], 4)
+                    rec[f"mw_vs_{other}_p"] = _p(mw[key]["p"])
+                rows.append(rec)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Wrote {path}", flush=True)
+
+
+def _fmt(v, nd=4) -> str:
+    if v is None:
+        return ""
+    return f"{float(v):.{nd}f}"
+
+
+def _p(v) -> str:
+    if v is None:
+        return ""
+    return f"{float(v):.6e}"
+
+
+def update_summary_json(block: dict) -> None:
+    path = OUT / "summary.json"
+    summary = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    summary["journal_impact"] = block
+    path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Updated {path}  [journal_impact]", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Figure 4
+# ---------------------------------------------------------------------------
+
+# Positions: Aging all/excl, Catalytic all/excl, Battery (no PDS in sample)
+POS = {
+    "aging_all": 0.00,
+    "aging_excl": 0.55,
+    "catalytic_all": 1.50,
+    "catalytic_excl": 2.05,
+    "battery_all": 3.00,
+}
+GROUP_MID = {"aging": 0.275, "catalytic": 1.775, "battery": 3.00}
+
+
+def _raincloud(ax, x, vals, color, rng, filled: bool = True, width: float = 0.36):
+    if len(vals) == 0:
+        return
+    # Violin on the Tukey core only, so a single high-IF paper does not
+    # stretch a long KDE spike and overstate the upper tail.
+    q1, q3 = np.percentile(vals, [25, 75])
+    iqr = q3 - q1
+    lo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+    core = vals[(vals >= lo) & (vals <= hi)]
+    if len(core) < 4:
+        core = vals
+    parts = ax.violinplot(
+        [core],
+        positions=[x],
+        widths=width,
+        showmeans=False,
+        showmedians=False,
+        showextrema=False,
+    )
+    for body in parts["bodies"]:
+        body.set_facecolor(color)
+        body.set_edgecolor(color)
+        body.set_alpha(0.28 if filled else 0.16)
+        body.set_linewidth(0.5)
+    jitter = rng.uniform(-width * 0.18, width * 0.18, size=len(vals))
+    ax.scatter(
+        np.full(len(vals), x) + jitter,
+        vals,
+        s=5,
+        color=color,
+        alpha=0.28,
+        linewidths=0,
+        zorder=2,
+        rasterized=True,
+    )
+    bp = ax.boxplot(
+        [vals],
+        positions=[x],
+        widths=width * 0.32,
+        showfliers=False,
+        patch_artist=True,
+        medianprops={"color": "#1a1a1a", "linewidth": 1.0},
+        whiskerprops={"color": "#333333", "linewidth": 0.6},
+        capprops={"color": "#333333", "linewidth": 0.6},
+        boxprops={
+            "facecolor": color if filled else "white",
+            "edgecolor": color,
+            "linewidth": 0.8,
+            "alpha": 0.95,
+        },
+        zorder=3,
+    )
+    # median marker already in boxplot; add a white edge on unfilled boxes
+    if not filled:
+        for box in bp["boxes"]:
+            box.set_hatch("///")
+            box.set_alpha(1.0)
+
+
+def _bracket(ax, x1, x2, y, text, dh=0.7):
+    ax.plot([x1, x1, x2, x2], [y - dh, y, y, y - dh], color="#333333", lw=0.6, clip_on=False)
+    ax.text((x1 + x2) / 2.0, y + 0.15, text, ha="center", va="bottom", fontsize=6.5, color="#1a1a1a")
+
+
+def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool = True) -> None:
+    setup_style()
+    oa = paper_values(papers, {}, "oa_2yr")
+    if english:
+        t_a = "Journal 2-year impact"
+        t_b = "Share by impact tier"
+        ylab_a = "OpenAlex 2-year mean citedness"
+        ylab_b = "% of papers"
+        field_labs = {"aging": "Aging", "catalytic": "Catalytic", "battery": "Battery"}
+        all_lab, excl_lab = "all", "excl."
+        tier_labs = ["<5", "5–10", "10–15", "≥15"]
+        legend_all, legend_excl = "all papers", "excl. PDS"
+    else:
+        t_a = "期刊两年影响"
+        t_b = "影响分层占比"
+        ylab_a = "OpenAlex 两年篇均被引"
+        ylab_b = "论文占比 %"
+        field_labs = {k: QUERIES[k]["short_zh"] for k in FIELD_ORDER}
+        all_lab, excl_lab = "全部", "除 PDS"
+        tier_labs = ["<5", "5–10", "10–15", "≥15"]
+        legend_all, legend_excl = "全部论文", "除 PDS"
+
+    rng = np.random.default_rng(42)
+    fig = plt.figure(figsize=(7.2, 3.70), dpi=300)
+    fig.patch.set_facecolor("white")
+    y0, h = 0.16, 0.70
+    ax_a = fig.add_axes([0.085, y0, 0.50, h])
+    ax_b = fig.add_axes([0.66, y0, 0.25, h])
+
+    # --- panel a ---
+    series = [
+        ("aging", "all", POS["aging_all"], True),
+        ("aging", "excl_pds", POS["aging_excl"], False),
+        ("catalytic", "all", POS["catalytic_all"], True),
+        ("catalytic", "excl_pds", POS["catalytic_excl"], False),
+        ("battery", "all", POS["battery_all"], True),
+    ]
+    for field, scope, x, filled in series:
+        _raincloud(ax_a, x, oa[field][scope], FIELD_COLORS[field], rng, filled=filled)
+
+    # Mann–Whitney brackets on the three "all papers" distributions
+    mw = summary["openalex_2yr"]["mannwhitney_all"]
+    ymax_data = max(float(np.max(oa[f]["all"])) for f in FIELD_ORDER)
+    # Leave a clear slot above the highest outlier for the significance brackets.
+    y_top = max(64.0, ymax_data + 10.0)
+    ax_a.set_ylim(0, y_top)
+    _bracket(
+        ax_a,
+        POS["aging_all"],
+        POS["catalytic_all"],
+        ymax_data + 4.6,
+        stars(mw["aging|catalytic"]["p"]),
+    )
+    _bracket(
+        ax_a,
+        POS["catalytic_all"],
+        POS["battery_all"],
+        ymax_data + 4.6,
+        stars(mw["catalytic|battery"]["p"]),
+    )
+    _bracket(
+        ax_a,
+        POS["aging_all"],
+        POS["battery_all"],
+        ymax_data + 8.4,
+        stars(mw["aging|battery"]["p"]),
+    )
+
+    # two-level x labels
+    ax_a.set_xticks(
+        [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
+    )
+    ax_a.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
+    ax_a.tick_params(axis="x", length=0, pad=2)
+    ymin, ymax = ax_a.get_ylim()
+    for field, xmid in GROUP_MID.items():
+        ax_a.text(
+            xmid,
+            -0.11 * (ymax - ymin),
+            field_labs[field],
+            ha="center",
+            va="top",
+            fontsize=7.5,
+            color="#1a1a1a",
+            clip_on=False,
+        )
+    ax_a.set_ylabel(ylab_a, fontsize=8)
+    ax_a.set_xlim(-0.40, 3.40)
+    ax_a.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
+    ax_a.set_axisbelow(True)
+    thin_spines(ax_a)
+    # small legend for filled vs hatched
+    handles = [
+        Patch(facecolor="#666666", edgecolor="#666666", label=legend_all, alpha=0.9),
+        Patch(facecolor="white", edgecolor="#666666", hatch="///", label=legend_excl),
+    ]
+    ax_a.legend(handles=handles, loc="upper left", fontsize=6.5, frameon=False, handlelength=1.2)
+    panel_label(ax_a, "a", t_a, x=-0.14, y=1.06)
+
+    # --- panel b: stacked bars of impact tiers ---
+    tier_colors = {
+        "<5": "#D9D9D9",
+        "5–10": OKABE["sky"],
+        "10–15": OKABE["orange"],
+        "≥15": OKABE["vermillion"],
+    }
+    bar_specs = [
+        ("aging", "all", POS["aging_all"]),
+        ("aging", "excl_pds", POS["aging_excl"]),
+        ("catalytic", "all", POS["catalytic_all"]),
+        ("catalytic", "excl_pds", POS["catalytic_excl"]),
+        ("battery", "all", POS["battery_all"]),
+    ]
+    width = 0.36
+    for field, scope, x in bar_specs:
+        d = describe(oa[field][scope])
+        bottom = 0.0
+        for lab, *_ in TIERS:
+            hgt = d["tier_pct"][lab]
+            ax_b.bar(
+                x,
+                hgt,
+                width=width,
+                bottom=bottom,
+                color=tier_colors[lab],
+                edgecolor="white",
+                linewidth=0.4,
+                zorder=2,
+            )
+            if lab == "≥15" and hgt >= 0.5:
+                if hgt >= 10:
+                    ax_b.text(
+                        x, bottom + hgt / 2.0, f"{hgt:.0f}",
+                        ha="center", va="center", fontsize=6.5, color="white", zorder=3,
+                    )
+                else:
+                    # Tiny high-impact sliver: sit just inside the top of the bar.
+                    ax_b.text(
+                        x, 97.2, f"{hgt:.0f}",
+                        ha="center", va="top", fontsize=6, color="#1a1a1a", zorder=3,
+                    )
+            bottom += hgt
+
+    ax_b.set_xticks(
+        [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
+    )
+    ax_b.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
+    ax_b.tick_params(axis="x", length=0, pad=2)
+    for field, xmid in GROUP_MID.items():
+        ax_b.text(
+            xmid,
+            -0.11 * 100,
+            field_labs[field],
+            ha="center",
+            va="top",
+            fontsize=7.5,
+            color="#1a1a1a",
+            clip_on=False,
+        )
+    ax_b.set_ylabel(ylab_b, fontsize=8)
+    ax_b.set_ylim(0, 100)
+    ax_b.set_xlim(-0.40, 3.40)
+    ax_b.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
+    ax_b.set_axisbelow(True)
+    thin_spines(ax_b)
+    ax_b.legend(
+        handles=[Patch(facecolor=tier_colors[lab], edgecolor="none", label=lab) for lab in tier_labs],
+        loc="upper left",
+        fontsize=6.5,
+        frameon=False,
+        handlelength=1.0,
+        bbox_to_anchor=(1.02, 1.0),
+        borderpad=0.2,
+        labelspacing=0.35,
+    )
+    panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
+
+    fig.savefig(out_path, dpi=300, facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
+    plt.close(fig)
+    print(f"Wrote chart: {out_path}", flush=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
+    parser.add_argument("--fetch", action="store_true", help="Fetch OpenAlex source stats if the cache is missing.")
+    args = parser.parse_args(argv)
+
+    papers = load_papers()
+    sources = load_oa_sources(fetch=args.fetch)
+    scimago = load_scimago()
+    papers = attach_metrics(papers, sources, scimago)
+
+    jrows = journal_rows(papers, sources, scimago)
+    write_journal_csv(jrows)
+    summary = build_summary(papers)
+    write_summary_csv(summary)
+    update_summary_json(summary)
+
+    # Console recap (OpenAlex primary)
+    print("\n=== OpenAlex 2yr_mean_citedness  (window: 2025 cites / 2023–2024 works) ===")
+    for scope, key in (("ALL", "all"), ("EXCL PDS", "excluding_PDS")):
+        print(f"  [{scope}]")
+        for f in FIELD_ORDER:
+            d = summary["openalex_2yr"][key][f]
+            print(
+                f"    {f:10s} n={d['n']:3d}/{d['n_papers_in_scope']:3d}  "
+                f"median={d['median']:.2f}  IQR=[{d['q25']:.2f}–{d['q75']:.2f}]  "
+                f"mean={d['mean']:.2f}±{d['sd']:.2f}  "
+                f"≥10={d['pct_ge_10']:.1f}%  ≥15={d['pct_ge_15']:.1f}%"
+            )
+    print("  Mann–Whitney U (all papers):")
+    for k, v in summary["openalex_2yr"]["mannwhitney_all"].items():
+        print(f"    {k}: U={v['U']:.1f}  p={v['p']:.3e}  {stars(v['p'])}")
+    print("  Mann–Whitney U (excl. PDS):")
+    for k, v in summary["openalex_2yr"]["mannwhitney_excluding_PDS"].items():
+        print(f"    {k}: U={v['U']:.1f}  p={v['p']:.3e}  {stars(v['p'])}")
+    print(
+        "  Coverage OpenAlex:",
+        {f: summary["coverage_openalex_2yr"][f] for f in [*FIELD_ORDER, "all"]},
+    )
+    print(
+        "  Coverage SCImago cites/doc:",
+        {f: summary["coverage_scimago_cites_doc_2yr"][f] for f in [*FIELD_ORDER, "all"]},
+    )
+
+    plot_impact(papers, summary, ROOT / "journal_impact.png", english=False)
+    plot_impact(papers, summary, ROOT / "journal_impact_en.png", english=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

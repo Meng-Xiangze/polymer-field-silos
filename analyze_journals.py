@@ -297,8 +297,10 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     fig = plt.figure(figsize=(7.2, 4.35), dpi=300)
     fig.patch.set_facecolor("white")
 
-    ax_a = fig.add_axes([0.27, 0.12, 0.30, 0.76])
-    cax = fig.add_axes([0.578, 0.12, 0.012, 0.76])
+    # Shared vertical band so panels a and b have identical top/bottom edges.
+    y0, h = 0.12, 0.76
+    ax_a = fig.add_axes([0.27, y0, 0.30, h])
+    cax = fig.add_axes([0.578, y0, 0.012, h])
     cmap = LinearSegmentedColormap.from_list("seq", ["#FFFFFF", "#DEEBF7", "#9ECAE1", "#3182BD", "#08519C"])
     im = ax_a.imshow(mat, aspect="auto", cmap=cmap, vmin=0, vmax=max(40, float(mat.max())))
     ax_a.set_xticks(range(3), labels)
@@ -326,10 +328,15 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     cbar.set_label("%", fontsize=7)
     cbar.ax.tick_params(labelsize=6.5, width=0.5, length=2)
     cbar.outline.set_linewidth(0.5)
-    panel_label(ax_a, "a", t_a, x=-1.10, y=1.04)
+    # Align panel a with the left edge of the y-tick labels (not the figure corner).
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    lefts = [lab.get_window_extent(renderer).x0 for lab in ax_a.get_yticklabels() if lab.get_text()]
+    x_a = ax_a.transAxes.inverted().transform((min(lefts), 0))[0] if lefts else 0.0
+    panel_label(ax_a, "a", t_a, x=x_a, y=1.04)
 
     # panel b: grouped bars
-    ax_b = fig.add_axes([0.70, 0.16, 0.26, 0.66])
+    ax_b = fig.add_axes([0.70, y0, 0.26, h])
     pair_keys = ["aging|catalytic", "aging|battery", "catalytic|battery"]
     jacc_all = [all_m["pairwise"][k]["jaccard"] * 100 for k in pair_keys]
     cos_all = [all_m["pairwise"][k]["cosine"] * 100 for k in pair_keys]
@@ -354,11 +361,15 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     ax_b.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
     ax_b.set_axisbelow(True)
     thin_spines(ax_b)
-    ax_b.legend(fontsize=6, loc="upper right", bbox_to_anchor=(1.02, 1.16), frameon=False, handlelength=1.0)
-    panel_label(ax_b, "b", t_b, x=-0.22, y=1.08)
+    # Legend lives inside the axes (space above the shorter bar groups) so it
+    # does not push panel b down and break the shared top edge.
+    ax_b.legend(fontsize=6, loc="upper right", frameon=False, handlelength=1.0, borderpad=0.2)
+    # Same axes-relative header baseline as panel a (axes share y0 and h).
+    panel_label(ax_b, "b", t_b, x=-0.22, y=1.04)
 
     fig.savefig(out_path, dpi=300, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 
