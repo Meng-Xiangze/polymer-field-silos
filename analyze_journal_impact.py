@@ -715,7 +715,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         legend_all, legend_excl = "全部论文", "除 PDS"
 
     rng = np.random.default_rng(42)
-    fig = plt.figure(figsize=(7.2, 3.70), dpi=300)
+    fig = plt.figure(figsize=(7.2, 3.70), dpi=600)
     fig.patch.set_facecolor("white")
     y0, h = 0.16, 0.70
     gap = 0.025
@@ -869,7 +869,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     )
     panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
 
-    fig.savefig(out_path, dpi=300, facecolor="white")
+    fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)

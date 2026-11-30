@@ -432,7 +432,7 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
     meth_cos = [method_metrics[k]["cosine"] for k in pair_keys]
     obj_cos = [object_metrics[k]["cosine"] for k in pair_keys]
 
-    fig = plt.figure(figsize=(7.2, 8.6), dpi=300)
+    fig = plt.figure(figsize=(7.2, 8.6), dpi=600)
     fig.patch.set_facecolor("white")
 
     ax_a = fig.add_axes([0.11, 0.78, 0.84, 0.16])
@@ -522,7 +522,7 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
     cbar.ax.tick_params(labelsize=6.5, width=0.5, length=2)
     cbar.outline.set_linewidth(0.5)
 
-    fig.savefig(out_path, dpi=300, facecolor="white")
+    fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)

@@ -644,7 +644,7 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
         ax.set_axis_off()
         panel_label(ax, letter, title, x=0.02, y=1.06)
 
-    fig = plt.figure(figsize=(7.2, 6.15), dpi=300)
+    fig = plt.figure(figsize=(7.2, 6.15), dpi=600)
     fig.patch.set_facecolor("white")
 
     ax_a = fig.add_axes([0.02, 0.54, 0.44, 0.40])
@@ -689,7 +689,7 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
     cbar.outline.set_linewidth(0.5)
     panel_label(ax_d, "d", t_cite, x=-0.12, y=1.10)
 
-    fig.savefig(out_path, dpi=300, facecolor="white")
+    fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
