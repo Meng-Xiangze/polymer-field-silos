@@ -569,7 +569,100 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
                 ids.add(row["openalex_id"])
         paper_sets.append(ids)
 
+    def _region_counts(sets):
+        A, B, C = (set(s) for s in sets)
+        return {
+            "100": len(A - B - C),
+            "010": len(B - A - C),
+            "001": len(C - A - B),
+            "110": len((A & B) - C),
+            "101": len((A & C) - B),
+            "011": len((B & C) - A),
+            "111": len(A & B & C),
+        }
+
+    def draw_schematic_triple_venn(ax, counts, title, letter):
+        """Equal-radius 3-circle Venn with a clearly visible 3-way region.
+
+        Used when a non-zero triple intersection would collapse to a point
+        under an area-proportional layout (the all-author 3-way count is 1
+        versus exclusive counts of about 1,600-1,900). Region areas are
+        therefore not proportional to counts. Circle radii are equal because
+        the three all-author set sizes are nearly equal.
+        """
+        from matplotlib.patches import Circle
+
+        R = 1.0
+        # Centre-to-centre distance that leaves a distinct central petal
+        # large enough for the count "1" and pairwise lenses large enough
+        # for 28 / 14 / 8, without suggesting that the overlaps are large.
+        d = 1.28 * R
+        ca = np.array([-d / 2.0, d / (2.0 * np.sqrt(3.0))])
+        cb = np.array([d / 2.0, d / (2.0 * np.sqrt(3.0))])
+        cc = np.array([0.0, -d / np.sqrt(3.0)])
+        for center, color in zip((ca, cb, cc), colors):
+            ax.add_patch(
+                Circle(
+                    center,
+                    R,
+                    facecolor=color,
+                    edgecolor="#333333",
+                    linewidth=0.6,
+                    alpha=0.55,
+                    zorder=1,
+                )
+            )
+
+        def away_from_centroid(center, scale):
+            return center + center / np.linalg.norm(center) * scale
+
+        h = float(np.sqrt(max(R**2 - (d / 2.0) ** 2, 0.0)))
+        ab, ac, bc = (ca + cb) / 2.0, (ca + cc) / 2.0, (cb + cc) / 2.0
+        pos = {
+            "100": away_from_centroid(ca, 0.38 * R),
+            "010": away_from_centroid(cb, 0.38 * R),
+            "001": away_from_centroid(cc, 0.38 * R),
+            "110": ab + (ab - cc) / np.linalg.norm(ab - cc) * 0.45 * h,
+            "101": ac + (ac - cb) / np.linalg.norm(ac - cb) * 0.45 * h,
+            "011": bc + (bc - ca) / np.linalg.norm(bc - ca) * 0.45 * h,
+            "111": np.array([0.0, 0.0]),
+        }
+        for sid, xy in pos.items():
+            is_triple = sid == "111"
+            exclusive = sid in ("100", "010", "001")
+            ax.text(
+                xy[0],
+                xy[1],
+                str(counts[sid]),
+                ha="center",
+                va="center",
+                fontsize=8.0 if is_triple else (7.2 if exclusive else 7.0),
+                fontweight="bold" if is_triple else "normal",
+                color="#1a1a1a",
+                zorder=5,
+            )
+        ax.text(ca[0] - 0.15, ca[1] + R + 0.10, labels[0], ha="center", va="bottom", fontsize=7.5)
+        ax.text(cb[0] + 0.15, cb[1] + R + 0.10, labels[1], ha="center", va="bottom", fontsize=7.5)
+        ax.text(cc[0], cc[1] - R - 0.10, labels[2], ha="center", va="top", fontsize=7.5)
+        ax.set_aspect("equal")
+        xs = np.array([ca[0] - R, cb[0] + R])
+        ys = np.array([cc[1] - R, ca[1] + R])
+        xspan = xs[1] - xs[0]
+        yspan = ys[1] - ys[0]
+        ax.set_xlim(xs[0] - 0.12 * xspan, xs[1] + 0.12 * xspan)
+        ax.set_ylim(ys[0] - 0.14 * yspan, ys[1] + 0.22 * yspan)
+        ax.set_axis_off()
+        panel_label(ax, letter, title, x=0.02, y=1.06)
+
     def draw_venn(ax, sets, title, letter):
+        counts = _region_counts(sets)
+        # A non-zero 3-way count of 1 is invisible in an area-proportional
+        # layout against exclusive counts of ~1,700. Draw a true 3-circle
+        # intersection and place the count inside it.
+        if counts["111"] > 0:
+            draw_schematic_triple_venn(ax, counts, title, letter)
+            return
+
         v = venn3(
             subsets=sets,
             set_labels=labels,
@@ -602,7 +695,8 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
             "011": (0.28, -0.14, "left", "angle,angleA=0,angleB=-60,rad=2"),
             "111": (0.26, 0.22, "left", "angle,angleA=0,angleB=55,rad=2"),
         }
-        # If 111 is present (e.g. All authors = 1), shift 110 slightly left so 110 & 111 never collide.
+        # If 111 is present, shift 110 slightly left so 110 and 111 never collide.
+        # (Retained for safety; the 111 > 0 case now uses the schematic layout.)
         lbl_111 = v.get_label_by_id("111")
         has_111 = lbl_111 is not None and lbl_111.get_text().strip() not in ("", "0")
         if has_111:

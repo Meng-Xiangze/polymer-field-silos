@@ -37,9 +37,9 @@ Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twi
 
 ![overlap_summary](overlap_summary_en.svg)
 
-**图 1.** 2020–2026 年三个领域抽样中的作者与互引交叉。(a) 通讯/末位作者（PI）Venn；(b) 全部作者 Venn；(c) 论文样本 Venn（三组完全不相交）；(d) **有向**互引率（行引用列，单位 %；对角线为样本内自引覆盖率）。样本：老化 400、化学回收 309、电池 264。PI = 论文标注的通讯作者，若无则取末位作者。互引只相对本三组样本计算，绝对百分比偏低，相对差异更有解释力。
+**图 1.** 2020–2026 年三个领域抽样中的作者与互引交叉。(a) 通讯/末位作者（PI）Venn；(b) 全部作者 Venn（为使唯一的三领域交叉作者可见，重叠区域经放大绘制，面积不与人数成比例）；(c) 论文样本 Venn（三组完全不相交）；(d) **有向**互引率（行引用列，单位 %；对角线为样本内自引覆盖率）。样本：老化 400、化学回收 309、电池 264。PI = 论文标注的通讯作者，若无则取末位作者。互引只相对本三组样本计算，绝对百分比偏低，相对差异更有解释力。
 
-**Figure 1.** Author and citation overlap in the 2020–2026 samples. (a) PI (corresponding, else last) authors; (b) all authors; (c) papers (disjoint by construction after exclusive assignment); (d) **directed** citation rates (row cites column, %; diagonal = within-sample self-citation coverage). Samples: aging 400, catalytic 309, battery 264. Cross-citation is computed only against these samples, so absolute rates are downward-biased; contrasts are the meaningful quantity.
+**Figure 1.** Author and citation overlap in the 2020–2026 samples. (a) PI (corresponding, else last) authors; (b) all authors (overlap regions are enlarged so that the single three-way author is visible, and region areas are not proportional to counts); (c) papers (disjoint by construction after exclusive assignment); (d) **directed** citation rates (row cites column, %; diagonal = within-sample self-citation coverage). Samples: aging 400, catalytic 309, battery 264. Cross-citation is computed only against these samples, so absolute rates are downward-biased; contrasts are the meaningful quantity.
 
 ### 图 2　方法与研究对象 / Methods and research objects
 
