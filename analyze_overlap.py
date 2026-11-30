@@ -582,13 +582,65 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
             if text is not None:
                 text.set_fontsize(7.5)
                 text.set_fontweight("normal")
-        for text in v.subset_labels or []:
-            if text is not None:
-                # Hide literal zeros so disjoint regions stay visually clean.
-                if text.get_text().strip() == "0":
-                    text.set_text("")
-                else:
-                    text.set_fontsize(7)
+        # Keep main circle counts inside; pull narrow overlap counts out with bent leader lines.
+        callout_ids = ("110", "101", "011", "111")
+        for sid in ("100", "010", "001"):
+            lbl = v.get_label_by_id(sid)
+            if lbl is not None:
+                lbl.set_fontsize(7.2)
+
+        # Compute bounding box of circles to place leader-line callouts cleanly outside.
+        xlim = ax.get_xlim()
+        ylim = ax.get_ylim()
+        xspan = xlim[1] - xlim[0]
+        yspan = ylim[1] - ylim[0]
+
+        callout_offsets = {
+            # (dx_frac, dy_frac, ha, connectionstyle)
+            "110": (0.0, 0.28, "center", "arc3,rad=0.0"),
+            "101": (-0.28, -0.14, "right", "angle,angleA=0,angleB=60,rad=2"),
+            "011": (0.28, -0.14, "left", "angle,angleA=0,angleB=-60,rad=2"),
+            "111": (0.26, 0.22, "left", "angle,angleA=0,angleB=55,rad=2"),
+        }
+        # If 111 is present (e.g. All authors = 1), shift 110 slightly left so 110 & 111 never collide.
+        lbl_111 = v.get_label_by_id("111")
+        has_111 = lbl_111 is not None and lbl_111.get_text().strip() not in ("", "0")
+        if has_111:
+            callout_offsets["110"] = (-0.14, 0.28, "right", "angle,angleA=0,angleB=-75,rad=2")
+            callout_offsets["111"] = (0.14, 0.42, "left", "angle,angleA=0,angleB=75,rad=2")
+
+        for sid in callout_ids:
+            lbl = v.get_label_by_id(sid)
+            if lbl is None:
+                continue
+            val_txt = lbl.get_text().strip()
+            lbl.set_text("")
+            if val_txt in ("", "0"):
+                continue
+            pos = lbl.get_position()
+            dx, dy, ha, conn = callout_offsets[sid]
+            tx = pos[0] + dx * xspan
+            ty = pos[1] + dy * yspan
+            ax.annotate(
+                val_txt,
+                xy=(pos[0], pos[1]),
+                xytext=(tx, ty),
+                ha=ha,
+                va="center",
+                fontsize=7.0,
+                color="#1a1a1a",
+                arrowprops=dict(
+                    arrowstyle="-",
+                    color="#444444",
+                    lw=0.65,
+                    shrinkA=2,
+                    shrinkB=0,
+                    connectionstyle=conn,
+                ),
+            )
+            ax.plot(pos[0], pos[1], marker="o", markersize=1.8, color="#333333", zorder=5)
+        ax.set_xlim(xlim[0] - 0.12 * xspan, xlim[1] + 0.12 * xspan)
+        ax.set_ylim(ylim[0] - 0.08 * yspan, ylim[1] + 0.16 * yspan)
         ax.set_axis_off()
         panel_label(ax, letter, title, x=0.02, y=1.06)
 
