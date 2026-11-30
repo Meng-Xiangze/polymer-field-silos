@@ -1,0 +1,310 @@
+openalex_id,doi,year,cited_by_count,journal,title,n_authors,n_refs
+W3017199550,10.1038/s41578-020-0190-4,2020,1832,Nature Reviews Materials,"Chemical recycling to monomer for an ideal, circular polymer economy",2,173
+W4220770890,10.1038/s41586-021-04350-0,2022,1499,Nature,Critical advances and future opportunities in upcycling commodity polymers,8,105
+W3185856877,10.1038/s41929-021-00648-4,2021,1359,Nature Catalysis,Chemical and biological catalysis for plastics recycling and upcycling,8,192
+W4224988655,10.1038/s41586-022-04599-z,2022,1349,Nature,Machine learning-aided engineering of hydrolases for PET depolymerization,13,38
+W3020178450,10.1002/pol.20190261,2020,987,Journal of Polymer Science,Advances and approaches for chemical recycling of plastic waste,2,89
+W3094505816,10.1126/science.abc5441,2020,933,Science,Polyethylene upcycling to long-chain alkylaromatics by tandem hydrogenolysis/aromatization,9,37
+W2963754836,10.1016/j.jaap.2020.104804,2020,915,Journal of Analytical and Applied Pyrolysis,Pyrolysis of plastic waste: Opportunities and challenges,9,61
+W3194428193,10.1038/s41467-021-25048-x,2021,898,Nature Communications,Electrocatalytic upcycling of polyethylene terephthalate to commodity chemicals and H2 fuel,9,53
+W3133455371,10.1038/s41586-020-03149-9,2021,802,Nature,Closed-loop recycling of polyethylene-like materials,4,30
+W3129319549,10.1016/j.pecs.2020.100901,2021,801,Progress in Energy and Combustion Science,"The chemistry of chemical recycling of solid plastic waste via pyrolysis and gasification: State-of-the-art, challenges, and future directions",10,522
+W3162093860,10.1039/d1gc00887k,2021,773,Green Chemistry,Chemolytic depolymerisation of PET: a review,3,123
+W3176667207,10.1126/science.abg4503,2021,771,Science,Toward polymer upcycling—adding value and tackling circularity,4,38
+W4290805585,10.1038/s41570-022-00411-8,2022,662,Nature Reviews Chemistry,A unified view on catalytic conversion of biomass and waste plastics,4,213
+W3094916216,10.1038/s41929-020-00518-5,2020,660,Nature Catalysis,Microwave-initiated catalytic deconstruction of plastic waste into hydrogen and high-value carbons,13,52
+W4321166932,10.1021/jacs.2c11861,2023,596,Journal of the American Chemical Society,Electrocatalytic Upcycling of Biomass and Plastic Wastes to Biodegradable Polymer Monomers and Hydrogen Fuel at High Current Densities,12,63
+W4206407072,10.1016/j.enconman.2022.115243,2022,595,Energy Conversion and Management,A review on catalytic pyrolysis of plastic wastes to high-value products,10,177
+W3097559636,10.1038/s41929-020-00519-4,2020,590,Nature Catalysis,Catalytic upcycling of high-density polyethylene via a processive mechanism,16,62
+W3044251805,10.1039/d0gc00894j,2020,570,Green Chemistry,Towards closed-loop recycling of multilayer and coloured PET plastic waste by alkaline hydrolysis,7,53
+W3005879126,10.1016/j.wasman.2020.01.038,2020,533,Waste Management,Technologies for chemical recycling of household plastics – A technical review and TRL assessment,2,47
+W4315785366,10.1021/acssuschemeng.2c05497,2023,523,ACS Sustainable Chemistry & Engineering,"Technical, Economic, and Environmental Comparison of Closed-Loop Recycling Technologies for Common Plastics",12,38
+W3194249425,10.1016/j.cej.2021.131928,2021,488,Chemical Engineering Journal,Plastic waste upcycling toward a circular economy,10,120
+W4392023863,10.1021/acs.chemrev.3c00739,2024,484,Chemical Reviews,Depolymerization within a Circular Plastics System,2,337
+W4298006419,10.1126/science.add1088,2022,459,Science,Catalytic deconstruction of waste polyethylene with ethylene to form propylene,12,36
+W3140060519,10.1002/cssc.202100400,2021,458,ChemSusChem,The Chemical Recycling of Polyesters for a Circular Plastics Economy: Challenges and Emerging Opportunities,2,301
+W3009598227,10.1002/anie.201915766,2020,440,Angewandte Chemie International Edition,Photocatalytic Conversion of Waste Plastics into C 2 Fuels under Simulated Natural Environment Conditions,11,29
+W3115815812,10.1039/d0mh01286f,2021,403,Materials Horizons,Catalytic methods for chemical recycling or upcycling of commercial polymers,5,483
+W2998934529,10.1021/acs.macromol.9b02006,2020,401,Macromolecules,Vanillin-Based Epoxy Vitrimer with High Performance and Closed-Loop Recyclability,9,41
+W4220739075,10.1021/jacs.2c01410,2022,398,Journal of the American Chemical Society,Chemical Recycling of Polystyrene to Valuable Chemicals via Selective Acid-Catalyzed Aerobic Oxidation under Visible Light,12,76
+W3088212236,10.1021/acs.est.0c03371,2020,397,Environmental Science & Technology,Detailed Analysis of the Composition of Selected Plastic Packaging Waste Products and Its Implications for Mechanical and Thermochemical Recycling,9,47
+W3166745548,10.1016/j.apmt.2021.101078,2021,394,Applied Materials Today,"Critical review of FDM 3D printing of PLA biocomposites filled with biomass resources, characterization, biodegradability, upcycling and opportunities for biorefineries",13,192
+W3186024751,10.1016/j.xcrp.2021.100514,2021,392,Cell Reports Physical Science,Upcycling and catalytic degradation of plastic wastes,9,186
+W4220720197,10.1021/jacs.2c01411,2022,392,Journal of the American Chemical Society,Chemical Upcycling of Commercial Polystyrene via Catalyst-Controlled Photooxidation,2,38
+W4366401010,10.1038/s41586-023-05845-8,2023,382,Nature,Depolymerization of plastics by means of electrified spatiotemporal heating,19,49
+W3152606041,10.1016/j.ymben.2021.03.011,2021,372,Metabolic Engineering,Towards bio-upcycling of polyethylene terephthalate,15,82
+W4385727467,10.1126/science.adh0993,2023,368,Science,"Chemical upcycling of polyethylene, polypropylene, and mixtures to high-value surfactants",10,90
+W4401631518,10.1021/acs.chemrev.3c00943,2024,368,Chemical Reviews,Catalytic Upcycling of Polyolefins,6,478
+W3118539598,10.3390/polym13020225,2021,361,Polymers,Pyrolysis of Polystyrene Waste: A Review,1,104
+W3111345093,10.1039/d0gc03536j,2021,351,Green Chemistry,Low-energy catalytic methanolysis of poly(ethyleneterephthalate),2,44
+W3162629371,10.1002/cssc.202100652,2021,349,ChemSusChem,Waste to Wealth: Chemical Recycling and Chemical Upcycling of Waste Plastics for a Great Future,4,73
+W3138246647,10.1016/j.cej.2021.129412,2021,346,Chemical Engineering Journal,Catalytic pyrolysis of plastic wastes in a continuous microwave assisted pyrolysis system for fuel production,9,60
+W3181348185,10.1002/adma.202100843,2021,344,Advanced Materials,Upcycling to Sustainably Reuse Plastics,6,197
+W4367599093,10.1038/s41893-023-01118-4,2023,341,Nature Sustainability,Depolymerization of polyesters by a binuclear catalyst for plastic recycling,11,41
+W3128241849,10.1016/j.matt.2021.01.014,2021,339,Matter,Dual closed-loop chemical recycling of synthetic polymers by intrinsically reconfigurable poly(disulfides),6,42
+W4321748779,10.1126/science.ade7485,2023,335,Science,Low-temperature upcycling of polyolefins into liquid alkanes via tandem cracking-alkylation,10,48
+W3021978864,10.3390/suschem1010001,2020,333,Sustainable Chemistry,The Chemical Recycling of PLA: A Review,2,148
+W3162117537,10.1002/cssc.202100868,2021,328,ChemSusChem,Recent Progress in the Chemical Upcycling of Plastic Wastes,3,141
+W4400183597,10.1021/acssuschemeng.4c02551,2024,326,ACS Sustainable Chemistry & Engineering,Plastic Waste Recycling─A Chemical Recycling Perspective,6,159
+W3185866389,10.1021/acssuschemeng.1c03786,2021,318,ACS Sustainable Chemistry & Engineering,Hydrogenolysis of Polypropylene and Mixed Polyolefin Plastic Waste over Ru/C to Produce Liquid Alkanes,4,38
+W3196380521,10.1021/jacsau.1c00200,2021,313,JACS Au,Polyethylene Hydrogenolysis at Mild Conditions over Ruthenium on Tungstated Zirconia,12,76
+W4319603605,10.1016/j.chemosphere.2023.138089,2023,309,Chemosphere,Review of polymer technologies for improving the recycling and upcycling efficiency of plastic waste,9,167
+W4285146374,10.1039/d2gc00368f,2022,308,Green Chemistry,Closed-loop chemical recycling of thermosetting polymers and their applications: a review,6,102
+W3194906783,10.1016/j.scitotenv.2021.149911,2021,302,The Science of The Total Environment,Pyrolysis of polypropylene plastic waste into carbonaceous char: Priority of plastic waste management amidst COVID-19 pandemic,5,143
+W4309729029,10.1021/acscatal.2c04915,2022,295,ACS Catalysis,Understanding the Structure–Activity Relationships in Catalytic Conversion of Polyolefin Plastics by Zeolite-Based Catalysts: A Critical Review,6,214
+W4206281205,10.1016/j.jechem.2021.12.052,2022,292,Journal of Energy Chemistry,"From trash to treasure: Chemical recycling and upcycling of commodity plastic waste to fuels, high-valued chemicals and advanced materials",7,141
+W4289261654,10.1021/jacs.2c05125,2022,291,Journal of the American Chemical Society,Coking-Resistant Polyethylene Upcycling Modulated by Zeolite Micropore Diffusion,19,53
+W4298088356,10.1021/jacs.2c07781,2022,282,Journal of the American Chemical Society,Chemical Recycling of Polyethylene by Tandem Catalytic Conversion to Propylene,12,39
+W4220839668,10.1016/j.enconman.2022.115451,2022,281,Energy Conversion and Management,"Transport fuel from waste plastics pyrolysis – A review on technologies, challenges and opportunities",6,263
+W3181018580,10.1016/j.jenvman.2021.113267,2021,269,Journal of Environmental Management,Progress in the catalytic glycolysis of polyethylene terephthalate,9,87
+W4205367631,10.1039/d1ma01112j,2022,258,Materials Advances,Recent advances in chemical recycling of polyethylene terephthalate waste into value added products for sustainable coating solutions – hope vs. hype,2,114
+W4392867625,10.1016/j.jece.2024.112507,2024,258,Journal of environmental chemical engineering,Chemical recycling of Polyethylene terephthalate: A mini-review,3,169
+W3030230209,10.1016/j.cej.2020.125655,2020,250,Chemical Engineering Journal,Depolymerization of PET into terephthalic acid in neutral media catalyzed by the ZSM-5 acidic catalyst,5,32
+W4383186534,10.1039/d2cs00689h,2023,248,Chemical Society Reviews,“Functional upcycling” of polymer waste towards the design of new materials,10,635
+W4379374966,10.1038/s41467-023-38998-1,2023,247,Nature Communications,Acetolysis of waste polyethylene terephthalate for upcycling and life-cycle assessment study,6,55
+W3162032074,10.1016/j.checat.2021.04.002,2021,242,Chem Catalysis,Deconstruction of high-density polyethylene into liquid hydrocarbon fuels and lubricants by hydrogenolysis over Ru catalyst,7,63
+W4283331039,10.1021/acscatal.2c02292,2022,231,ACS Catalysis,Bridging Plastic Recycling and Organic Catalysis: Photocatalytic Deconstruction of Polystyrene via a C–H Oxidation Pathway,6,52
+W4361000101,10.1002/cssc.202300142,2023,230,ChemSusChem,Chemical Recycling Processes of Waste Polyethylene Terephthalate Using Solid Catalysts,6,212
+W4223498063,10.1021/acscatal.2c00684,2022,227,ACS Catalysis,"Disordered, Sub-Nanometer Ru Structures on CeO2 are Highly Efficient and Selective Catalysts in Polymer Upcycling by Hydrogenolysis",9,49
+W4309244525,10.1039/d2ra06499e,2022,227,RSC Advances,Research and progress of chemical depolymerization of waste PET and high-value application of its depolymerization products,6,64
+W4394609568,10.1038/s41557-024-01506-z,2024,217,Nature Chemistry,Upcycling of polyethylene to gasoline through a self-supplied hydrogen strategy in a layered self-pillared zeolite,29,47
+W4387357831,10.1021/jacs.3c09338,2023,205,Journal of the American Chemical Society,Mixed Plastics Wastes Upcycling with High-Stability Single-Atom Ru Catalyst,15,44
+W4311635554,10.1021/jacs.2c11949,2022,203,Journal of the American Chemical Society,Catalytic Chemical Recycling of Post-Consumer Polyethylene,7,67
+W4401007003,10.1038/s41467-024-50702-5,2024,198,Nature Communications,Depolymerization mechanisms and closed-loop assessment in polyester waste recycling,8,57
+W3171109141,10.1002/cssc.202100904,2021,195,ChemSusChem,Strategic Approach Towards Plastic Waste Valorization: Challenges and Promising Chemical Upcycling Possibilities,4,234
+W3121051028,10.1021/acssuschemeng.0c07612,2021,187,ACS Sustainable Chemistry & Engineering,Tandem Heterogeneous Catalysis for Polyethylene Depolymerization via an Olefin-Intermediate Process,7,39
+W4213247611,10.1021/jacs.1c11694,2022,185,Journal of the American Chemical Society,Size-Controlled Nanoparticles Embedded in a Mesoporous Architecture Leading to Efficient and Selective Hydrogenolysis of Polyolefins,12,32
+W3012199788,10.1016/j.ces.2020.115642,2020,181,Chemical Engineering Science,ZnO nanodispersion as pseudohomogeneous catalyst for alcoholysis of polyethylene terephthalate,6,47
+W3029326390,10.1016/j.jclepro.2020.122442,2020,181,Journal of Cleaner Production,Economic performance of pyrolysis of mixed plastic waste: Open-loop versus closed-loop recycling,7,34
+W3044938325,10.1016/j.fuproc.2020.106522,2020,181,Fuel Processing Technology,Pyrolysis of waste polypropylene plastics for energy recovery: Influence of heating rate and vacuum conditions on composition of fuel product,3,57
+W4398216423,10.1039/d4gc00911h,2024,176,Green Chemistry,Chemical recycling of polyester textile wastes: shifting towards sustainability,13,281
+W3127897015,10.3390/polym13030449,2021,175,Polymers,Current Technologies in Depolymerization Process and the Road Ahead,3,69
+W4399434608,10.1038/s41467-024-49272-3,2024,174,Nature Communications,Closed-loop recycling of tough epoxy supramolecular thermosets constructed with hyperbranched topological structure,9,70
+W3010862420,10.1002/biot.201900489,2020,169,Biotechnology Journal,Recent Advances in Sustainable Plastic Upcycling and Biopolymers,15,162
+W4292133612,10.1038/s41467-022-32563-y,2022,169,Nature Communications,Mechanistic classification and benchmarking of polyolefin depolymerization over silica-alumina-based catalysts,6,86
+W3199607792,10.1016/j.jclepro.2021.128989,2021,166,Journal of Cleaner Production,Chemical recycling of plastic waste via thermocatalytic routes,6,91
+W4386225301,10.1038/s41557-023-01308-9,2023,163,Nature Chemistry,Chemical upcycling of commodity thermoset polyurethane foams towards high-performance 3D photo-printing resins,9,24
+W4283272096,10.1016/j.chempr.2022.06.002,2022,162,Chem,Integrated strategy for the synthesis of aromatic building blocks via upcycling of real-life plastic wastes,5,41
+W4292223528,10.1016/j.apcatb.2022.121870,2022,162,Applied Catalysis B: Environmental,Structure-activity relationship in hydrogenolysis of polyolefins over Ru/support catalysts,8,39
+W4407196845,10.1016/j.polymdegradstab.2025.111246,2025,156,Polymer Degradation and Stability,Advances in chemical recycling of polyethylene terephthalate (PET) via hydrolysis: A comprehensive review,5,133
+W4402059795,10.1016/j.cej.2024.155227,2024,149,Chemical Engineering Journal,The role of plastic chemical recycling processes in a circular economy context,8,136
+W4310718790,10.1021/acsmacrolett.2c00603,2022,148,ACS Macro Letters,Photoassisted Radical Depolymerization,5,32
+W4294368741,10.1038/s41467-022-32934-5,2022,145,Nature Communications,Electronic modulation of metal-support interactions improves polypropylene hydrogenolysis over ruthenium catalysts,13,55
+W4385550929,10.1093/nsr/nwad207,2023,143,National Science Review,Chemical recycling of polyolefins: a closed-loop cycle of waste to olefins,6,103
+W4220686573,10.1146/annurev-chembioeng-100521-085846,2022,141,Annual Review of Chemical and Biomolecular Engineering,The Critical Role of Process Analysis in Chemical Recycling and Upcycling of Waste Plastics,9,106
+W4308673995,10.1016/j.apcatb.2022.122138,2022,140,Applied Catalysis B: Environmental,Ni/SiO2 catalysts for polyolefin deconstruction via the divergent hydrogenolysis mechanism,5,56
+W4392455408,10.1016/j.polymdegradstab.2024.110729,2024,140,Polymer Degradation and Stability,Theoretical insights into chemical recycling of polyethylene terephthalate (PET),2,108
+W4388918221,10.1039/d3gc04174c,2024,137,Green Chemistry,Catalytic depolymerization of polyester plastics toward closed-loop recycling and upcycling,4,196
+W4224083011,10.1002/sus2.55,2022,136,SusMat,Sustainable chemical upcycling of waste polyolefins by heterogeneous catalysis,7,113
+W4286491911,10.1021/acssuschemeng.2c01708,2022,136,ACS Sustainable Chemistry & Engineering,"Selective, Sequential, and “One-Pot” Depolymerization Strategies for Chemical Recycling of Commercial Plastics and Mixed Plastics",5,64
+W4385813762,10.1016/j.chempr.2023.07.008,2023,135,Chem,Upcycling of non-biodegradable plastics by base metal photocatalysis,16,42
+W3037411915,10.1016/j.polymdegradstab.2020.109241,2020,134,Polymer Degradation and Stability,Catalytic chemical recycling of biodegradable polyesters,5,85
+W4366609430,10.1021/acssuschemeng.3c00636,2023,132,ACS Sustainable Chemistry & Engineering,Techno-Economic and Life Cycle Analyses of Thermochemical Upcycling Technologies of Low-Density Polyethylene Waste,5,62
+W3116501570,10.1016/j.ces.2020.116389,2020,131,Chemical Engineering Science,Sub- and supercritical water for chemical recycling of polyethylene terephthalate waste,3,50
+W3157726147,10.1016/j.wasman.2021.04.024,2021,131,Waste Management,Catalytic pyrolysis of petroleum-based and biodegradable plastic waste to obtain high-value chemicals,5,69
+W4291652191,10.1073/pnas.2203346119,2022,129,Proceedings of the National Academy of Sciences,Cascade degradation and upcycling of polystyrene waste to high-value chemicals,8,40
+W4224279029,10.1002/cssc.202200522,2022,126,ChemSusChem,Upcycling Plastic Wastes into Value‐Added Products by Heterogeneous Catalysis,7,155
+W4311778821,10.1016/s1872-5805(22)60652-8,2022,125,New Carbon Materials,Review of chemical recycling and reuse of carbon fiber reinforced epoxy resin composites,3,99
+W4361284951,10.1002/cctc.202300310,2023,123,ChemCatChem,Recent Advances in Catalytic Chemical Recycling of Polyolefins,3,166
+W4403153980,10.1039/d4gc03127j,2024,123,Green Chemistry,"Fundamental, technical and environmental overviews of plastic chemical recycling",5,191
+W3011254592,10.1021/acsmacrolett.0c00164,2020,122,ACS Macro Letters,Synthesis of Functionalized Cyclic Carbonates through Commodity Polymer Upcycling,8,47
+W3198918344,10.3390/su131910528,2021,121,Sustainability,"Chemical Recycling of PET in the Presence of the Bio-Based Polymers, PLA, PHB and PEF: A Review",4,87
+W4293564706,10.1016/j.apcatb.2022.121899,2022,121,Applied Catalysis B: Environmental,A general strategy and a consolidated mechanism for low-methane hydrogenolysis of polyethylene over ruthenium,10,69
+W3008734552,10.1039/c9gc04206g,2020,120,Green Chemistry,Dioxomolybdenum complex as an efficient and cheap catalyst for the reductive depolymerization of plastic waste into value-added compounds and fuels,3,40
+W3192655526,10.1021/jacs.1c05330,2021,120,Journal of the American Chemical Society,Depolymerization of Hydroxylated Polymers via Light-Driven C–C Bond Cleavage,5,38
+W4385708941,10.1016/j.cej.2023.145333,2023,118,Chemical Engineering Journal,Chemical Recycling Processes of Nylon 6 to Caprolactam: Review and Techno-Economic Assessment,4,102
+W3119854211,10.1039/d0nj05984f,2021,114,New Journal of Chemistry,Depolymerization of polystyrene under ambient conditions,7,36
+W4405893141,10.1038/s41467-024-54822-w,2024,113,Nature Communications,Catalytic oxidation upcycling of polyethylene terephthalate to commodity carboxylic acids,14,47
+W4383822645,10.1021/acssuschemeng.3c02311,2023,112,ACS Sustainable Chemistry & Engineering,Chemical Recycling of Flexible Polyurethane Foams by Aminolysis to Recover High-Quality Polyols,9,59
+W4306962795,10.1016/j.fuproc.2022.107531,2022,111,Fuel Processing Technology,Recent developments on the zeolites catalyzed polyolefin plastics pyrolysis,6,155
+W4309825848,10.1021/acssuschemeng.2c05570,2022,109,ACS Sustainable Chemistry & Engineering,Low-Temperature Glycolysis of Polyethylene Terephthalate,4,45
+W4311469423,10.1039/d2cy01886a,2023,108,Catalysis Science & Technology,Catalytic hydroconversion processes for upcycling plastic waste to fuels and chemicals,7,121
+W4390394549,10.31635/ccschem.023.202303538,2023,107,CCS Chemistry,Beyond Conventional Degradation: Catalytic Solutions for Polyolefin Upcycling,7,0
+W3206259641,10.1021/acssuschemeng.1c05272,2021,105,ACS Sustainable Chemistry & Engineering,"Chemical Upcycling of Polyethylene to Value-Added α,ω-Divinyl-Functionalized Oligomers",9,43
+W4210601225,10.1021/acs.macromol.1c02085,2022,105,Macromolecules,A “Polymer to Polymer” Chemical Recycling of PLA Plastics by the “DE–RE Polymerization” Strategy,5,61
+W3008442707,10.1039/c9py01920k,2020,104,Polymer Chemistry,Dual-catalytic depolymerization of polyethylene terephthalate (PET),5,27
+W4220961600,10.1016/j.cej.2022.135836,2022,104,Chemical Engineering Journal,A structured catalyst of ZSM-5/SiC foam for chemical recycling of waste plastics via catalytic pyrolysis,9,75
+W4308364485,10.1039/d2mh01128j,2023,104,Materials Horizons,Upcycling of thermosetting polymers into high-value materials,5,79
+W4391884722,10.1021/acs.iecr.3c04001,2024,103,Industrial & Engineering Chemistry Research,"Assessment of PET Depolymerization Processes for Circular Economy. 2. Process Design Options and Process Modeling Evaluation for Methanolysis, Glycolysis, and Hydrolysis",2,12
+W4324019839,10.1002/anie.202301024,2023,102,Angewandte Chemie International Edition,Ruthenium/TiO2‐Catalyzed Hydrogenolysis of Polyethylene Terephthalate: Reaction Pathways Dominated by Coordination Environment,13,49
+W4389262522,10.1016/j.cej.2023.147853,2023,101,Chemical Engineering Journal,Chemical recycling of plastic wastes via homogeneous catalysis: A review,5,189
+W4402301572,10.1021/jacs.4c07965,2024,101,Journal of the American Chemical Society,Selective Upcycling of Polyolefins into High-Value Nitrogenated Chemicals,6,57
+W4280527909,10.1002/pol.20220137,2022,99,Journal of Polymer Science,Chemical upcycling of poly(ethylene terephthalate) waste: Moving to a circular model,4,81
+W2998425191,10.1080/10601325.2019.1709498,2020,96,Journal of Macromolecular Science Part A,Synthesis of poly(ethylene terephthalate) based on glycolysis of waste PET fiber,6,37
+W4206191662,10.1016/j.fuel.2021.123071,2022,95,Fuel,Enhancing aromatics and olefins yields in thermo-catalytic pyrolysis of LDPE over zeolites: Role of staged catalysis and acid site density of HZSM-5,5,27
+W4320491434,10.1021/jacs.2c12285,2023,95,Journal of the American Chemical Society,Polystyrene Upcycling into Fungal Natural Products and a Biocontrol Agent,9,55
+W4386972786,10.1039/d3gc03337f,2023,92,Green Chemistry,Electrocatalytic upcycling of plastic waste,5,92
+W3115496967,10.3390/polym13010037,2020,90,Polymers,Glycolysis of Poly(Ethylene Terephthalate) Using Biomass-Waste Derived Recyclable Heterogeneous Catalyst,4,62
+W4309883025,10.1038/s41467-022-34707-6,2022,90,Nature Communications,Rapid atom-efficient polyolefin plastics hydrogenolysis mediated by a well-defined single-site electrophilic/cationic organo-zirconium catalyst,7,47
+W4401027403,10.1021/acs.nanolett.4c02966,2024,90,Nano Letters,Tandem Integration of Biological and Electrochemical Catalysis for Efficient Polyester Upcycling under Ambient Conditions,7,40
+W4391508698,10.1016/j.xinn.2024.100586,2024,86,The Innovation,Catalytic conversion of mixed polyolefins under mild atmospheric pressure,15,69
+W3029361267,10.1021/acs.est.0c00899,2020,85,Environmental Science & Technology,Promoting Aromatic Hydrocarbon Formation via Catalytic Pyrolysis of Polycarbonate Wastes over Fe- and Ce-Loaded Aluminum Oxide Catalysts,11,40
+W3191669101,10.1002/cssc.202100909,2021,84,ChemSusChem,Chemo‐Biological Upcycling of Poly(ethylene terephthalate) to Multifunctional Coating Materials,14,71
+W4292089156,10.1021/acssuschemeng.2c03376,2022,84,ACS Sustainable Chemistry & Engineering,Stages and Kinetics of Mechanochemical Depolymerization of Poly(ethylene terephthalate) with Sodium Hydroxide,10,50
+W4293240751,10.1021/acssuschemeng.1c08400,2022,84,ACS Sustainable Chemistry & Engineering,Efficient Depolymerization of Polystyrene with Table Salt and Oxidized Copper,3,34
+W4367393532,10.1021/jacs.3c00958,2023,83,Journal of the American Chemical Society,Chemical Recycling of Thiol Epoxy Thermosets via Light-Driven C–C Bond Cleavage,6,51
+W3129535981,10.1016/j.polymdegradstab.2021.109537,2021,81,Polymer Degradation and Stability,Analysis of nitric acid decomposition of epoxy resin network structures for chemical recycling,5,27
+W3139302328,10.1016/j.wasman.2021.02.056,2021,80,Waste Management,Depolymerization of poly(ethylene terephthalate) waste with biomass-waste derived recyclable heterogeneous catalyst,4,55
+W4377194301,10.1002/anie.202301340,2023,80,Angewandte Chemie International Edition,Highly Selective Catalytic Oxi‐upcycling of Polyethylene to Aliphatic Dicarboxylic Acid under a Mild Hydrogen‐Free Process,6,40
+W4390580255,10.1039/d3gc03643j,2024,80,Green Chemistry,Chemical recycling of polycarbonate and polyester without solvent and catalyst: mechanochemical methanolysis,4,36
+W4281680565,10.1016/j.envpol.2022.119573,2022,78,Environmental Pollution,Microwave-responsive SiC foam@zeolite core-shell structured catalyst for catalytic pyrolysis of plastics,5,56
+W3127911481,10.1016/j.jiec.2021.01.047,2021,77,Journal of Industrial and Engineering Chemistry,Oxidative chemical depolymerization of thermoset epoxy resin for green recycling,3,20
+W3153555377,10.1016/j.enconman.2021.114114,2021,77,Energy Conversion and Management,Pyrolysis of waste polyethylene in a semi-batch reactor to produce liquid fuel: Optimization of operating conditions,3,44
+W3134546305,10.1002/cssc.202100130,2021,76,ChemSusChem,Reductive Depolymerization of Plastic Waste Catalyzed by Zn(OAc) 2 ⋅ 2H 2 O,1,45
+W4398214134,10.1002/anie.202407510,2024,69,Angewandte Chemie International Edition,Oxidative Upcycling of Polyethylene to Long Chain Diacid over Co‐MCM‐41 Catalyst,11,41
+W4312376041,10.1039/d2gc04005k,2023,68,Green Chemistry,Economic evaluation of infrastructures for thermochemical upcycling of post-consumer plastic waste,8,27
+W3134300653,10.3762/bjoc.17.53,2021,67,Beilstein Journal of Organic Chemistry,Valorisation of plastic waste via metal-catalysed depolymerisation,3,319
+W4409762187,10.1016/j.progpolymsci.2025.101958,2025,65,Progress in Polymer Science,Chemical depolymerization of polyethylene terephthalate and its blends: Enhanced strategies for efficient circularity,7,201
+W3097681532,10.1007/s10973-020-10331-8,2020,64,Journal of Thermal Analysis and Calorimetry,Glycolysis of poly(ethylene terephthalate) waste catalyzed by mixed Lewis acidic ionic liquids,6,25
+W3174928787,10.1515/gps-2021-0036,2021,64,Green Processing and Synthesis,Development of a continuous PET depolymerization process as a basis for a back-to-monomer recycling method,6,37
+W4394711278,10.1021/jacsau.4c00013,2024,64,JACS Au,Toward Circular Recycling of Polyurethanes: Depolymerization and Recovery of Isocyanates,6,54
+W3016541462,10.1021/acs.jpca.0c01363,2020,63,The Journal of Physical Chemistry A,Tandem Catalysts for Polyethylene Upcycling: A Simple Kinetic Model,2,39
+W4310937581,10.1002/cssc.202202035,2023,63,ChemSusChem,Hydrogenolysis‐Isomerization of Waste Polyolefin Plastics to Multibranched Liquid Alkanes,9,40
+W4390773972,10.1039/d3gc04197b,2024,62,Green Chemistry,Metal-free upcycling of plastic waste: photo-induced oxidative degradation of polystyrene in air,4,57
+W3039716249,10.1177/0734242x20936746,2020,61,Waste Management & Research The Journal for a Sustainable Circular Economy,Thermo-catalytic pyrolysis of polystyrene in batch and semi-batch reactors: A comparative study,5,23
+W3212041358,10.1002/cssc.202101607,2021,60,ChemSusChem,Multicycling of Epoxy Thermoset Through a Two‐Step Strategy of Alcoholysis and Hydrolysis using a Self‐Separating Catalysis System,10,49
+W4225899867,10.1016/j.cej.2022.136360,2022,60,Chemical Engineering Journal,Polyethylene Upcycling to Fuels: Narrowing the Carbon Number Distribution in N-Alkanes by Tandem Hydropyrolysis/Hydrocracking,11,29
+W4394859374,10.1016/j.polymdegradstab.2024.110779,2024,60,Polymer Degradation and Stability,Towards sustainable solutions: A review of polystyrene upcycling and degradation techniques,3,89
+W4280579980,10.1016/j.polymdegradstab.2022.109981,2022,59,Polymer Degradation and Stability,"Chemical recycling of waste polystyrene by thermo-catalytic pyrolysis: A description for different feedstocks, catalysts and operation modes",5,27
+W4388835122,10.1021/acssuschemeng.3c04181,2023,59,ACS Sustainable Chemistry & Engineering,Base-Mediated Depolymerization of Amine-Cured Epoxy Resins,5,28
+W4283794009,10.1016/j.polymdegradstab.2022.110050,2022,56,Polymer Degradation and Stability,The upcycling of polyethylene terephthalate using protic ionic liquids as catalyst,4,47
+W4401557497,10.1039/d4gc00292j,2024,55,Green Chemistry,Directional glycolysis of waste PET using deep eutectic solvents for preparation of aromatic-based polyurethane elastomers,10,43
+W4301400922,10.1016/j.polymdegradstab.2022.110168,2022,54,Polymer Degradation and Stability,Efficient glycolysis of recycling poly(ethylene terephthalate) via combination of organocatalyst and metal salt,6,56
+W4386380410,10.3390/molecules28176385,2023,54,Molecules,Comparsion of Catalyst Effectiveness in Different Chemical Depolymerization Methods of Poly(ethylene terephthalate),4,92
+W3042952933,10.1021/acs.macromol.0c00696,2020,53,Macromolecules,Hydrogenolysis of Linear Low-Density Polyethylene during Heterogeneous Catalytic Hydrogen–Deuterium Exchange,7,50
+W4362454087,10.1016/j.cej.2023.142735,2023,53,Chemical Engineering Journal,Bona fide upcycling strategy of anhydride cured epoxy and reutilization of decomposed dual monomers into multipurpose applications,8,17
+W4205362556,10.1021/acs.macromol.1c02338,2022,52,Macromolecules,Bio-Based Upcycling of Poly(ethylene terephthalate) Waste for the Preparation of High-Performance Thermoplastic Copolyesters,3,43
+W4313593469,10.1016/j.polymdegradstab.2022.110245,2022,52,Polymer Degradation and Stability,Depolymerization of polyethylene terephthalate with glycol under comparatively mild conditions,7,29
+W4391847319,10.1021/acs.langmuir.3c03866,2024,52,Langmuir,Upcycling Waste Plastics with a C–C Backbone by Heterogeneous Catalysis,3,110
+W4406569204,10.1016/j.polymdegradstab.2025.111205,2025,52,Polymer Degradation and Stability,Synergetic effect of in-situ CaO on PVC plastic pyrolysis characteristics: TG and Py GC/MS analysis,9,46
+W3168482240,10.1515/epoly-2021-0037,2021,51,e-Polymers,Simple pyrolysis of polystyrene into valuable chemicals,3,25
+W3206089055,10.1016/j.polymdegradstab.2021.109751,2021,51,Polymer Degradation and Stability,Metal ions immobilized on polymer ionic liquid as novel efficient and facile recycled catalyst for glycolysis of PET,4,47
+W4407189541,10.1038/s41467-025-56488-4,2025,51,Nature Communications,Bimetallic synergy in supported Ni–Pd catalyst for selective hydrogenolysis of C–O bonds in epoxy resins,7,66
+W3084169936,10.1016/j.polymdegradstab.2020.109363,2020,50,Polymer Degradation and Stability,Microwave-assisted chemical recycling of polylactide (PLA) by alcoholysis with various diols,4,35
+W4210416390,10.1039/d2cc00184e,2022,50,Chemical Communications,Reductive depolymerization of polyesters and polycarbonates with hydroboranes by using a lanthanum(iii) tris(amide) catalyst,3,27
+W4392059257,10.1016/j.polymdegradstab.2024.110712,2024,50,Polymer Degradation and Stability,The catalytic pyrolysis of waste polyolefins by zeolite-based catalysts: A critical review on the structure-acidity synergies of catalysts,5,162
+W4220952706,10.1021/acssuschemeng.1c08408,2022,49,ACS Sustainable Chemistry & Engineering,Chemical Upcycling of Poly(bisphenol A carbonate) Plastic Catalyzed by ZnX 2 via an Amino-Alcoholysis Strategy,5,56
+W4389455147,10.1021/jacs.3c09061,2023,49,Journal of the American Chemical Society,Nickel-Catalyzed C(sp 3)–O Hydrogenolysis via a Remote-Concerted Oxidative Addition and Its Application to Degradation of a Bisphenol A-Based Epoxy Resin,3,30
+W3097352029,10.1002/open.202000243,2020,48,ChemistryOpen,Chemical Recycling of End‐of‐Life Poly(lactide) via Zinc‐Catalyzed Depolymerization and Polymerization,3,68
+W4383466025,10.1016/j.apcatb.2023.123071,2023,48,Applied Catalysis B: Environmental,Hydrogen-free catalytic depolymerization of waste polyolefins at mild temperatures,2,115
+W4401908462,10.1007/s11426-024-2252-9,2024,48,Science China Chemistry,Oxidative degradation and upcycling of polyethylene wastes,3,67
+W4409799136,10.1016/j.cej.2025.163038,2025,48,Chemical Engineering Journal,"Closed-loop recycling for poly(ethylene terephthalate) (PET) plastic: depolymerization, monomer separation, and recycled PET (rPET)",6,56
+W4282922220,10.1016/j.psep.2022.06.018,2022,47,Process Safety and Environmental Protection,"Catalytic pyrolysis of municipal plastic waste over nano MIL-53 (Cu) derived @ zeolite Y for gasoline, jet fuel, and diesel range fuel production",3,70
+W4306386225,10.1016/j.polymdegradstab.2022.110180,2022,47,Polymer Degradation and Stability,Dual catalytic activity of antimony (III) oxide: The polymerization catalyst for synthesis of polyethylene terephthalate also catalyze depolymerization,2,51
+W4321792833,10.1016/j.polymdegradstab.2023.110306,2023,46,Polymer Degradation and Stability,Chemical recycling of high-density polyethylene (HDPE) wastes by oxidative degradation to dicarboxylic acids and their use as value-added curing agents for acrylate-based materials,5,29
+W4321595461,10.1016/j.polymdegradstab.2023.110298,2023,44,Polymer Degradation and Stability,Closed-loop recycling and degradation of guaiacol-based epoxy resin and its carbon fiber reinforced composites with S-S exchangeable bonds,5,40
+W3038605841,10.3390/su12135482,2020,42,Sustainability,Performance of Different Catalysts for the In Situ Cracking of the Oil-Waxes Obtained by the Pyrolysis of Polyethylene Film Waste,5,64
+W4302362335,10.1021/acssuschemeng.2c03142,2022,42,ACS Sustainable Chemistry & Engineering,Melt Processing Pretreatment Effects on Enzymatic Depolymerization of Poly(ethylene terephthalate),8,52
+W4382537027,10.1002/cssc.202300742,2023,41,ChemSusChem,Fast Depolymerization of PET Bottle Mediated by Microwave Pre‐Treatment and An Engineered PETase**,9,69
+W4395076755,10.1002/anie.202405912,2024,41,Angewandte Chemie International Edition,An Integrative Chemical Recycling Approach for Catalytic Oxidation of Epoxy Resin and in situ Separation of Degraded Products,5,48
+W2990343958,10.1002/cctc.201901819,2020,40,ChemCatChem,Flash Catalytic Pyrolysis of Polyethylene over (Alumino)silicate Materials,8,45
+W4221070543,10.1016/j.polymdegradstab.2022.109900,2022,39,Polymer Degradation and Stability,"Slow pyrolysis of waste polyethylene terephthalate yielding paraldehyde, ethylene glycol, benzoic acid and clean fuel",3,37
+W4408568132,10.1016/j.wen.2025.03.002,2025,38,Water-Energy Nexus,"Thermocatalytic pyrolysis of plastic waste into renewable fuel and value-added chemicals: A review of plastic types, operating parameters and upgradation of pyrolysis oil",5,105
+W4382934324,10.1016/j.gce.2023.06.002,2023,35,Green Chemical Engineering,Rapid chemical recycling of waste polyester plastics catalyzed by recyclable catalyst,3,56
+W4399660121,10.1016/j.giant.2024.100307,2024,35,Giant,Catalytic chemical recycling and upcycling of polyolefin plastics,4,150
+W4417216442,10.1038/s41467-025-67409-w,2025,35,Nature Communications,Engineering microbial consortia for mixed plastic upcycling,5,62
+W4220659645,10.1002/marc.202100929,2022,34,Macromolecular Rapid Communications,Understanding Consequences and Tradeoffs of Melt Processing as a Pretreatment for Enzymatic Depolymerization of Poly(ethylene terephthalate),8,48
+W4386388703,10.1016/j.polymdegradstab.2023.110528,2023,34,Polymer Degradation and Stability,A viable approach for polymer upcycling of polystyrene (styrofoam) wastes to produce high value predetermined organic compounds,5,29
+W4318065621,10.1016/j.cclet.2023.108158,2023,33,Chinese Chemical Letters,"Chemical upcycling of poly(lactide) plastic waste to lactate ester, lactide and new poly(lactide) under Mg-catalysis condition",6,66
+W4391097353,10.1016/j.jcat.2024.115302,2024,33,Journal of Catalysis,Engineering non-noble Ni/WOx-ZrO2 towards boosted fuels production by catalytic upcycling of polyethylene at mild conditions,13,53
+W4404283400,10.3390/act13110449,2024,33,Actuators,Chemical Recycling of Epoxy Thermosets: From Sources to Wastes,10,166
+W4411112309,10.1002/anie.202505490,2025,31,Angewandte Chemie International Edition,Adjustable Upcycling of Polyethylene Terephthalate to Biodegradable Polymer Monomers by Mn‐Catalyzed Solvent Switching Strategy,8,56
+W3090786273,10.1016/j.polymdegradstab.2020.109382,2020,30,Polymer Degradation and Stability,"Depolymerization of lactic acid oligomers into lactide: Epimerization, stereocomplex formation, and nature of interactions of oligomers",3,41
+W4415660366,10.1038/s41467-025-64561-1,2025,30,Nature Communications,Upcycling waste polystyrene to adipic acid through a hybrid chemical and biological process,21,61
+W4416686102,10.1039/d5py00861a,2026,30,Polymer Chemistry,Upcycling of PET waste: from one polymer to another polymer,8,60
+W4391790017,10.1039/d3gc04576e,2024,29,Green Chemistry,Subcritical CO 2 –H 2 O hydrolysis of polyethylene terephthalate as a sustainable chemical recycling platform,7,60
+W4307591895,10.1016/j.apcata.2022.118936,2022,28,Applied Catalysis A General,Alcoholysis of waste PLA-based plastics to methyl lactate over sulfated ZrO2/SiO2 catalyst,6,48
+W4406440702,10.1021/acssuschemeng.4c08491,2025,27,ACS Sustainable Chemistry & Engineering,Ionic Liquid Catalysts for Poly(ethylene terephthalate) Glycolysis: Use of Structure Activity Relationships to Combine Activity with Biodegradability,3,29
+W4407825666,10.1021/acssuschemeng.4c09545,2025,26,ACS Sustainable Chemistry & Engineering,Closing the Loop: Greener and Efficient Hydrolytic Depolymerization for the Recycling of Polyesters Using Biobased Eutectic Solvents,5,41
+W4412816937,10.1016/j.polymdegradstab.2025.111577,2025,25,Polymer Degradation and Stability,The pyrolysis of polyvinyl chloride: Kinetic study and product evolution,6,72
+W4362605756,10.1016/j.polymdegradstab.2023.110363,2023,24,Polymer Degradation and Stability,NaOH solution-assisted pyrolysis of waste polycarbonate for co-production of phenolic compounds and supercapacitor material,7,47
+W4408878132,10.1016/j.polymdegradstab.2025.111341,2025,24,Polymer Degradation and Stability,Enzymatic depolymerization of polyamides (nylons): current challenges and future directions,1,112
+W4391649516,10.1016/j.polymdegradstab.2024.110695,2024,23,Polymer Degradation and Stability,Partial glycolytic depolymerisation of poly(ethylene terephthalate) (PET) in the solid state: Modelling the contribution of time and temperature,4,92
+W4405978245,10.1016/j.polymdegradstab.2024.111163,2025,22,Polymer Degradation and Stability,Lewis-pair-catalytic depolymerization of post-consumer polyethylene terephthalate (PET) waste,4,51
+W4408666521,10.1002/cssc.202500253,2025,22,ChemSusChem,Recycling of Polyurethane via Mechanocatalytic Methanolysis/Hydrolysis,8,67
+W4206713697,10.1002/marc.202100835,2022,21,Macromolecular Rapid Communications,Upcycling Waste Polyethylene into Carbon Nanomaterial via a Carbon‐Grown‐on‐Carbon Strategy,10,45
+W4280555522,10.1016/j.polymer.2022.124964,2022,21,Polymer,Influences of material and processing conditions on the depolymerization speed of anhydride-cured epoxy during the solvent-assisted recycling,6,82
+W4393230010,10.1016/j.polymdegradstab.2024.110751,2024,21,Polymer Degradation and Stability,Exploratory DSC investigation on the solvolytic depolymerization of PET in varied solvent systems and in the presence of model additives and contaminants,5,44
+W4377194300,10.1002/ange.202301340,2023,19,Angewandte Chemie,Highly Selective Catalytic Oxi‐upcycling of Polyethylene to Aliphatic Dicarboxylic Acid under a Mild Hydrogen‐Free Process,6,40
+W4390539871,10.1021/acsapm.3c01943,2024,19,ACS Applied Polymer Materials,Upcycling Fabrics: Valorization of Recycled Polyethylene Terephthalate (r-PET) Plastic Waste into Thermoplastic Polyester Elastomers (TPEE) for Fiber Spinning,8,33
+W4391899864,10.1016/j.polymdegradstab.2024.110706,2024,19,Polymer Degradation and Stability,Ultrafast and selective chemical recycling of PLA to methyl lactate by using MHMDS as simple catalysts,6,46
+W4200580708,10.1016/j.supflu.2021.105503,2021,18,The Journal of Supercritical Fluids,Chemical recycling of polyethylene in oxygen-enriched supercritical CO2,9,30
+W4392196232,10.1002/cplu.202300701,2024,18,ChemPlusChem,Recent Progresses and Challenges in Upcycling of Plastics through Selective Catalytic Oxidation,3,61
+W4405686135,10.1016/j.cej.2024.158868,2024,18,Chemical Engineering Journal,Gradient-temperature control enhances oxi-upcycling of polyethylene plastics to dicarboxylic acids over TS-1 zeolite,9,58
+W4408755606,10.1016/j.polymdegradstab.2025.111338,2025,18,Polymer Degradation and Stability,Analysis of liquid products and mechanism of thermal/catalytic pyrolysis of polypropylene,5,41
+W4412731625,10.1016/j.polymdegradstab.2025.111576,2025,18,Polymer Degradation and Stability,Review: chemical recycling of fiber reinforced polymer composites in wind turbine blade waste,7,175
+W4399804430,10.1002/adfm.202404848,2024,17,Advanced Functional Materials,Mechanochemical Recycling of Highly Cross‐Linked Thermosets: Economic‐Friendly and Pollution‐Free,2,85
+W4408577826,10.1021/acssuschemeng.4c10308,2025,17,ACS Sustainable Chemistry & Engineering,Catalyst-Free Upcycling of Poly(ethylene terephthalate) (PET) Waste into Degradable PET-Based Engineering Plastics via the Solvothermal Method,8,62
+W4212801111,10.3390/polym14040744,2022,16,Polymers,A New Look at the Chemical Recycling of Polypropylene: Thermal Oxidative Destruction in Aqueous Oxygen-Enriched Medium,7,47
+W4303648278,10.1016/j.polymdegradstab.2022.110175,2022,16,Polymer Degradation and Stability,Novel efficient method of chemical upcycling of waste poly(ethylene terephthalate) bottles by acidolysis with adipic acid under microwave irradiation,4,20
+W4382203240,10.1109/tdei.2023.3290096,2023,16,IEEE Transactions on Dielectrics and Electrical Insulation,Performance Evaluation of Insulating Material Prepared From Recycled Anhydride-Cured Epoxy Resin by Alcoholysis,7,25
+W4229363866,10.1016/j.polymdegradstab.2022.109973,2022,15,Polymer Degradation and Stability,Solvent effects on the molecular structure of isolated lignins of Eucalyptus nitens wood and oxidative depolymerization to phenolic chemicals,12,59
+W4378191373,10.1016/j.polymdegradstab.2023.110413,2023,15,Polymer Degradation and Stability,Zn-catalyzed coordination-insertion depolymerization strategy of poly(3-hydroxybutyrate) under bulk conditions,8,64
+W4401822888,10.1039/d4gc03108c,2024,15,Green Chemistry,A facile methodology for side- and upcycling of HDPE waste via partial creation of unsaturated double bonds,9,69
+W4406236544,10.1016/j.jiec.2024.12.081,2025,15,Journal of Industrial and Engineering Chemistry,"Upcycling of plastic wastes, polyethylene terephthalate (PET) into photocatalyst under visible light: Application for dye removal",5,86
+W4414988083,10.1016/j.polymdegradstab.2025.111720,2025,15,Polymer Degradation and Stability,Progress in selective depolymerization of epoxy resin for sustainable recycling of carbon fiber reinforced epoxy resin composites,8,137
+W4416110311,10.1039/d5gc03714j,2025,15,Green Chemistry,Can mixed plastics be recycled and upcycled without separation?,5,144
+W4388498597,10.1016/j.polymdegradstab.2023.110591,2023,13,Polymer Degradation and Stability,Organocatalytic depolymerization of poly(3-hydroxybutyrate) to crotonic acid,6,44
+W4390277635,10.1016/j.polymdegradstab.2023.110649,2023,13,Polymer Degradation and Stability,Morphology control of waste polyesters for enhanced glycolysis reactivity and minimization of side reactions,4,36
+W4412079841,10.1016/j.polymdegradstab.2025.111537,2025,12,Polymer Degradation and Stability,Degradation-reconstruction-functional enhancement coupled upcycling of waste PET into recycled thermoplastic polyurethane with P-N synergistic flame retardancy,10,50
+W4404771674,10.1016/j.polymer.2024.127888,2024,11,Polymer,Chemical recycling of polystyrene resin and its single-used products via nitric acid oxidation: Mechanisms and effects of other plastic contaminations,8,37
+W4405365749,10.1016/j.polymdegradstab.2024.111146,2024,11,Polymer Degradation and Stability,One-pot preparation of flame-retardant waterborne polyurethane by glycolysis of PET with ionic liquids,10,37
+W4411289414,10.1016/j.polymdegradstab.2025.111488,2025,11,Polymer Degradation and Stability,Selective recovery of monophenols from waste epoxy resins through catalytic pyrolysis,7,37
+W4414770267,10.1016/j.polymdegradstab.2025.111709,2025,11,Polymer Degradation and Stability,"Oxidative depolymerization of polyethylene (PE), polypropylene (PP) and polystyrene (PS) wastes to value-added chemicals",4,164
+W4414189705,10.1016/j.cej.2025.168475,2025,10,Chemical Engineering Journal,Recent advances in thermal oxidative upcycling strategy of waste plastics under mild conditions,8,152
+W3042683932,10.1016/j.polymdegradstab.2020.109300,2020,9,Polymer Degradation and Stability,Glycolysis reactivity of D-isosorbide-containing copolyesters for chemical recycling of glycol-modified polyesters,4,24
+W4403914526,10.1016/j.polymer.2024.127746,2024,9,Polymer,A new mechanism for the kinetics of simultaneous depolymerization reaction inside and outside poly (ethylene terephthalate) particles,4,31
+W4408910827,10.1039/d5mh00132c,2025,9,Materials Horizons,Highly adaptable oxidative upcycling of polyolefins to multifunctional chemicals containing oxygen and nitrogen,6,42
+W4415681647,10.1021/acssuschemeng.5c04073,2025,9,ACS Sustainable Chemistry & Engineering,Life Cycle Assessment of Chemical Upcycling of Postconsumer Polyethylene Terephthalate to Kevlar Polymer,5,54
+W4417122945,10.1016/j.polymdegradstab.2025.111852,2025,9,Polymer Degradation and Stability,Chemical upcycling of complex PET waste: Upcycling of milder reaction conditions and use for polyurethane as added-value product,6,57
+W4387440325,10.1002/cssc.202301299,2023,8,ChemSusChem,Low‐Temperature Upcycling of Polypropylene Waste into H2 Fuel via a Novel Tandem Hydrothermal Process,5,70
+W4406864782,10.1016/j.polymdegradstab.2025.111220,2025,8,Polymer Degradation and Stability,Recent advancements in upcycling of polyolefins by hydrocracking: Effect of various heterogeneous catalysts and reaction parameters,2,178
+W7140572131,10.1016/j.polymdegradstab.2026.112087,2026,8,Polymer Degradation and Stability,Kilogram-scale upcycling of waste poly(ethylene terephthalate) into carbon dots as efficient flame retardants for poly(butylene terephthalate) composites,11,46
+W4411040543,10.1016/j.polymdegradstab.2025.111461,2025,7,Polymer Degradation and Stability,Closed-loop recycling of polyester-cotton blended fabrics through dissolution-precipitation pretreatment and enzymatic depolymerization,9,20
+W7117873985,10.1016/j.polymdegradstab.2025.111916,2026,7,Polymer Degradation and Stability,Continuous glycolysis of waste PET via reactive extrusion and copolymerization with PTMG for enhanced toughness,4,42
+W4410876751,10.1016/j.polymdegradstab.2025.111456,2025,6,Polymer Degradation and Stability,Reductive depolymerization of polycarbonates and polyesters using alkaline earth catalysts,2,71
+W4414400134,10.1016/j.polymdegradstab.2025.111680,2025,6,Polymer Degradation and Stability,High-performance insulating epoxy Vitrimers: Facile modification enables ultra-high healing efficiency and closed-loop recycling,7,59
+W7117891501,10.1016/j.polymdegradstab.2025.111918,2026,6,Polymer Degradation and Stability,Closed-loop recycling of polyesters through glycolysis using catalytic deep eutectic solvents and the influence of glycol types on reaction kinetics,4,62
+W4409023102,10.1016/j.polymdegradstab.2025.111343,2025,5,Polymer Degradation and Stability,Depolymerization/functionalization of silicones in mild conditions: A “Back-to-polymers” strategy to turn wastes into up-cycled polymers,6,27
+W4414988109,10.1016/j.polymdegradstab.2025.111725,2025,5,Polymer Degradation and Stability,The catalytic pyrolysis of titanium in the highly charring metal-coordinated flame retardant synthesized for use in polyamide 66,5,62
+W4404876432,10.1016/j.polymdegradstab.2024.111117,2024,4,Polymer Degradation and Stability,Catalytic upcycling of silicone rubber by AlCl3 at low temperature,10,49
+W4408313522,10.1016/j.polymdegradstab.2025.111322,2025,4,Polymer Degradation and Stability,"High performance polyurethanes with extraordinary hydrolytic resistance prepared from bio-renewable alkyl-δ-lactones: Synthesis, properties and chemical recycling",5,58
+W4413427309,10.1016/j.polymdegradstab.2025.111605,2025,4,Polymer Degradation and Stability,Continuous cultivation of defined mixed bacterial cultures for upcycling polyurethane and polyethylene terephthalate monomers to polyhydroxyalkanoates,10,34
+W4415559339,10.1016/j.polymdegradstab.2025.111750,2025,4,Polymer Degradation and Stability,Study on titanium glycinate catalyzed PET alcoholysis and repolymerization,4,38
+W4416796184,10.1016/j.polymdegradstab.2025.111822,2025,4,Polymer Degradation and Stability,Agitation-enhanced mild solvolysis using hybrid solvents for accelerating recycling of carbon fiber-reinforced polymer,4,66
+W7154983545,10.1016/j.cej.2026.176444,2026,4,Chemical Engineering Journal,Selective depolymerization and upcycling of thermoset polyurethane: From waste foam to easily-degradable flame-retardant film,13,70
+W4283716457,10.1016/j.polymdegradstab.2022.110053,2022,3,Polymer Degradation and Stability,Organocatalyzed chemo-selective one-pot upcycling of polyester-block-polycarbonate,7,56
+W4411981585,10.1016/j.polymdegradstab.2025.111529,2025,3,Polymer Degradation and Stability,Depolymerisation of polyisoprene by olefin cross-metathesis at equilibrium,3,34
+W4416373741,10.1016/j.polymdegradstab.2025.111786,2025,3,Polymer Degradation and Stability,α‑amino acid‑derived poly(ester‑amide‑urethane): a potential bio-based elastomers with tunable mechanics and methanolysis-driven degradability,6,39
+W4416796199,10.1016/j.polymdegradstab.2025.111819,2025,3,Polymer Degradation and Stability,Chemical degradation and Upcycling of discarded polyester-spandex blended fabrics to high Tg transparent polyester,9,51
+W7147723095,10.1016/j.polymdegradstab.2026.112108,2026,3,Polymer Degradation and Stability,Solvent-free mechanochemical recycling of poly(ethylene terephthalate) at the hundred-kilogram scale under ambient conditions,6,41
+W4224261117,10.1007/s42823-022-00343-9,2022,2,Carbon letters,Assessment of carbon fibers recovered from lab-scale versus pilot-scale mechanochemical CFRP depolymerization process based on fastrack thermal oxidation-resistance characteristics,7,35
+W7162766503,10.1016/j.polymdegradstab.2026.112244,2026,2,Polymer Degradation and Stability,From waste to wealth: Advanced strategies and mechanisms for chemical recycling and upcycling of polymeric materials,6,187
+W7165559129,10.1016/j.polymdegradstab.2026.112295,2026,2,Polymer Degradation and Stability,Upcycling poly(ethylene terephthalate) (PET) waste into degradable epoxy thermosets with high glass-transition temperatures via activated-ester-functionalized PET,5,90
+W7169505817,10.1016/j.polymer.2026.130530,2026,2,Polymer,Sustainable upcycling of fractured SBS polymer networks in rejuvenated SBS-modified asphalt: Synergistic physicochemical inhibition of thermo-oxidative degradation,5,56
+W7125632339,10.1016/j.polymdegradstab.2026.111959,2026,1,Polymer Degradation and Stability,In-situ monitoring temporal evolution of functional groups for decoupling multi-stage depolymerization kinetics of polyurethane foam,7,27
+W7128838223,10.1016/j.polymdegradstab.2026.111996,2026,1,Polymer Degradation and Stability,A hydroxyl and epoxy terminated hyperbranched polymer toughened epoxy resin with excellent mechanical properties and closed-loop recyclability,9,47
+W7140107869,10.1016/j.polymdegradstab.2026.112078,2026,1,Polymer Degradation and Stability,Upcycling of polyethylene waste to biodegradable polyesters via oxidative conversion,4,42
+W7167846954,10.1021/acssuschemeng.6c04150,2026,1,ACS Sustainable Chemistry & Engineering,Technoeconomic Analysis of Plastic Chemical Upcycling via Nitric Acid Thermal Oxidation,5,107
+W7202139825,10.1016/j.polymdegradstab.2026.112390,2026,1,Polymer Degradation and Stability,"Upcycling wind turbine blade waste into P/N/Zn/Si‑rich hybrid coatings for thermally stable, thermally insulating and sound‑absorbing polyurethane foams",6,68
+W7204163340,10.1016/j.polymdegradstab.2026.112417,2026,1,Polymer Degradation and Stability,Life cycle assessment-validated aminolysis upcycling of PET waste into nitrogen-rich carbon dots for phosphorus-free flame-retardant polyamides,14,39
+W7124571888,10.1016/j.polymdegradstab.2026.111949,2026,0,Polymer Degradation and Stability,From simulation to distribution: A novel approach to depolymerization kinetics using PHB hydrolysis as a case study,7,37
+W7148887531,10.1016/j.polymdegradstab.2026.112111,2026,0,Polymer Degradation and Stability,Chemical recycling of end-of-life polycarbonate waste to maximize phenol yield using catalysts and process intensification in sub-critical water,4,30
+W7155063942,10.1016/j.polymdegradstab.2026.112593,2026,0,Polymer Degradation and Stability,Unveiling the role of Brønsted and Lewis active sites over HZSM-5 for polypropylene upcycling via ReaxFF MD and DFT simulations,6,90
+W7155157682,10.1016/j.polymdegradstab.2026.112148,2026,0,Polymer Degradation and Stability,Harnessing microbial consortia-based bioprocess for polyolefins waste upcycling to polyhydroxyalkanoates: optimization of a fed-batch process with hybrid feeding strategy,6,59
+W7160240301,10.1016/j.polymdegradstab.2026.112199,2026,0,Polymer Degradation and Stability,Heterogeneous waste integration of PET and cyanate ester thermosets for developing fully upcyclable co-crosslinked polymers via nucleophilic aromatic substitution,7,36
+W7165387971,10.1016/j.polymdegradstab.2026.112289,2026,0,Polymer Degradation and Stability,Upcycling epoxy resin into bisphenol a via oxidation-alkaline degradation cascade strategy,5,33
+W7166557864,10.1016/j.polymdegradstab.2026.112307,2026,0,Polymer Degradation and Stability,Chaotrope-assisted aqueous depolymerization of polycarbonate with spontaneous catalyst regeneration,4,37
+W7169859530,10.1016/j.polymdegradstab.2026.112341,2026,0,Polymer Degradation and Stability,Depolymerization of polylactic acid through salt-engineered carbon catalysis,11,56
+W7171558358,10.1016/j.polymdegradstab.2026.112343,2026,0,Polymer Degradation and Stability,Resolving mobility-diffusion-reaction coupling in thermoset chemical recycling through in-situ dielectric spectroscopy with DRT analysis,9,34
+W7172306911,10.1016/j.polymdegradstab.2026.112376,2026,0,Polymer Degradation and Stability,DBN-catalyzed separation-free upcycling of waste composite insulator cores into glass fiber-reinforced polyurethane,11,83
+W7201859303,10.1016/j.polymdegradstab.2026.112387,2026,0,Polymer Degradation and Stability,Closed-loop recycling of post-consumer PET oligomers via solid-state repolymerization,3,69
+W7212351142,10.1016/j.polymdegradstab.2026.112461,2026,0,Polymer Degradation and Stability,Dynamic Epoxy adhesives via rigid-flexible heterogeneous design for synergistic mechanical robustness and upcycling,9,77
+W7212694315,10.1016/j.polymdegradstab.2026.112466,2026,0,Polymer Degradation and Stability,Reaction pathway engineering enables sequence-regulated upcycling of post-consumer PET into tunable sustainable copolyesters,4,47
+W7213460338,10.1016/j.polymdegradstab.2026.112471,2026,0,Polymer Degradation and Stability,Recovery of aromatic diamines from aramid fibres via ZSM-5 assisted hydrothermal depolymerization under subcritical water conditions,4,45
+W7214167191,10.1016/j.polymdegradstab.2026.112479,2026,0,Polymer Degradation and Stability,Solvent-free aminolytic depolymerization and value-added reuse of waste polyurea in reactive coatings,13,55
+W7220648171,10.1016/j.polymdegradstab.2026.112523,2026,0,Polymer Degradation and Stability,Fire-triggered network formation in phthalonitrile-containing thermoplastic polyamides with enhanced performance and chemical recyclability,9,48
+W7222904783,10.1016/j.polymdegradstab.2026.112549,2026,0,Polymer Degradation and Stability,Bromide-mediated carbonization of LLDPE into CNTs for functional upcycling and efficient photothermal conversion,11,50
+W7223043299,10.1016/j.checir.2026.100179,2026,0,Chem Circularity,Life cycle assessment of mixed-plastic chemical upcycling via nitric acid thermal oxidation,5,141
+W7224966934,10.1016/j.polymdegradstab.2026.112573,2026,0,Polymer Degradation and Stability,Upcycling of PET into high-performance biodegradable polyesters via a one-pot cascade reaction approach,6,61
+W7225184489,10.1016/j.polymdegradstab.2026.112577,2026,0,Polymer Degradation and Stability,Recycling poly(ethylene terephthalate) in PET/PEF mixed wastes via Urea:Zinc acetate eutectic-solvent: One-pot glycolysis and polyesterification,5,61
