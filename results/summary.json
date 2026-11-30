@@ -2798,7 +2798,1575 @@
             }
           }
         }
+      },
+      "joint_cluster_bootstrap": {
+        "description": "Joint journal-clustered bootstrap (seed 42, B = 10,000).\n\nJournals are resampled with replacement from the union of all unique journals across the\nthree communities; each resampled journal carries its paper counts in aging, catalytic and\nbattery simultaneously. Paper-weighted medians/means are computed per field on every\nreplicate, so between-field differences inherit the covariance induced by shared journals.",
+        "seed": 42,
+        "B": 10000,
+        "openalex_2yr_mean_citedness": {
+          "all": {
+            "n_journals_union": 219,
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": {
+                  "estimate": 8.71,
+                  "ci95": [
+                    5.59,
+                    8.71
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.691800000000001,
+                  "ci95": [
+                    6.574846839126276,
+                    8.34396312994071
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 96,
+                "n_papers": 308,
+                "median": {
+                  "estimate": 8.71,
+                  "ci95": [
+                    7.87,
+                    13.09
+                  ]
+                },
+                "mean": {
+                  "estimate": 11.146590909090909,
+                  "ci95": [
+                    9.588522487352794,
+                    13.74624282966662
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.64,
+                  "ci95": [
+                    10.87,
+                    19.29
+                  ]
+                },
+                "mean": {
+                  "estimate": 15.708181818181822,
+                  "ci95": [
+                    13.091849691754431,
+                    17.884384434451746
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": 0.0,
+                  "ci95": [
+                    -6.1499999999999995,
+                    0.0
+                  ],
+                  "p_boot": 0.8869113088691131,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -3.4547909090909084,
+                  "ci95": [
+                    -6.499092311889611,
+                    -1.6532765823359725
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -7.93,
+                  "ci95": [
+                    -12.349999999999998,
+                    -2.709000000000014
+                  ],
+                  "p_boot": 0.0007999200079992001,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -8.016381818181822,
+                  "ci95": [
+                    -10.481123345096504,
+                    -5.381320656189018
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -7.93,
+                  "ci95": [
+                    -10.579999999999998,
+                    -1.1799999999999997
+                  ],
+                  "p_boot": 0.0131986801319868,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -4.5615909090909135,
+                  "ci95": [
+                    -7.122147405727538,
+                    -1.1557775084338604
+                  ],
+                  "p_boot": 0.008799120087991202,
+                  "n_valid_replicates": 10000
+                }
+              }
+            }
+          },
+          "excluding_PDS": {
+            "n_journals_union": 218,
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": {
+                  "estimate": 6.89,
+                  "ci95": [
+                    5.35,
+                    7.27
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.161406844106464,
+                  "ci95": [
+                    6.372460226630177,
+                    8.032764707331493
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 95,
+                "n_papers": 223,
+                "median": {
+                  "estimate": 10.61,
+                  "ci95": [
+                    7.87,
+                    13.09
+                  ]
+                },
+                "mean": {
+                  "estimate": 12.075336322869958,
+                  "ci95": [
+                    10.074930429236911,
+                    14.178788981958764
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.64,
+                  "ci95": [
+                    10.87,
+                    19.29
+                  ]
+                },
+                "mean": {
+                  "estimate": 15.708181818181822,
+                  "ci95": [
+                    13.021951078971533,
+                    17.86246575448361
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -3.7199999999999998,
+                  "ci95": [
+                    -7.24,
+                    -0.6000000000000005
+                  ],
+                  "p_boot": 0.0035996400359964,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -4.913929478763494,
+                  "ci95": [
+                    -6.954738181963742,
+                    -2.9999789109442005
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -9.75,
+                  "ci95": [
+                    -12.809999999999999,
+                    -3.929999999999999
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -8.546774974075358,
+                  "ci95": [
+                    -10.8492682145256,
+                    -5.827233134563716
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -6.030000000000001,
+                  "ci95": [
+                    -10.669999999999998,
+                    -0.23000000000000043
+                  ],
+                  "p_boot": 0.032596740325967405,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -3.632845495311864,
+                  "ci95": [
+                    -6.365449904679624,
+                    -0.6091297808930884
+                  ],
+                  "p_boot": 0.016998300169983,
+                  "n_valid_replicates": 10000
+                }
+              }
+            }
+          }
+        },
+        "scimago_2025_cites_per_doc_2yr": {
+          "all": {
+            "n_journals_union": 217,
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": {
+                  "estimate": 8.195,
+                  "ci95": [
+                    5.244999999999999,
+                    8.48
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.369999999999999,
+                  "ci95": [
+                    6.200795910828025,
+                    8.071872782820812
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 94,
+                "n_papers": 306,
+                "median": {
+                  "estimate": 8.48,
+                  "ci95": [
+                    7.59,
+                    12.75
+                  ]
+                },
+                "mean": {
+                  "estimate": 10.530392156862742,
+                  "ci95": [
+                    9.204888569989928,
+                    12.765489209726443
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.74,
+                  "ci95": [
+                    12.06,
+                    19.73
+                  ]
+                },
+                "mean": {
+                  "estimate": 16.205568181818183,
+                  "ci95": [
+                    13.125319970453932,
+                    18.87809929273493
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -0.28500000000000014,
+                  "ci95": [
+                    -6.51,
+                    0.0
+                  ],
+                  "p_boot": 0.8429157084291571,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -3.160392156862743,
+                  "ci95": [
+                    -5.849745659165735,
+                    -1.545708708002012
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -8.544999999999998,
+                  "ci95": [
+                    -13.64075,
+                    -3.859875000000002
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -8.835568181818184,
+                  "ci95": [
+                    -11.790572268478142,
+                    -5.76929553255321
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -8.259999999999998,
+                  "ci95": [
+                    -11.529999999999998,
+                    -2.079250000000011
+                  ],
+                  "p_boot": 0.006799320067993201,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -5.675176024955441,
+                  "ci95": [
+                    -8.589064275372271,
+                    -2.072852638423406
+                  ],
+                  "p_boot": 0.0013998600139986002,
+                  "n_valid_replicates": 10000
+                }
+              }
+            }
+          },
+          "excluding_PDS": {
+            "n_journals_union": 216,
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": {
+                  "estimate": 6.13,
+                  "ci95": [
+                    5.09,
+                    6.84
+                  ]
+                },
+                "mean": {
+                  "estimate": 6.791787072243345,
+                  "ci95": [
+                    6.017815111815959,
+                    7.709195681772339
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 93,
+                "n_papers": 221,
+                "median": {
+                  "estimate": 9.03,
+                  "ci95": [
+                    7.59,
+                    12.93
+                  ]
+                },
+                "mean": {
+                  "estimate": 11.319004524886873,
+                  "ci95": [
+                    9.582469960736763,
+                    13.175643858360267
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.74,
+                  "ci95": [
+                    12.06,
+                    19.23
+                  ]
+                },
+                "mean": {
+                  "estimate": 16.205568181818183,
+                  "ci95": [
+                    13.043386704643328,
+                    18.820956547488887
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -2.8999999999999995,
+                  "ci95": [
+                    -7.2700000000000005,
+                    -1.1099999999999994
+                  ],
+                  "p_boot": 0.0011998800119988001,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -4.527217452643528,
+                  "ci95": [
+                    -6.230682775596894,
+                    -2.9152408622684516
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -10.61,
+                  "ci95": [
+                    -13.95,
+                    -5.930000000000001
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -9.413781109574838,
+                  "ci95": [
+                    -12.087605090275158,
+                    -6.1361297062566384
+                  ],
+                  "p_boot": 0.00019998000199980003,
+                  "n_valid_replicates": 10000
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -7.709999999999999,
+                  "ci95": [
+                    -11.64,
+                    -1.1899999999999995
+                  ],
+                  "p_boot": 0.023797620237976203,
+                  "n_valid_replicates": 10000
+                },
+                "mean": {
+                  "estimate": -4.88656365693131,
+                  "ci95": [
+                    -7.866670356633579,
+                    -1.4588656974677081
+                  ],
+                  "p_boot": 0.0051994800519948,
+                  "n_valid_replicates": 10000
+                }
+              }
+            }
+          }
+        }
       }
     }
+  },
+  "sensitivity_v3": {
+    "similarity_decomposition": {
+      "prevalence_definition": "abstract-reported prevalence: papers whose reconstructed OpenAlex abstract matches the item / papers with a non-empty abstract",
+      "polymer_families": [
+        "polyolefin",
+        "polyester",
+        "polyether",
+        "pu_pa_pi",
+        "fluoro",
+        "ps",
+        "epoxy_acryl"
+      ],
+      "physicochemical": [
+        "scission",
+        "crosslink",
+        "radicals",
+        "hydrolysis",
+        "structure",
+        "thermal_stab",
+        "interface"
+      ],
+      "results": {
+        "methods_all|aging|catalytic": {
+          "cosine": 0.7771520742240297,
+          "weighted_jaccard": 0.1674476987447699,
+          "n_shared_present": 7,
+          "n_union_present": 17,
+          "set_jaccard": 0.4117647058823529,
+          "dot": 0.045588235294117645
+        },
+        "methods_all|aging|battery": {
+          "cosine": 0.24750798619676928,
+          "weighted_jaccard": 0.15590892474802864,
+          "n_shared_present": 5,
+          "n_union_present": 17,
+          "set_jaccard": 0.29411764705882354,
+          "dot": 0.11780690537084397
+        },
+        "methods_all|catalytic|battery": {
+          "cosine": 0.3416230182298773,
+          "weighted_jaccard": 0.10669060669060669,
+          "n_shared_present": 2,
+          "n_union_present": 10,
+          "set_jaccard": 0.2,
+          "dot": 0.03241911021233569
+        },
+        "methods_excl_mechanical|aging|catalytic": {
+          "cosine": 0.565568350335692,
+          "weighted_jaccard": 0.15074514849362067,
+          "n_shared_present": 6,
+          "n_union_present": 16,
+          "set_jaccard": 0.375,
+          "dot": 0.016381668946648425
+        },
+        "methods_excl_mechanical|aging|battery": {
+          "cosine": 0.07101043683302051,
+          "weighted_jaccard": 0.057853515266474934,
+          "n_shared_present": 4,
+          "n_union_present": 16,
+          "set_jaccard": 0.25,
+          "dot": 0.02420076726342711
+        },
+        "methods_excl_mechanical|catalytic|battery": {
+          "cosine": 0.18749458229075924,
+          "weighted_jaccard": 0.05693824841512093,
+          "n_shared_present": 1,
+          "n_union_present": 9,
+          "set_jaccard": 0.1111111111111111,
+          "dot": 0.011185540950455005
+        },
+        "objects_polymer_families|aging|catalytic": {
+          "cosine": 0.858940148508211,
+          "weighted_jaccard": 0.5320991170606666,
+          "n_shared_present": 5,
+          "n_union_present": 5,
+          "set_jaccard": 1.0,
+          "dot": 0.1853625170998632
+        },
+        "objects_polymer_families|aging|battery": {
+          "cosine": 0.4562322652562547,
+          "weighted_jaccard": 0.2359665006790403,
+          "n_shared_present": 3,
+          "n_union_present": 7,
+          "set_jaccard": 0.42857142857142855,
+          "dot": 0.057320971867007665
+        },
+        "objects_polymer_families|catalytic|battery": {
+          "cosine": 0.27760265907235143,
+          "weighted_jaccard": 0.1287580670549347,
+          "n_shared_present": 3,
+          "n_union_present": 7,
+          "set_jaccard": 0.42857142857142855,
+          "dot": 0.05994059656218403
+        },
+        "objects_physicochemical|aging|catalytic": {
+          "cosine": 0.20356197011356397,
+          "weighted_jaccard": 0.14497318464288753,
+          "n_shared_present": 5,
+          "n_union_present": 7,
+          "set_jaccard": 0.7142857142857143,
+          "dot": 0.059097127222982215
+        },
+        "objects_physicochemical|aging|battery": {
+          "cosine": 0.2393711752080193,
+          "weighted_jaccard": 0.2571700038709223,
+          "n_shared_present": 5,
+          "n_union_present": 7,
+          "set_jaccard": 0.7142857142857143,
+          "dot": 0.10786445012787724
+        },
+        "objects_physicochemical|catalytic|battery": {
+          "cosine": 0.08421136065002943,
+          "weighted_jaccard": 0.08635721996180352,
+          "n_shared_present": 3,
+          "n_union_present": 7,
+          "set_jaccard": 0.42857142857142855,
+          "dot": 0.02271865520728008
+        },
+        "objects_all|aging|catalytic": {
+          "cosine": 0.42393243644551404,
+          "weighted_jaccard": 0.3105313162318205,
+          "n_shared_present": 10,
+          "n_union_present": 12,
+          "set_jaccard": 0.8333333333333334,
+          "dot": 0.2444596443228454
+        },
+        "objects_all|aging|battery": {
+          "cosine": 0.2865195318871443,
+          "weighted_jaccard": 0.24903990106099064,
+          "n_shared_present": 8,
+          "n_union_present": 14,
+          "set_jaccard": 0.5714285714285714,
+          "dot": 0.16518542199488492
+        },
+        "objects_all|catalytic|battery": {
+          "cosine": 0.15178821313921442,
+          "weighted_jaccard": 0.10812558083154877,
+          "n_shared_present": 6,
+          "n_union_present": 14,
+          "set_jaccard": 0.42857142857142855,
+          "dot": 0.0826592517694641
+        }
+      },
+      "mechanical_testing": {
+        "aging|catalytic": {
+          "prevalence_a": 0.3588235294117647,
+          "prevalence_b": 0.08139534883720931,
+          "product": 0.029206566347469223,
+          "share_of_dot_product_pct": 64.06601650412604
+        },
+        "aging|battery": {
+          "prevalence_a": 0.3588235294117647,
+          "prevalence_b": 0.2608695652173913,
+          "product": 0.09360613810741687,
+          "share_of_dot_product_pct": 79.45725915875171
+        },
+        "catalytic|battery": {
+          "prevalence_a": 0.08139534883720931,
+          "prevalence_b": 0.2608695652173913,
+          "product": 0.021233569261880688,
+          "share_of_dot_product_pct": 65.49707602339181
+        }
+      }
+    },
+    "citation_breadth_intensity": {
+      "aging->aging": {
+        "citing_field": "aging",
+        "cited_field": "aging",
+        "n_papers": 400,
+        "papers_citing": 157,
+        "paper_frac": 0.3925,
+        "matching_refs": 363,
+        "total_refs": 20922,
+        "ref_frac": 0.017350157728706624,
+        "refs_per_citing_paper": 2.3121019108280256,
+        "refs_per_paper": 0.9075,
+        "mean_total_refs_per_paper": 52.305
+      },
+      "aging->catalytic": {
+        "citing_field": "aging",
+        "cited_field": "catalytic",
+        "n_papers": 400,
+        "papers_citing": 17,
+        "paper_frac": 0.0425,
+        "matching_refs": 67,
+        "total_refs": 20922,
+        "ref_frac": 0.0032023707102571456,
+        "refs_per_citing_paper": 3.9411764705882355,
+        "refs_per_paper": 0.1675,
+        "mean_total_refs_per_paper": 52.305
+      },
+      "aging->battery": {
+        "citing_field": "aging",
+        "cited_field": "battery",
+        "n_papers": 400,
+        "papers_citing": 1,
+        "paper_frac": 0.0025,
+        "matching_refs": 2,
+        "total_refs": 20922,
+        "ref_frac": 9.559315553006405e-05,
+        "refs_per_citing_paper": 2.0,
+        "refs_per_paper": 0.005,
+        "mean_total_refs_per_paper": 52.305
+      },
+      "catalytic->aging": {
+        "citing_field": "catalytic",
+        "cited_field": "aging",
+        "n_papers": 309,
+        "papers_citing": 30,
+        "paper_frac": 0.0970873786407767,
+        "matching_refs": 50,
+        "total_refs": 24362,
+        "ref_frac": 0.002052376652163205,
+        "refs_per_citing_paper": 1.6666666666666667,
+        "refs_per_paper": 0.16181229773462782,
+        "mean_total_refs_per_paper": 78.84142394822007
+      },
+      "catalytic->catalytic": {
+        "citing_field": "catalytic",
+        "cited_field": "catalytic",
+        "n_papers": 309,
+        "papers_citing": 248,
+        "paper_frac": 0.8025889967637541,
+        "matching_refs": 1674,
+        "total_refs": 24362,
+        "ref_frac": 0.0687135703144241,
+        "refs_per_citing_paper": 6.75,
+        "refs_per_paper": 5.41747572815534,
+        "mean_total_refs_per_paper": 78.84142394822007
+      },
+      "catalytic->battery": {
+        "citing_field": "catalytic",
+        "cited_field": "battery",
+        "n_papers": 309,
+        "papers_citing": 11,
+        "paper_frac": 0.03559870550161812,
+        "matching_refs": 11,
+        "total_refs": 24362,
+        "ref_frac": 0.0004515228634759051,
+        "refs_per_citing_paper": 1.0,
+        "refs_per_paper": 0.03559870550161812,
+        "mean_total_refs_per_paper": 78.84142394822007
+      },
+      "battery->aging": {
+        "citing_field": "battery",
+        "cited_field": "aging",
+        "n_papers": 264,
+        "papers_citing": 0,
+        "paper_frac": 0.0,
+        "matching_refs": 0,
+        "total_refs": 19736,
+        "ref_frac": 0.0,
+        "refs_per_citing_paper": 0.0,
+        "refs_per_paper": 0.0,
+        "mean_total_refs_per_paper": 74.75757575757575
+      },
+      "battery->catalytic": {
+        "citing_field": "battery",
+        "cited_field": "catalytic",
+        "n_papers": 264,
+        "papers_citing": 1,
+        "paper_frac": 0.003787878787878788,
+        "matching_refs": 1,
+        "total_refs": 19736,
+        "ref_frac": 5.066882853668423e-05,
+        "refs_per_citing_paper": 1.0,
+        "refs_per_paper": 0.003787878787878788,
+        "mean_total_refs_per_paper": 74.75757575757575
+      },
+      "battery->battery": {
+        "citing_field": "battery",
+        "cited_field": "battery",
+        "n_papers": 264,
+        "papers_citing": 197,
+        "paper_frac": 0.7462121212121212,
+        "matching_refs": 803,
+        "total_refs": 19736,
+        "ref_frac": 0.04068706931495744,
+        "refs_per_citing_paper": 4.0761421319796955,
+        "refs_per_paper": 3.0416666666666665,
+        "mean_total_refs_per_paper": 74.75757575757575
+      }
+    },
+    "battery_strict": {
+      "regex": "\\b(?:degrad\\w*|aging|ageing|decompos\\w*|chemical(?:ly)? stab\\w*|side[- ]reactions?|failures?|capacity (?:fad\\w*|decay|loss)|thermal(?:ly)? stab\\w*|hydroly\\w*|oxidati\\w*|scission)\\b",
+      "search_fields": "title OR reconstructed abstract",
+      "n_full": 264,
+      "n_strict": 84,
+      "n_strict_title_only": 9,
+      "rows": [
+        {
+          "variant": "battery_full",
+          "n_papers": 264,
+          "n_with_abstract": 184,
+          "n_matched_in_title": 9,
+          "oa_n": 264,
+          "oa_median": 16.64,
+          "oa_q25": 9.19,
+          "oa_q75": 19.29,
+          "oa_mean": 15.708181818181819,
+          "oa_sd": 6.949436864039613,
+          "oa_pct_ge_10": 70.83333333333334,
+          "oa_pct_ge_15": 58.71212121212122,
+          "scimago_n": 264,
+          "scimago_median": 16.74,
+          "scimago_q25": 9.05,
+          "scimago_q75": 20.04,
+          "scimago_mean": 16.205568181818183,
+          "scimago_sd": 7.6452528362831,
+          "scimago_pct_ge_10": 72.72727272727273,
+          "scimago_pct_ge_15": 59.09090909090909,
+          "mw_aging_all_vs_variant_U": 16375.5,
+          "mw_aging_all_vs_variant_p": 1.0971314129587721e-51,
+          "mw_aging_all_vs_variant_A": 0.15507102272727272,
+          "mw_aging_excl_pds_vs_variant_U": 8840.5,
+          "mw_aging_excl_pds_vs_variant_p": 1.2988083281001474e-49,
+          "mw_aging_excl_pds_vs_variant_A": 0.12732601682221453,
+          "mw_catalytic_all_vs_variant_U": 24111.0,
+          "mw_catalytic_all_vs_variant_p": 4.012885492815651e-17,
+          "mw_catalytic_all_vs_variant_A": 0.2965244982290437,
+          "mw_catalytic_excl_pds_vs_variant_U": 19436.0,
+          "mw_catalytic_excl_pds_vs_variant_p": 1.0095404562994132e-10,
+          "mw_catalytic_excl_pds_vs_variant_A": 0.33013996466911266,
+          "variant_cites_aging_paper_frac": 0.0,
+          "variant_cites_aging_papers": 0,
+          "variant_cites_aging_refs": 0,
+          "aging_cites_variant_paper_frac": 0.0025,
+          "aging_cites_variant_papers": 1,
+          "aging_cites_variant_refs": 2,
+          "variant_cites_catalytic_paper_frac": 0.003787878787878788,
+          "variant_cites_catalytic_papers": 1,
+          "variant_cites_catalytic_refs": 1,
+          "catalytic_cites_variant_paper_frac": 0.03559870550161812,
+          "catalytic_cites_variant_papers": 11,
+          "catalytic_cites_variant_refs": 11,
+          "methods_all_aging_cosine": 0.24750798619676928,
+          "methods_all_aging_weighted_jaccard": 0.15590892474802864,
+          "methods_all_aging_set_jaccard": 0.29411764705882354,
+          "methods_excl_mechanical_aging_cosine": 0.07101043683302051,
+          "methods_excl_mechanical_aging_weighted_jaccard": 0.057853515266474934,
+          "methods_excl_mechanical_aging_set_jaccard": 0.25,
+          "objects_polymer_families_aging_cosine": 0.4562322652562547,
+          "objects_polymer_families_aging_weighted_jaccard": 0.2359665006790403,
+          "objects_polymer_families_aging_set_jaccard": 0.42857142857142855,
+          "objects_physicochemical_aging_cosine": 0.2393711752080193,
+          "objects_physicochemical_aging_weighted_jaccard": 0.2571700038709223,
+          "objects_physicochemical_aging_set_jaccard": 0.7142857142857143,
+          "objects_all_aging_cosine": 0.2865195318871443,
+          "objects_all_aging_weighted_jaccard": 0.24903990106099064,
+          "objects_all_aging_set_jaccard": 0.5714285714285714,
+          "methods_all_catalytic_cosine": 0.3416230182298773,
+          "methods_all_catalytic_weighted_jaccard": 0.10669060669060669,
+          "methods_all_catalytic_set_jaccard": 0.2,
+          "methods_excl_mechanical_catalytic_cosine": 0.18749458229075924,
+          "methods_excl_mechanical_catalytic_weighted_jaccard": 0.05693824841512093,
+          "methods_excl_mechanical_catalytic_set_jaccard": 0.1111111111111111,
+          "objects_polymer_families_catalytic_cosine": 0.27760265907235143,
+          "objects_polymer_families_catalytic_weighted_jaccard": 0.1287580670549347,
+          "objects_polymer_families_catalytic_set_jaccard": 0.42857142857142855,
+          "objects_physicochemical_catalytic_cosine": 0.08421136065002943,
+          "objects_physicochemical_catalytic_weighted_jaccard": 0.08635721996180352,
+          "objects_physicochemical_catalytic_set_jaccard": 0.42857142857142855,
+          "objects_all_catalytic_cosine": 0.15178821313921442,
+          "objects_all_catalytic_weighted_jaccard": 0.10812558083154877,
+          "objects_all_catalytic_set_jaccard": 0.42857142857142855
+        },
+        {
+          "variant": "battery_strict",
+          "n_papers": 84,
+          "n_with_abstract": 83,
+          "n_matched_in_title": 9,
+          "oa_n": 84,
+          "oa_median": 16.64,
+          "oa_q25": 8.29,
+          "oa_q75": 20.54,
+          "oa_mean": 15.31607142857143,
+          "oa_sd": 7.614980324612407,
+          "oa_pct_ge_10": 67.85714285714286,
+          "oa_pct_ge_15": 53.57142857142857,
+          "scimago_n": 84,
+          "scimago_median": 16.6,
+          "scimago_q25": 7.67,
+          "scimago_q75": 20.195,
+          "scimago_mean": 16.07357142857143,
+          "scimago_sd": 8.707898179565484,
+          "scimago_pct_ge_10": 67.85714285714286,
+          "scimago_pct_ge_15": 54.761904761904766,
+          "mw_aging_all_vs_variant_U": 7078.0,
+          "mw_aging_all_vs_variant_p": 3.189859808308522e-17,
+          "mw_aging_all_vs_variant_A": 0.2106547619047619,
+          "mw_aging_excl_pds_vs_variant_U": 3653.0,
+          "mw_aging_excl_pds_vs_variant_p": 2.5011051213643947e-20,
+          "mw_aging_excl_pds_vs_variant_A": 0.16535397428933551,
+          "mw_catalytic_all_vs_variant_U": 8793.0,
+          "mw_catalytic_all_vs_variant_p": 6.0531759265392526e-06,
+          "mw_catalytic_all_vs_variant_A": 0.33986549165120594,
+          "mw_catalytic_excl_pds_vs_variant_U": 6668.0,
+          "mw_catalytic_excl_pds_vs_variant_p": 9.930978282046804e-05,
+          "mw_catalytic_excl_pds_vs_variant_A": 0.3559683963271407,
+          "variant_cites_aging_paper_frac": 0.0,
+          "variant_cites_aging_papers": 0,
+          "variant_cites_aging_refs": 0,
+          "aging_cites_variant_paper_frac": 0.0,
+          "aging_cites_variant_papers": 0,
+          "aging_cites_variant_refs": 0,
+          "variant_cites_catalytic_paper_frac": 0.0,
+          "variant_cites_catalytic_papers": 0,
+          "variant_cites_catalytic_refs": 0,
+          "catalytic_cites_variant_paper_frac": 0.0,
+          "catalytic_cites_variant_papers": 0,
+          "catalytic_cites_variant_refs": 0,
+          "methods_all_aging_cosine": 0.240880671158694,
+          "methods_all_aging_weighted_jaccard": 0.1467537794445095,
+          "methods_all_aging_set_jaccard": 0.11764705882352941,
+          "methods_excl_mechanical_aging_cosine": 0.07220803300389836,
+          "methods_excl_mechanical_aging_weighted_jaccard": 0.05535106126801748,
+          "methods_excl_mechanical_aging_set_jaccard": 0.0625,
+          "objects_polymer_families_aging_cosine": 0.44717519840609565,
+          "objects_polymer_families_aging_weighted_jaccard": 0.22014229064613947,
+          "objects_polymer_families_aging_set_jaccard": 0.2857142857142857,
+          "objects_physicochemical_aging_cosine": 0.27062100108482373,
+          "objects_physicochemical_aging_weighted_jaccard": 0.23575841994356941,
+          "objects_physicochemical_aging_set_jaccard": 0.5714285714285714,
+          "objects_all_aging_cosine": 0.31010510607566055,
+          "objects_all_aging_weighted_jaccard": 0.22982700954659227,
+          "objects_all_aging_set_jaccard": 0.42857142857142855,
+          "methods_all_catalytic_cosine": 0.3217611624876125,
+          "methods_all_catalytic_weighted_jaccard": 0.08929145674777576,
+          "methods_all_catalytic_set_jaccard": 0.125,
+          "methods_excl_mechanical_catalytic_cosine": 0.16916661696050034,
+          "methods_excl_mechanical_catalytic_weighted_jaccard": 0.03311867525298987,
+          "methods_excl_mechanical_catalytic_set_jaccard": 0.0,
+          "objects_polymer_families_catalytic_cosine": 0.2606737061782673,
+          "objects_polymer_families_catalytic_weighted_jaccard": 0.12279975150134605,
+          "objects_polymer_families_catalytic_set_jaccard": 0.2857142857142857,
+          "objects_physicochemical_catalytic_cosine": 0.08202848760395452,
+          "objects_physicochemical_catalytic_weighted_jaccard": 0.08003488806745027,
+          "objects_physicochemical_catalytic_set_jaccard": 0.2857142857142857,
+          "objects_all_catalytic_cosine": 0.14716647273009067,
+          "objects_all_catalytic_weighted_jaccard": 0.10144747210816643,
+          "objects_all_catalytic_set_jaccard": 0.2857142857142857
+        }
+      ]
+    },
+    "aging_boundary": {
+      "scan_regex": "\\b(?:\\w*recycl\\w*|upcycl\\w*|depolymeri[sz]\\w*|valori[sz]\\w*|recover\\w*|reclam\\w*|devulcani[sz]\\w*|circular\\w*|chemolys\\w*|solvolys\\w*|pyrolys\\w*)\\b",
+      "n_flagged": 43,
+      "n_B": 14,
+      "n_M": 12,
+      "n_N": 17,
+      "rows": [
+        {
+          "variant": "aging_full",
+          "n_papers": 400,
+          "n_with_abstract": 170,
+          "n_pds": 137,
+          "oa_n": 400,
+          "oa_median": 8.71,
+          "oa_q25": 5.51,
+          "oa_q75": 8.71,
+          "oa_mean": 7.691800000000001,
+          "oa_sd": 3.949061594695219,
+          "oa_pct_ge_10": 10.75,
+          "oa_pct_ge_15": 1.0,
+          "mw_vs_catalytic_U": 41265.5,
+          "mw_vs_catalytic_p": 1.9122572389535248e-14,
+          "mw_vs_catalytic_A": 0.33494724025974026,
+          "mw_vs_battery_U": 16375.5,
+          "mw_vs_battery_p": 1.0971314129587721e-51,
+          "mw_vs_battery_A": 0.15507102272727272,
+          "oa_exclPDS_median": 6.89,
+          "oa_exclPDS_pct_ge_15": 1.520912547528517,
+          "mw_exclPDS_vs_catalytic_U": 16303.0,
+          "mw_exclPDS_vs_catalytic_p": 3.1124288670141483e-17,
+          "mw_exclPDS_vs_catalytic_A": 0.27797575406230285,
+          "variant_cites_catalytic_paper_frac": 0.0425,
+          "variant_cites_catalytic_papers": 17,
+          "variant_cites_catalytic_refs": 67,
+          "variant_cites_catalytic_ref_frac": 0.0032023707102571456,
+          "catalytic_cites_variant_paper_frac": 0.0970873786407767,
+          "catalytic_cites_variant_papers": 30,
+          "catalytic_cites_variant_refs": 50,
+          "catalytic_cites_variant_ref_frac": 0.002052376652163205,
+          "methods_all_catalytic_cosine": 0.7771520742240297,
+          "methods_all_catalytic_weighted_jaccard": 0.1674476987447699,
+          "methods_all_catalytic_set_jaccard": 0.4117647058823529,
+          "methods_excl_mechanical_catalytic_cosine": 0.565568350335692,
+          "methods_excl_mechanical_catalytic_weighted_jaccard": 0.15074514849362067,
+          "methods_excl_mechanical_catalytic_set_jaccard": 0.375,
+          "objects_polymer_families_catalytic_cosine": 0.858940148508211,
+          "objects_polymer_families_catalytic_weighted_jaccard": 0.5320991170606666,
+          "objects_polymer_families_catalytic_set_jaccard": 1.0,
+          "objects_physicochemical_catalytic_cosine": 0.20356197011356397,
+          "objects_physicochemical_catalytic_weighted_jaccard": 0.14497318464288753,
+          "objects_physicochemical_catalytic_set_jaccard": 0.7142857142857143,
+          "objects_all_catalytic_cosine": 0.42393243644551404,
+          "objects_all_catalytic_weighted_jaccard": 0.3105313162318205,
+          "objects_all_catalytic_set_jaccard": 0.8333333333333334
+        },
+        {
+          "variant": "aging_excl_boundary_B",
+          "n_papers": 386,
+          "n_with_abstract": 160,
+          "n_pds": 135,
+          "oa_n": 386,
+          "oa_median": 8.71,
+          "oa_q25": 5.51,
+          "oa_q75": 8.71,
+          "oa_mean": 7.690595854922281,
+          "oa_sd": 3.960466312224924,
+          "oa_pct_ge_10": 10.621761658031089,
+          "oa_pct_ge_15": 0.7772020725388601,
+          "mw_vs_catalytic_U": 39941.0,
+          "mw_vs_catalytic_p": 4.21591350370446e-14,
+          "mw_vs_catalytic_A": 0.3359548482605477,
+          "mw_vs_battery_U": 15803.0,
+          "mw_vs_battery_p": 5.538424467972377e-51,
+          "mw_vs_battery_A": 0.1550773276809546,
+          "oa_exclPDS_median": 6.57,
+          "oa_exclPDS_pct_ge_15": 1.1952191235059761,
+          "mw_exclPDS_vs_catalytic_U": 15433.5,
+          "mw_exclPDS_vs_catalytic_p": 3.3062500449195316e-17,
+          "mw_exclPDS_vs_catalytic_A": 0.2757311560931163,
+          "variant_cites_catalytic_paper_frac": 0.025906735751295335,
+          "variant_cites_catalytic_papers": 10,
+          "variant_cites_catalytic_refs": 43,
+          "variant_cites_catalytic_ref_frac": 0.002143035135808622,
+          "catalytic_cites_variant_paper_frac": 0.06796116504854369,
+          "catalytic_cites_variant_papers": 21,
+          "catalytic_cites_variant_refs": 29,
+          "catalytic_cites_variant_ref_frac": 0.0011903784582546588,
+          "methods_all_catalytic_cosine": 0.7659065855445121,
+          "methods_all_catalytic_weighted_jaccard": 0.15665458311755567,
+          "methods_all_catalytic_set_jaccard": 0.4117647058823529,
+          "methods_excl_mechanical_catalytic_cosine": 0.5461662399744586,
+          "methods_excl_mechanical_catalytic_weighted_jaccard": 0.13868935794010387,
+          "methods_excl_mechanical_catalytic_set_jaccard": 0.375,
+          "objects_polymer_families_catalytic_cosine": 0.8620453807101601,
+          "objects_polymer_families_catalytic_weighted_jaccard": 0.5300048007681231,
+          "objects_polymer_families_catalytic_set_jaccard": 1.0,
+          "objects_physicochemical_catalytic_cosine": 0.20718352292902042,
+          "objects_physicochemical_catalytic_weighted_jaccard": 0.1430086618348948,
+          "objects_physicochemical_catalytic_set_jaccard": 0.7142857142857143,
+          "objects_all_catalytic_cosine": 0.4295308526781599,
+          "objects_all_catalytic_weighted_jaccard": 0.30713631273541686,
+          "objects_all_catalytic_set_jaccard": 0.8333333333333334
+        },
+        {
+          "variant": "aging_excl_B_and_M",
+          "n_papers": 374,
+          "n_with_abstract": 152,
+          "n_pds": 129,
+          "oa_n": 374,
+          "oa_median": 8.71,
+          "oa_q25": 5.51,
+          "oa_q75": 8.71,
+          "oa_mean": 7.703957219251337,
+          "oa_sd": 4.009287255664403,
+          "oa_pct_ge_10": 10.962566844919785,
+          "oa_pct_ge_15": 0.8021390374331552,
+          "mw_vs_catalytic_U": 38732.0,
+          "mw_vs_catalytic_p": 7.201765578251261e-14,
+          "mw_vs_catalytic_A": 0.336238627682478,
+          "mw_vs_battery_U": 15360.5,
+          "mw_vs_battery_p": 3.5510337995936422e-50,
+          "mw_vs_battery_A": 0.15557142278398964,
+          "oa_exclPDS_median": 6.61,
+          "oa_exclPDS_pct_ge_15": 1.2244897959183674,
+          "mw_exclPDS_vs_catalytic_U": 15164.5,
+          "mw_exclPDS_vs_catalytic_p": 8.91214123444435e-17,
+          "mw_exclPDS_vs_catalytic_A": 0.2775601720508831,
+          "variant_cites_catalytic_paper_frac": 0.02406417112299465,
+          "variant_cites_catalytic_papers": 9,
+          "variant_cites_catalytic_refs": 41,
+          "variant_cites_catalytic_ref_frac": 0.002101055652352157,
+          "catalytic_cites_variant_paper_frac": 0.06796116504854369,
+          "catalytic_cites_variant_papers": 21,
+          "catalytic_cites_variant_refs": 28,
+          "catalytic_cites_variant_ref_frac": 0.0011493309252113948,
+          "methods_all_catalytic_cosine": 0.7588618969417448,
+          "methods_all_catalytic_weighted_jaccard": 0.15514620405973353,
+          "methods_all_catalytic_set_jaccard": 0.4117647058823529,
+          "methods_excl_mechanical_catalytic_cosine": 0.5464047035712793,
+          "methods_excl_mechanical_catalytic_weighted_jaccard": 0.13642549330914042,
+          "methods_excl_mechanical_catalytic_set_jaccard": 0.375,
+          "objects_polymer_families_catalytic_cosine": 0.8560522129427524,
+          "objects_polymer_families_catalytic_weighted_jaccard": 0.5136186770428017,
+          "objects_polymer_families_catalytic_set_jaccard": 1.0,
+          "objects_physicochemical_catalytic_cosine": 0.2089603603966192,
+          "objects_physicochemical_catalytic_weighted_jaccard": 0.14312096029547555,
+          "objects_physicochemical_catalytic_set_jaccard": 0.7142857142857143,
+          "objects_all_catalytic_cosine": 0.41800879256620777,
+          "objects_all_catalytic_weighted_jaccard": 0.30015427993828797,
+          "objects_all_catalytic_set_jaccard": 0.8333333333333334
+        },
+        {
+          "variant": "aging_boundary_B_only",
+          "n_papers": 14,
+          "n_with_abstract": 10,
+          "n_pds": 2,
+          "oa_n": 14,
+          "oa_median": 7.87,
+          "oa_q25": 6.932499999999999,
+          "oa_q75": 8.5,
+          "oa_mean": 7.7250000000000005,
+          "oa_sd": 3.7579244475968587,
+          "oa_pct_ge_10": 14.285714285714285,
+          "oa_pct_ge_15": 7.142857142857142,
+          "variant_cites_catalytic_paper_frac": 0.5,
+          "variant_cites_catalytic_papers": 7,
+          "variant_cites_catalytic_refs": 24,
+          "variant_cites_catalytic_ref_frac": 0.028004667444574097,
+          "catalytic_cites_variant_paper_frac": 0.04854368932038835,
+          "catalytic_cites_variant_papers": 15,
+          "catalytic_cites_variant_refs": 21,
+          "catalytic_cites_variant_ref_frac": 0.0008619981939085461
+        }
+      ]
+    },
+    "abstract_availability_bias": [
+      {
+        "field": "aging",
+        "variable": "publication_year",
+        "n_with_abstract": 170,
+        "n_without_abstract": 230,
+        "median_with": 2022.0,
+        "median_without": 2022.0,
+        "mean_with": 2022.2176470588236,
+        "mean_without": 2022.2173913043478,
+        "U": 19464.5,
+        "p": 0.939724998992888,
+        "A": 0.4978132992327366
+      },
+      {
+        "field": "aging",
+        "variable": "openalex_2yr",
+        "n_with_abstract": 170,
+        "n_without_abstract": 230,
+        "median_with": 6.94,
+        "median_without": 8.71,
+        "mean_with": 6.966823529411766,
+        "mean_without": 8.227652173913045,
+        "U": 10658.5,
+        "p": 2.012850377522294e-15,
+        "A": 0.2725959079283887
+      },
+      {
+        "field": "aging",
+        "variable": "cited_by_count",
+        "n_with_abstract": 170,
+        "n_without_abstract": 230,
+        "median_with": 23.0,
+        "median_without": 27.0,
+        "mean_with": 44.78235294117647,
+        "mean_without": 39.68695652173913,
+        "U": 17601.5,
+        "p": 0.08819219316284843,
+        "A": 0.45016624040920716
+      },
+      {
+        "field": "aging",
+        "variable": "share_in_PDS_pct",
+        "n_with_abstract": 170,
+        "n_without_abstract": 230,
+        "median_with": "",
+        "median_without": "",
+        "mean_with": 10.0,
+        "mean_without": 52.17391304347826,
+        "U": "",
+        "p": "",
+        "A": ""
+      },
+      {
+        "field": "catalytic",
+        "variable": "publication_year",
+        "n_with_abstract": 172,
+        "n_without_abstract": 137,
+        "median_with": 2023.0,
+        "median_without": 2023.0,
+        "mean_with": 2022.610465116279,
+        "mean_without": 2023.2846715328467,
+        "U": 9522.0,
+        "p": 0.0033907329519441342,
+        "A": 0.40409098625021217
+      },
+      {
+        "field": "catalytic",
+        "variable": "openalex_2yr",
+        "n_with_abstract": 171,
+        "n_without_abstract": 137,
+        "median_with": 8.71,
+        "median_without": 8.71,
+        "mean_with": 11.20812865497076,
+        "mean_without": 11.069781021897812,
+        "U": 10503.5,
+        "p": 0.11539067946229194,
+        "A": 0.44835019422034406
+      },
+      {
+        "field": "catalytic",
+        "variable": "cited_by_count",
+        "n_with_abstract": 172,
+        "n_without_abstract": 137,
+        "median_with": 104.5,
+        "median_without": 33.0,
+        "mean_with": 170.7093023255814,
+        "mean_without": 137.3065693430657,
+        "U": 16291.0,
+        "p": 7.492742625095883e-09,
+        "A": 0.6913512137158377
+      },
+      {
+        "field": "catalytic",
+        "variable": "share_in_PDS_pct",
+        "n_with_abstract": 172,
+        "n_without_abstract": 137,
+        "median_with": "",
+        "median_without": "",
+        "mean_with": 6.976744186046512,
+        "mean_without": 53.284671532846716,
+        "U": "",
+        "p": "",
+        "A": ""
+      },
+      {
+        "field": "battery",
+        "variable": "publication_year",
+        "n_with_abstract": 184,
+        "n_without_abstract": 80,
+        "median_with": 2023.0,
+        "median_without": 2021.0,
+        "mean_with": 2022.641304347826,
+        "mean_without": 2021.7,
+        "U": 9441.5,
+        "p": 0.00021250470219194212,
+        "A": 0.64140625
+      },
+      {
+        "field": "battery",
+        "variable": "openalex_2yr",
+        "n_with_abstract": 184,
+        "n_without_abstract": 80,
+        "median_with": 16.64,
+        "median_without": 16.61,
+        "mean_with": 15.883260869565214,
+        "mean_without": 15.3055,
+        "U": 7597.5,
+        "p": 0.6771917961270714,
+        "A": 0.5161345108695652
+      },
+      {
+        "field": "battery",
+        "variable": "cited_by_count",
+        "n_with_abstract": 184,
+        "n_without_abstract": 80,
+        "median_with": 101.5,
+        "median_without": 101.5,
+        "mean_with": 139.7663043478261,
+        "mean_without": 130.6875,
+        "U": 7341.0,
+        "p": 0.9741082599308453,
+        "A": 0.4987092391304348
+      },
+      {
+        "field": "battery",
+        "variable": "share_in_PDS_pct",
+        "n_with_abstract": 184,
+        "n_without_abstract": 80,
+        "median_with": "",
+        "median_without": "",
+        "mean_with": 0.0,
+        "mean_without": 0.0,
+        "U": "",
+        "p": "",
+        "A": ""
+      }
+    ],
+    "article_review_split": [
+      {
+        "field": "aging",
+        "n_papers": 400,
+        "n_article": 394,
+        "n_review": 6,
+        "review_pct": 1.5,
+        "median_all": 8.71,
+        "median_articles_only": 8.71,
+        "pct_ge_15_all": 1.0,
+        "pct_ge_15_articles_only": 0.5076142131979695,
+        "mean_articles_only": 7.490837563451778,
+        "median_reviews": 7.27
+      },
+      {
+        "field": "catalytic",
+        "n_papers": 309,
+        "n_article": 276,
+        "n_review": 33,
+        "review_pct": 10.679611650485437,
+        "median_all": 8.71,
+        "median_articles_only": 8.71,
+        "pct_ge_15_all": 19.805194805194805,
+        "pct_ge_15_articles_only": 19.272727272727273,
+        "mean_articles_only": 10.72149090909091,
+        "median_reviews": 9.0
+      },
+      {
+        "field": "battery",
+        "n_papers": 264,
+        "n_article": 246,
+        "n_review": 18,
+        "review_pct": 6.818181818181818,
+        "median_all": 16.64,
+        "median_articles_only": 16.64,
+        "pct_ge_15_all": 58.71212121212122,
+        "pct_ge_15_articles_only": 60.16260162601627,
+        "mean_articles_only": 15.611463414634143,
+        "median_reviews": 10.87
+      },
+      {
+        "field": "aging|catalytic",
+        "mw_articles_only_U": 35746.0,
+        "mw_articles_only_p": 2.276467261760814e-14,
+        "mw_articles_only_A": 0.3299123211813567,
+        "n1": 394,
+        "n2": 275
+      },
+      {
+        "field": "aging|battery",
+        "mw_articles_only_U": 13898.0,
+        "mw_articles_only_p": 1.2610486369947748e-52,
+        "mw_articles_only_A": 0.14339069786636952,
+        "n1": 394,
+        "n2": 246
+      },
+      {
+        "field": "catalytic|battery",
+        "mw_articles_only_U": 19143.0,
+        "mw_articles_only_p": 9.49430813951417e-18,
+        "mw_articles_only_A": 0.2829711751662971,
+        "n1": 275,
+        "n2": 246
+      }
+    ],
+    "case_studies": [
+      {
+        "case": 1,
+        "polymer": "Polystyrene (PS)",
+        "shared_pathway": "Radical photo-oxidation: tertiary C–H abstraction, hydroperoxidation and chain scission to oxygenated (carbonyl/carboxyl) fragments",
+        "openalex_id": "W3161872094",
+        "community": "aging",
+        "first_author": "Nora Meides",
+        "n_authors": 8,
+        "authors": "Nora Meides; Teresa Menzel; Björn Pötzschner; Martin G. J. Löder; Ulrich Mansfeld; Peter Strohriegl; Volker Altstädt; Jürgen Senker",
+        "year": 2021,
+        "doi": "10.1021/acs.est.0c07718",
+        "title": "Reconstructing the Environmental Degradation of Polystyrene by Accelerated Weathering",
+        "journal": "Environmental Science & Technology",
+        "openalex_2yr": 12.86,
+        "scimago_cites_doc_2yr": 11.74,
+        "cited_by_count": 249,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 1,
+        "polymer": "Polystyrene (PS)",
+        "shared_pathway": "Radical photo-oxidation: tertiary C–H abstraction, hydroperoxidation and chain scission to oxygenated (carbonyl/carboxyl) fragments",
+        "openalex_id": "W4220739075",
+        "community": "catalytic",
+        "first_author": "Zhiliang Huang",
+        "n_authors": 12,
+        "authors": "Zhiliang Huang; Muralidharan Shanmugam; Zhao Liu; Adam Brookfield; Elliot L. Bennett; Renpeng Guan; David E. Vega Herrera; José Antonio López-Sánchez; Anna Grace Slater; Eric J. L. McInnes; Xiaotian Qi; Jianliang Xiao",
+        "year": 2022,
+        "doi": "10.1021/jacs.2c01410",
+        "title": "Chemical Recycling of Polystyrene to Valuable Chemicals via Selective Acid-Catalyzed Aerobic Oxidation under Visible Light",
+        "journal": "Journal of the American Chemical Society",
+        "openalex_2yr": 17.71,
+        "scimago_cites_doc_2yr": 15.53,
+        "cited_by_count": 398,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 4,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 2,
+        "polymer": "Polystyrene (PS)",
+        "shared_pathway": "FeCl3/light-driven aerobic oxidation via H-atom abstraction to benzoic acid (same catalyst and product)",
+        "openalex_id": "W4388015698",
+        "community": "aging",
+        "first_author": "Guoxiang Zhang",
+        "n_authors": 6,
+        "authors": "Guoxiang Zhang; Ting Xue; Li‐Ting Wang; Sichang Wang; Congyu Ke; Rong Zeng",
+        "year": 2023,
+        "doi": "10.1055/a-2201-3964",
+        "title": "FeCl3-Catalyzed Aerobic Oxidative Degradation of Polystyrene to Benzoic Acid: Scope and Mechanism",
+        "journal": "Synlett",
+        "openalex_2yr": 1.3,
+        "scimago_cites_doc_2yr": 1.35,
+        "cited_by_count": 27,
+        "has_abstract": true,
+        "cites_partner": true,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 5,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 2,
+        "polymer": "Polystyrene (PS)",
+        "shared_pathway": "FeCl3/light-driven aerobic oxidation via H-atom abstraction to benzoic acid (same catalyst and product)",
+        "openalex_id": "W4220720197",
+        "community": "catalytic",
+        "first_author": "Sewon Oh",
+        "n_authors": 2,
+        "authors": "Sewon Oh; Erin E. Stache",
+        "year": 2022,
+        "doi": "10.1021/jacs.2c01411",
+        "title": "Chemical Upcycling of Commercial Polystyrene via Catalyst-Controlled Photooxidation",
+        "journal": "Journal of the American Chemical Society",
+        "openalex_2yr": 17.71,
+        "scimago_cites_doc_2yr": 15.53,
+        "cited_by_count": 392,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": true,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 2,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 3,
+        "polymer": "Epoxy–amine networks (DGEBA-type)",
+        "shared_pathway": "Oxidative attack at amine cross-links (C–N cleavage) and ether units of the cured network",
+        "openalex_id": "W3012250639",
+        "community": "aging",
+        "first_author": "Suzanne Morsch",
+        "n_authors": 7,
+        "authors": "Suzanne Morsch; Yanwen Liu; S.B. Lyon; Simon R. Gibbon; Benjamin P. A. Gabriele; Mikhail Malanin; Klaus‐Jochen Eichhorn",
+        "year": 2020,
+        "doi": "10.1016/j.polymdegradstab.2020.109147",
+        "title": "Examining the early stages of thermal oxidative degradation in epoxy-amine resins",
+        "journal": "Polymer Degradation and Stability",
+        "openalex_2yr": 8.71,
+        "scimago_cites_doc_2yr": 8.48,
+        "cited_by_count": 82,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 3,
+        "polymer": "Epoxy–amine networks (DGEBA-type)",
+        "shared_pathway": "Oxidative attack at amine cross-links (C–N cleavage) and ether units of the cured network",
+        "openalex_id": "W4395076755",
+        "community": "catalytic",
+        "first_author": "Lulu Liu",
+        "n_authors": 5,
+        "authors": "Lulu Liu; Xuehui Liu; Xiaohui Li; Shimei Xu; Yu‐Zhong Wang",
+        "year": 2024,
+        "doi": "10.1002/anie.202405912",
+        "title": "An Integrative Chemical Recycling Approach for Catalytic Oxidation of Epoxy Resin and in situ Separation of Degraded Products",
+        "journal": "Angewandte Chemie International Edition",
+        "openalex_2yr": 16.64,
+        "scimago_cites_doc_2yr": 17.97,
+        "cited_by_count": 41,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 2,
+        "refs_to_catalytic_sample": 1,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 4,
+        "polymer": "Poly(ethylene terephthalate) (PET)",
+        "shared_pathway": "Ester-bond hydrolysis of PET (chain scission to terephthalic acid/ethylene glycol end groups)",
+        "openalex_id": "W4380147706",
+        "community": "aging",
+        "first_author": "Maël Arhant",
+        "n_authors": 3,
+        "authors": "Maël Arhant; Maelenn Le Gall; Pierre‐Yves Le Gac",
+        "year": 2023,
+        "doi": "10.1016/j.polymdegradstab.2023.110439",
+        "title": "Non-Arrhenian hydrolysis of polyethylene terephthalate – A 5-year long aging study above and below the glass transition temperature",
+        "journal": "Polymer Degradation and Stability",
+        "openalex_2yr": 8.71,
+        "scimago_cites_doc_2yr": 8.48,
+        "cited_by_count": 23,
+        "has_abstract": false,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 1,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 4,
+        "polymer": "Poly(ethylene terephthalate) (PET)",
+        "shared_pathway": "Ester-bond hydrolysis of PET (chain scission to terephthalic acid/ethylene glycol end groups)",
+        "openalex_id": "W3044251805",
+        "community": "catalytic",
+        "first_author": "Sibel Üǧdüler",
+        "n_authors": 7,
+        "authors": "Sibel Üǧdüler; Kevin M. Van Geem; Ruben Denolf; Martijn Roosen; Nicolas Mys; Kim Ragaert; Steven De Meester",
+        "year": 2020,
+        "doi": "10.1039/d0gc00894j",
+        "title": "Towards closed-loop recycling of multilayer and coloured PET plastic waste by alkaline hydrolysis",
+        "journal": "Green Chemistry",
+        "openalex_2yr": 10.73,
+        "scimago_cites_doc_2yr": 10.4,
+        "cited_by_count": 570,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 5,
+        "polymer": "Poly(ethylene oxide)/poly(ethylene glycol)",
+        "shared_pathway": "Oxidative degradation of the –CH2–CH2–O– backbone (thermal/aerobic vs. anodic oxidation)",
+        "openalex_id": "W3092190428",
+        "community": "aging",
+        "first_author": "Molly E. Payne",
+        "n_authors": 5,
+        "authors": "Molly E. Payne; Oluwapelumi O. Kareem; Kayla Williams‐Pavlantos; Chrys Wesdemiotis; Scott M. Grayson",
+        "year": 2020,
+        "doi": "10.1016/j.polymdegradstab.2020.109388",
+        "title": "Mass spectrometry investigation into the oxidative degradation of poly(ethylene glycol)",
+        "journal": "Polymer Degradation and Stability",
+        "openalex_2yr": 8.71,
+        "scimago_cites_doc_2yr": 8.48,
+        "cited_by_count": 44,
+        "has_abstract": false,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 0
+      },
+      {
+        "case": 5,
+        "polymer": "Poly(ethylene oxide)/poly(ethylene glycol)",
+        "shared_pathway": "Oxidative degradation of the –CH2–CH2–O– backbone (thermal/aerobic vs. anodic oxidation)",
+        "openalex_id": "W4315436864",
+        "community": "battery",
+        "first_author": "Yuriy Yusim",
+        "n_authors": 9,
+        "authors": "Yuriy Yusim; Enrico Trevisanello; Raffael Rueß; Felix Herrmann Richter; Alexander Mayer; Dominic Bresser; Stefano Passerini; Jürgen Janek; Anja Henß",
+        "year": 2023,
+        "doi": "10.1002/anie.202218316",
+        "title": "Evaluation and Improvement of the Stability of Poly(ethylene oxide)‐based Solid‐state Batteries with High‐Voltage Cathodes",
+        "journal": "Angewandte Chemie International Edition",
+        "openalex_2yr": 16.64,
+        "scimago_cites_doc_2yr": 17.97,
+        "cited_by_count": 90,
+        "has_abstract": true,
+        "cites_partner": false,
+        "cited_by_partner": false,
+        "refs_to_aging_sample": 0,
+        "refs_to_catalytic_sample": 0,
+        "refs_to_battery_sample": 3
+      }
+    ]
   }
 }
