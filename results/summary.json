@@ -1288,8 +1288,8 @@
         "ACS Sustainable Chemistry & Engineering",
         "Journal of the American Chemical Society",
         "Macromolecules",
-        "RSC Advances",
-        "Chemical Society Reviews"
+        "Chemical Society Reviews",
+        "RSC Advances"
       ]
     },
     "excluding_PDS": {
@@ -1342,8 +1342,8 @@
         "ACS Sustainable Chemistry & Engineering",
         "Journal of the American Chemical Society",
         "Macromolecules",
-        "RSC Advances",
-        "Chemical Society Reviews"
+        "Chemical Society Reviews",
+        "RSC Advances"
       ]
     },
     "top_journals": [
@@ -2108,6 +2108,695 @@
           },
           "n_papers_in_scope": 264,
           "coverage_pct": 100.0
+        }
+      }
+    },
+    "robustness": {
+      "description": "Robustness to non-independence of papers sharing one journal-level value. (1) Journal-level (deduplicated) analysis: each unique journal in a field counts once with its journal metric; two-sided Mann-Whitney U and Vargha-Delaney A. (2) Journal-clustered bootstrap: B = 10000 resamples of journals with replacement within each field (seed 42), each sampled journal weighted by its paper count in that field; 95% percentile CIs for the paper-weighted median and mean, pairwise differences (first minus second field) and two-sided bootstrap p-values p = min(1, 2 min[(#d<=0 + 1)/(B+1), (#d>=0 + 1)/(B+1)]).",
+      "seed": 42,
+      "B": 10000,
+      "openalex_2yr_mean_citedness": {
+        "all": {
+          "journal_level": {
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": 6.31,
+                "q25": 4.22,
+                "q75": 8.71,
+                "iqr": 4.490000000000001,
+                "mean": 7.374871794871795
+              },
+              "catalytic": {
+                "n_journals": 96,
+                "n_papers": 308,
+                "median": 8.165,
+                "q25": 4.9375,
+                "q75": 13.8575,
+                "iqr": 8.92,
+                "mean": 11.153020833333334
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": 9.64,
+                "q25": 6.715,
+                "q75": 17.1625,
+                "iqr": 10.447500000000002,
+                "mean": 13.156935483870969
+              }
+            },
+            "mannwhitney": {
+              "aging|catalytic": {
+                "U": 4070.5,
+                "p": 0.0005561282857338203,
+                "A": 0.36240206552706555,
+                "n1": 117,
+                "n2": 96
+              },
+              "aging|battery": {
+                "U": 1829.0,
+                "p": 5.056796363199748e-08,
+                "A": 0.25213675213675213,
+                "n1": 117,
+                "n2": 62
+              },
+              "catalytic|battery": {
+                "U": 2370.0,
+                "p": 0.031070774747974865,
+                "A": 0.39818548387096775,
+                "n1": 96,
+                "n2": 62
+              }
+            }
+          },
+          "cluster_bootstrap": {
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": {
+                  "estimate": 8.71,
+                  "ci95": [
+                    5.59,
+                    8.71
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.691800000000001,
+                  "ci95": [
+                    6.56403734811298,
+                    8.339911470170454
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 96,
+                "n_papers": 308,
+                "median": {
+                  "estimate": 8.71,
+                  "ci95": [
+                    7.87,
+                    13.09
+                  ]
+                },
+                "mean": {
+                  "estimate": 11.146590909090909,
+                  "ci95": [
+                    9.608320833333332,
+                    13.67457457695241
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.64,
+                  "ci95": [
+                    10.87,
+                    19.29
+                  ]
+                },
+                "mean": {
+                  "estimate": 15.708181818181822,
+                  "ci95": [
+                    13.127422813487883,
+                    17.859512216458135
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": 0.0,
+                  "ci95": [
+                    -5.079999999999998,
+                    0.8400000000000007
+                  ],
+                  "p_boot": 0.674932506749325
+                },
+                "mean": {
+                  "estimate": -3.4547909090909084,
+                  "ci95": [
+                    -6.224290693708461,
+                    -1.7742084607568045
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -7.93,
+                  "ci95": [
+                    -12.209999999999999,
+                    -2.999999999999999
+                  ],
+                  "p_boot": 0.0005999400059994001
+                },
+                "mean": {
+                  "estimate": -8.016381818181822,
+                  "ci95": [
+                    -10.470158337984703,
+                    -5.4166625217776385
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -7.93,
+                  "ci95": [
+                    -10.579999999999998,
+                    -1.1799999999999997
+                  ],
+                  "p_boot": 0.013998600139986002
+                },
+                "mean": {
+                  "estimate": -4.5615909090909135,
+                  "ci95": [
+                    -7.188896071520788,
+                    -0.9862741245965226
+                  ],
+                  "p_boot": 0.011198880111988802
+                }
+              }
+            }
+          }
+        },
+        "excluding_PDS": {
+          "journal_level": {
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": 6.1899999999999995,
+                "q25": 4.2025,
+                "q75": 8.647499999999999,
+                "iqr": 4.444999999999999,
+                "mean": 7.363362068965517
+              },
+              "catalytic": {
+                "n_journals": 95,
+                "n_papers": 223,
+                "median": 8.03,
+                "q25": 4.925000000000001,
+                "q75": 13.925,
+                "iqr": 9.0,
+                "mean": 11.17873684210526
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": 9.64,
+                "q25": 6.715,
+                "q75": 17.1625,
+                "iqr": 10.447500000000002,
+                "mean": 13.156935483870969
+              }
+            },
+            "mannwhitney": {
+              "aging|catalytic": {
+                "U": 3989.0,
+                "p": 0.0005687882624377006,
+                "A": 0.361978221415608,
+                "n1": 116,
+                "n2": 95
+              },
+              "aging|battery": {
+                "U": 1804.0,
+                "p": 4.5082864028912335e-08,
+                "A": 0.25083426028921024,
+                "n1": 116,
+                "n2": 62
+              },
+              "catalytic|battery": {
+                "U": 2345.0,
+                "p": 0.03133543609573852,
+                "A": 0.39813242784380304,
+                "n1": 95,
+                "n2": 62
+              }
+            }
+          },
+          "cluster_bootstrap": {
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": {
+                  "estimate": 6.89,
+                  "ci95": [
+                    5.35,
+                    7.27
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.161406844106464,
+                  "ci95": [
+                    6.383387921099291,
+                    8.024708905799548
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 95,
+                "n_papers": 223,
+                "median": {
+                  "estimate": 10.61,
+                  "ci95": [
+                    7.87,
+                    13.09
+                  ]
+                },
+                "mean": {
+                  "estimate": 12.075336322869958,
+                  "ci95": [
+                    10.09892686746988,
+                    14.151173849043197
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.64,
+                  "ci95": [
+                    10.87,
+                    19.29
+                  ]
+                },
+                "mean": {
+                  "estimate": 15.708181818181822,
+                  "ci95": [
+                    13.081003606185993,
+                    17.86893629602472
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -3.7199999999999998,
+                  "ci95": [
+                    -7.24,
+                    -0.6000000000000005
+                  ],
+                  "p_boot": 0.0071992800719928
+                },
+                "mean": {
+                  "estimate": -4.913929478763494,
+                  "ci95": [
+                    -7.171216766745182,
+                    -2.7728338586337835
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -9.75,
+                  "ci95": [
+                    -12.809999999999999,
+                    -3.9799999999999995
+                  ],
+                  "p_boot": 0.00019998000199980003
+                },
+                "mean": {
+                  "estimate": -8.546774974075358,
+                  "ci95": [
+                    -10.864852579303061,
+                    -5.761551700036079
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -6.030000000000001,
+                  "ci95": [
+                    -10.669999999999998,
+                    -0.1399999999999988
+                  ],
+                  "p_boot": 0.04279572042795721
+                },
+                "mean": {
+                  "estimate": -3.632845495311864,
+                  "ci95": [
+                    -6.559013954116471,
+                    -0.32205362637661866
+                  ],
+                  "p_boot": 0.031796820317968204
+                }
+              }
+            }
+          }
+        }
+      },
+      "scimago_2025_cites_per_doc_2yr": {
+        "all": {
+          "journal_level": {
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": 5.55,
+                "q25": 4.14,
+                "q75": 8.12,
+                "iqr": 3.9799999999999995,
+                "mean": 7.07948717948718
+              },
+              "catalytic": {
+                "n_journals": 94,
+                "n_papers": 306,
+                "median": 8.015,
+                "q25": 5.1075,
+                "q75": 12.655,
+                "iqr": 7.547499999999999,
+                "mean": 10.668404255319148
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": 10.07,
+                "q25": 6.135,
+                "q75": 16.7775,
+                "iqr": 10.6425,
+                "mean": 13.029193548387095
+              }
+            },
+            "mannwhitney": {
+              "aging|catalytic": {
+                "U": 3907.0,
+                "p": 0.0003054918626211862,
+                "A": 0.3552464084378978,
+                "n1": 117,
+                "n2": 94
+              },
+              "aging|battery": {
+                "U": 1775.5,
+                "p": 2.005993765089128e-08,
+                "A": 0.24476151089054315,
+                "n1": 117,
+                "n2": 62
+              },
+              "catalytic|battery": {
+                "U": 2242.5,
+                "p": 0.01509729881281692,
+                "A": 0.38478037062457104,
+                "n1": 94,
+                "n2": 62
+              }
+            }
+          },
+          "cluster_bootstrap": {
+            "fields": {
+              "aging": {
+                "n_journals": 117,
+                "n_papers": 400,
+                "median": {
+                  "estimate": 8.195,
+                  "ci95": [
+                    5.1899999999999995,
+                    8.48
+                  ]
+                },
+                "mean": {
+                  "estimate": 7.369999999999999,
+                  "ci95": [
+                    6.193894512034847,
+                    8.0689249891115
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 94,
+                "n_papers": 306,
+                "median": {
+                  "estimate": 8.48,
+                  "ci95": [
+                    7.59,
+                    12.75
+                  ]
+                },
+                "mean": {
+                  "estimate": 10.530392156862742,
+                  "ci95": [
+                    9.208370043588307,
+                    12.699810450217466
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.74,
+                  "ci95": [
+                    12.06,
+                    19.23
+                  ]
+                },
+                "mean": {
+                  "estimate": 16.205568181818183,
+                  "ci95": [
+                    13.123525119550456,
+                    18.830314894636015
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -0.28500000000000014,
+                  "ci95": [
+                    -5.135125,
+                    0.8900000000000006
+                  ],
+                  "p_boot": 0.6613338666133387
+                },
+                "mean": {
+                  "estimate": -3.160392156862743,
+                  "ci95": [
+                    -5.689169178824903,
+                    -1.6341141909685168
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -8.544999999999998,
+                  "ci95": [
+                    -13.51075,
+                    -3.58
+                  ],
+                  "p_boot": 0.0005999400059994001
+                },
+                "mean": {
+                  "estimate": -8.835568181818184,
+                  "ci95": [
+                    -11.718380577353498,
+                    -5.720773060209602
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -8.259999999999998,
+                  "ci95": [
+                    -11.25,
+                    -1.83
+                  ],
+                  "p_boot": 0.0115988401159884
+                },
+                "mean": {
+                  "estimate": -5.675176024955441,
+                  "ci95": [
+                    -8.579016196402787,
+                    -1.9863508588372145
+                  ],
+                  "p_boot": 0.0033996600339966003
+                }
+              }
+            }
+          }
+        },
+        "excluding_PDS": {
+          "journal_level": {
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": 5.54,
+                "q25": 4.1325,
+                "q75": 8.105,
+                "iqr": 3.9725,
+                "mean": 7.067413793103449
+              },
+              "catalytic": {
+                "n_journals": 93,
+                "n_papers": 221,
+                "median": 8.01,
+                "q25": 5.09,
+                "q75": 12.75,
+                "iqr": 7.66,
+                "mean": 10.691935483870967
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": 10.07,
+                "q25": 6.135,
+                "q75": 16.7775,
+                "iqr": 10.6425,
+                "mean": 13.029193548387095
+              }
+            },
+            "mannwhitney": {
+              "aging|catalytic": {
+                "U": 3828.5,
+                "p": 0.00031590084432444573,
+                "A": 0.35488505747126436,
+                "n1": 116,
+                "n2": 93
+              },
+              "aging|battery": {
+                "U": 1751.5,
+                "p": 1.802425957573322e-08,
+                "A": 0.2435344827586207,
+                "n1": 116,
+                "n2": 62
+              },
+              "catalytic|battery": {
+                "U": 2218.5,
+                "p": 0.015295019962352042,
+                "A": 0.38475546305931324,
+                "n1": 93,
+                "n2": 62
+              }
+            }
+          },
+          "cluster_bootstrap": {
+            "fields": {
+              "aging": {
+                "n_journals": 116,
+                "n_papers": 263,
+                "median": {
+                  "estimate": 6.13,
+                  "ci95": [
+                    5.15,
+                    6.84
+                  ]
+                },
+                "mean": {
+                  "estimate": 6.791787072243345,
+                  "ci95": [
+                    6.0222821006676925,
+                    7.692457704280154
+                  ]
+                }
+              },
+              "catalytic": {
+                "n_journals": 93,
+                "n_papers": 221,
+                "median": {
+                  "estimate": 9.03,
+                  "ci95": [
+                    7.59,
+                    12.93
+                  ]
+                },
+                "mean": {
+                  "estimate": 11.319004524886873,
+                  "ci95": [
+                    9.577805619177019,
+                    13.203993786549706
+                  ]
+                }
+              },
+              "battery": {
+                "n_journals": 62,
+                "n_papers": 264,
+                "median": {
+                  "estimate": 16.74,
+                  "ci95": [
+                    12.06,
+                    19.23
+                  ]
+                },
+                "mean": {
+                  "estimate": 16.205568181818183,
+                  "ci95": [
+                    13.155911063084108,
+                    18.7545461052488
+                  ]
+                }
+              }
+            },
+            "differences": {
+              "aging|catalytic": {
+                "median": {
+                  "estimate": -2.8999999999999995,
+                  "ci95": [
+                    -7.2700000000000005,
+                    -1.1099999999999994
+                  ],
+                  "p_boot": 0.001999800019998
+                },
+                "mean": {
+                  "estimate": -4.527217452643528,
+                  "ci95": [
+                    -6.5817012184349455,
+                    -2.576920747747318
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "aging|battery": {
+                "median": {
+                  "estimate": -10.61,
+                  "ci95": [
+                    -13.91,
+                    -5.930000000000001
+                  ],
+                  "p_boot": 0.00019998000199980003
+                },
+                "mean": {
+                  "estimate": -9.413781109574838,
+                  "ci95": [
+                    -12.080951770231456,
+                    -6.2594085169451175
+                  ],
+                  "p_boot": 0.00019998000199980003
+                }
+              },
+              "catalytic|battery": {
+                "median": {
+                  "estimate": -7.709999999999999,
+                  "ci95": [
+                    -11.64,
+                    -1.344375000000008
+                  ],
+                  "p_boot": 0.023397660233976603
+                },
+                "mean": {
+                  "estimate": -4.88656365693131,
+                  "ci95": [
+                    -8.034400375234709,
+                    -1.330338888507215
+                  ],
+                  "p_boot": 0.0065993400659934
+                }
+              }
+            }
+          }
         }
       }
     }

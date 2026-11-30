@@ -876,6 +876,166 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     print(f"Wrote chart: {out_path}", flush=True)
 
 
+# ---------------------------------------------------------------------------
+# Robustness: non-independence of papers that share one journal-level value
+# ---------------------------------------------------------------------------
+ROBUST_SEED = 42
+ROBUST_B = 10_000
+ROBUST_METRICS = (
+    ("oa_2yr", "openalex_2yr_mean_citedness"),
+    ("cites_doc_2yr", "scimago_2025_cites_per_doc_2yr"),
+)
+ROBUST_SCOPES = (("all", "all"), ("excl_pds", "excluding_PDS"))
+
+
+def journal_clusters(papers: list[dict], key: str, field: str, scope: str):
+    """Unique journals in a field (journal value, paper count). Papers without a value are dropped."""
+    vals: dict[str, float] = {}
+    cnt: dict[str, int] = defaultdict(int)
+    for p in papers:
+        if p["field"] != field or p.get(key) is None:
+            continue
+        if scope == "excl_pds" and p["is_pds"]:
+            continue
+        j = p["issn_l"] or p["journal"]
+        vals[j] = float(p[key])
+        cnt[j] += 1
+    order = sorted(vals)
+    return (np.array([vals[j] for j in order], dtype=float),
+            np.array([cnt[j] for j in order], dtype=float))
+
+
+def weighted_median(v: np.ndarray, w: np.ndarray) -> float:
+    """Median of np.repeat(v, w) for integer weights (identical to the paper-level median)."""
+    o = np.argsort(v, kind="mergesort")
+    v, w = v[o], w[o]
+    cw = np.cumsum(w)
+    n = cw[-1]
+    if int(n) % 2 == 1:
+        return float(v[np.searchsorted(cw, (n + 1) / 2)])
+    lo = v[np.searchsorted(cw, n / 2)]
+    hi = v[np.searchsorted(cw, n / 2 + 1)]
+    return float((lo + hi) / 2)
+
+
+def vda(a: np.ndarray, b: np.ndarray) -> float:
+    """Vargha–Delaney A = P(a > b) + 0.5 P(a = b)."""
+    gt = (a[:, None] > b[None, :]).sum()
+    eq = (a[:, None] == b[None, :]).sum()
+    return float((gt + 0.5 * eq) / (len(a) * len(b)))
+
+
+def boot_p(d: np.ndarray) -> float:
+    """Two-sided percentile-bootstrap p-value for H0: difference = 0, with +1 correction."""
+    B = len(d)
+    lo = (np.sum(d <= 0) + 1) / (B + 1)
+    hi = (np.sum(d >= 0) + 1) / (B + 1)
+    return float(min(1.0, 2 * min(lo, hi)))
+
+
+def robustness_checks(papers: list[dict]) -> tuple[dict, list[dict]]:
+    rng = np.random.default_rng(ROBUST_SEED)
+    out: dict = {
+        "description": (
+            "Robustness to non-independence of papers sharing one journal-level value. "
+            "(1) Journal-level (deduplicated) analysis: each unique journal in a field counts once with its "
+            "journal metric; two-sided Mann-Whitney U and Vargha-Delaney A. (2) Journal-clustered bootstrap: "
+            f"B = {ROBUST_B} resamples of journals with replacement within each field (seed {ROBUST_SEED}), "
+            "each sampled journal weighted by its paper count in that field; 95% percentile CIs for the "
+            "paper-weighted median and mean, pairwise differences (first minus second field) and two-sided "
+            "bootstrap p-values p = min(1, 2 min[(#d<=0 + 1)/(B+1), (#d>=0 + 1)/(B+1)])."
+        ),
+        "seed": ROBUST_SEED,
+        "B": ROBUST_B,
+    }
+    rows: list[dict] = []
+    for key, mname in ROBUST_METRICS:
+        out[mname] = {}
+        for scope, sname in ROBUST_SCOPES:
+            clus = {f: journal_clusters(papers, key, f, scope) for f in FIELD_ORDER}
+            jl: dict = {"fields": {}, "mannwhitney": {}}
+            for f in FIELD_ORDER:
+                v, w = clus[f]
+                q25, q75 = float(np.percentile(v, 25)), float(np.percentile(v, 75))
+                jl["fields"][f] = {"n_journals": int(len(v)), "n_papers": int(w.sum()),
+                                   "median": float(np.median(v)), "q25": q25, "q75": q75,
+                                   "iqr": q75 - q25, "mean": float(np.mean(v))}
+                for stat in ("median", "q25", "q75", "iqr", "mean"):
+                    rows.append({"metric": mname, "scope": sname, "analysis": "journal_level",
+                                 "group": f, "statistic": stat, "n_journals_a": len(v),
+                                 "n_papers_a": int(w.sum()), "estimate": jl["fields"][f][stat]})
+            boots: dict = {}
+            cb: dict = {"fields": {}, "differences": {}}
+            for f in FIELD_ORDER:
+                v, w = clus[f]
+                k = len(v)
+                med = np.empty(ROBUST_B)
+                mean = np.empty(ROBUST_B)
+                for b in range(ROBUST_B):
+                    idx = rng.integers(0, k, size=k)
+                    vv, ww = v[idx], w[idx]
+                    med[b] = weighted_median(vv, ww)
+                    mean[b] = float(np.dot(vv, ww) / ww.sum())
+                boots[f] = {"median": med, "mean": mean}
+                est = {"median": weighted_median(v, w), "mean": float(np.dot(v, w) / w.sum())}
+                cb["fields"][f] = {"n_journals": int(k), "n_papers": int(w.sum())}
+                for stat in ("median", "mean"):
+                    lo, hi = np.percentile(boots[f][stat], [2.5, 97.5])
+                    cb["fields"][f][stat] = {"estimate": est[stat], "ci95": [float(lo), float(hi)]}
+                    rows.append({"metric": mname, "scope": sname, "analysis": "cluster_bootstrap",
+                                 "group": f, "statistic": stat, "n_journals_a": k,
+                                 "n_papers_a": int(w.sum()), "estimate": est[stat],
+                                 "ci95_low": float(lo), "ci95_high": float(hi)})
+            for i, a in enumerate(FIELD_ORDER):
+                for b_ in FIELD_ORDER[i + 1:]:
+                    pair = f"{a}|{b_}"
+                    va, wa = clus[a]
+                    vb, wb = clus[b_]
+                    res = mannwhitneyu(va, vb, alternative="two-sided")
+                    A = vda(va, vb)
+                    jl["mannwhitney"][pair] = {"U": float(res.statistic), "p": float(res.pvalue),
+                                               "A": A, "n1": int(len(va)), "n2": int(len(vb))}
+                    rows.append({"metric": mname, "scope": sname, "analysis": "journal_level_mannwhitney",
+                                 "group": pair, "statistic": "U", "n_journals_a": len(va),
+                                 "n_journals_b": len(vb), "n_papers_a": int(wa.sum()), "n_papers_b": int(wb.sum()),
+                                 "estimate": float(res.statistic), "p": float(res.pvalue), "A": A})
+                    cb["differences"][pair] = {}
+                    for stat in ("median", "mean"):
+                        d = boots[a][stat] - boots[b_][stat]
+                        est = cb["fields"][a][stat]["estimate"] - cb["fields"][b_][stat]["estimate"]
+                        lo, hi = np.percentile(d, [2.5, 97.5])
+                        pb = boot_p(d)
+                        cb["differences"][pair][stat] = {"estimate": est, "ci95": [float(lo), float(hi)], "p_boot": pb}
+                        rows.append({"metric": mname, "scope": sname, "analysis": "cluster_bootstrap_difference",
+                                     "group": pair, "statistic": f"{stat}_difference",
+                                     "n_journals_a": len(va), "n_journals_b": len(vb),
+                                     "n_papers_a": int(wa.sum()), "n_papers_b": int(wb.sum()),
+                                     "estimate": est, "ci95_low": float(lo), "ci95_high": float(hi), "p": pb})
+            out[mname][sname] = {"journal_level": jl, "cluster_bootstrap": cb}
+    return out, rows
+
+
+def write_robustness_csv(rows: list[dict]) -> None:
+    path = OUT / "journal_impact_robustness.csv"
+    cols = ["metric", "scope", "analysis", "group", "statistic", "n_journals_a", "n_journals_b",
+            "n_papers_a", "n_papers_b", "estimate", "ci95_low", "ci95_high", "p", "A"]
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=cols)
+        wr.writeheader()
+        for r in rows:
+            o = {}
+            for c in cols:
+                v = r.get(c, "")
+                if c == "p" and v != "":
+                    o[c] = f"{v:.6e}"
+                elif isinstance(v, float):
+                    o[c] = f"{v:.6f}"
+                else:
+                    o[c] = v
+            wr.writerow(o)
+    print(f"Wrote {path}", flush=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     parser.add_argument("--fetch", action="store_true", help="Fetch OpenAlex source stats if the cache is missing.")
@@ -890,6 +1050,9 @@ def main(argv: list[str] | None = None) -> int:
     write_journal_csv(jrows)
     summary = build_summary(papers)
     write_summary_csv(summary)
+    robust, robust_rows = robustness_checks(papers)
+    summary["robustness"] = robust
+    write_robustness_csv(robust_rows)
     update_summary_json(summary)
 
     # Console recap (OpenAlex primary)
@@ -919,6 +1082,15 @@ def main(argv: list[str] | None = None) -> int:
         {f: summary["coverage_scimago_cites_doc_2yr"][f] for f in [*FIELD_ORDER, "all"]},
     )
 
+    print("  Robustness (journal-level MW; clustered bootstrap B=%d, seed=%d):" % (ROBUST_B, ROBUST_SEED))
+    for mname in ("openalex_2yr_mean_citedness", "scimago_2025_cites_per_doc_2yr"):
+        for sname in ("all", "excluding_PDS"):
+            r = summary["robustness"][mname][sname]
+            for pair, v in r["journal_level"]["mannwhitney"].items():
+                dm = r["cluster_bootstrap"]["differences"][pair]["median"]
+                print(f"    {mname[:8]} {sname:13s} {pair:18s} n_j={v['n1']}/{v['n2']} U={v['U']:.1f} "
+                      f"p={v['p']:.3e} A={v['A']:.3f} | dMedian={dm['estimate']:.2f} "
+                      f"CI=[{dm['ci95'][0]:.2f}, {dm['ci95'][1]:.2f}] p_boot={dm['p_boot']:.4g}")
     plot_impact(papers, summary, ROOT / "journal_impact.png", english=False)
     plot_impact(papers, summary, ROOT / "journal_impact_en.png", english=True)
     return 0

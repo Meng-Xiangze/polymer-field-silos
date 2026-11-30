@@ -88,7 +88,7 @@ def metrics_for(cnts):
                 "jaccard": (len(inter) / len(union)) if union else 0.0,
                 "cosine": cosine(vecs[a], vecs[b]),
                 "weighted_jaccard": weighted_jaccard(vecs[a], vecs[b]),
-                "shared_journals": sorted(inter, key=lambda j: -(cnts[a][j] + cnts[b][j])),
+                "shared_journals": sorted(inter, key=lambda j: (-(cnts[a][j] + cnts[b][j]), j)),
             }
     three = sets["aging"] & sets["catalytic"] & sets["battery"]
     return {
@@ -97,7 +97,7 @@ def metrics_for(cnts):
         "pairwise": pairwise,
         "three_way": {
             "n": len(three),
-            "journals": sorted(three, key=lambda j: -sum(cnts[f][j] for f in FIELD_ORDER)),
+            "journals": sorted(three, key=lambda j: (-sum(cnts[f][j] for f in FIELD_ORDER), j)),
         },
     }
 
