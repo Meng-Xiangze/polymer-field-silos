@@ -7,7 +7,7 @@ Topics/concepts/keywords were not stored in the original API `select=` and
 are therefore not used. No extra API calls.
 
 Re-run:
-    /workspace/polymer-overlap/.venv/bin/python /workspace/polymer-overlap/analyze_methods_objects.py
+    python analyze_methods_objects.py   # from the repository root
 """
 from __future__ import annotations
 
@@ -523,8 +523,8 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
     cbar.outline.set_linewidth(0.5)
 
     fig.savefig(out_path, dpi=300, facecolor="white")
-    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
-    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path} (+ .pdf, .svg)", flush=True)
 

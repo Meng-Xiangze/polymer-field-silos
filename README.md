@@ -140,6 +140,26 @@ SCImago Journal & Country Rank 2025「Citations / Doc. (2years)」敏感性（�
 
 Two robustness checks address the non-independence of papers that inherit one journal value: journal-level (deduplicated) Mann–Whitney *U* with Vargha–Delaney *A*, and a journal-clustered bootstrap (seed 42, *B* = 10,000, journals resampled with replacement within each field and weighted by their paper counts) giving 95% percentile CIs for paper-weighted medians/means, pairwise differences and two-sided bootstrap *p*-values. Outputs: `results/journal_impact_robustness.csv` and `summary.json → journal_impact.robustness`. All aging–battery and catalytic–battery contrasts remain significant (journal-level *p* < 0.032; bootstrap *p* < 0.043); the aging–catalytic *median* difference is 0 when PDS is included (both medians sit at PDS = 8.71) and −3.72 (95% CI −7.24 to −0.60) without PDS, while the mean differences exclude 0 in every specification.
 
+**联合期刊聚类 bootstrap / Joint journal-clustered bootstrap（v3，正文报告）.** 在三领域期刊并集（OpenAlex 全部 219 种，除 PDS 218 种）上有放回抽样期刊，每个被抽中的期刊同时携带其在三个领域的论文数（种子 42，*B* = 10,000），从而保留共享期刊（尤其 PDS）带来的相关性。OpenAlex、全部论文：均值差 老化−催化 −3.45（95% CI −6.50 至 −1.65），老化−电池 −8.02（−10.48 至 −5.38），催化−电池 −4.56（−7.12 至 −1.16）；中位数差 老化−电池与催化−电池均为 −7.93（*p*<sub>boot</sub> = 0.0008 / 0.0132），老化−催化为 0.00（−6.15 至 0.00，*p*<sub>boot</sub> = 0.8869），剔除 PDS 后为 −3.72（−7.24 至 −0.60，*p*<sub>boot</sub> = 0.0036）。结果行为 `journal_impact_robustness.csv` 中 `analysis = joint_cluster_bootstrap[_difference]`。
+
+A joint journal-clustered bootstrap resamples journals from the union of all three communities (219 journals; 218 excluding PDS), each resampled journal carrying its paper counts in every community simultaneously. Every mean difference excludes 0; the aging–catalytic median difference is 0.00 (95% CI −6.15 to 0.00) with PDS and −3.72 (−7.24 to −0.60) without it.
+
+---
+
+## v3 敏感性分析 / v3 sensitivity analyses (`analyze_sensitivity.py`)
+
+全部由 `reproduce_offline.py` 离线生成（零网络、输出逐字节可复现），汇总于 `results/summary.json → sensitivity_v3`。All outputs are generated offline by `reproduce_offline.py` and are byte-for-byte deterministic.
+
+| 分析 Analysis | 关键结果 Key result | 输出 Output |
+|---|---|---|
+| 相似度分解 Similarity decomposition（摘要报告出现率 abstract-reported prevalence） | 老化–催化：全部方法余弦 0.777 → 剔除力学测试 0.566（力学测试占方法点积 64.1%）；聚合物家族 0.859（集合 Jaccard 1.000）；物化过程 0.204；全部对象 0.424 / Aging–catalytic: methods 0.777 → 0.566 without mechanical testing (64.1% of the dot product); polymer families 0.859; physicochemical processes 0.204 | `similarity_decomposition.csv` |
+| 引用广度 vs 强度 Citation breadth vs intensity | 催化→老化 广度 9.71%、50 条引用、1.67 条/施引论文；老化→催化 广度 4.25%、67 条引用、3.94 条/施引论文 / catalytic→aging broader, aging→catalytic more intense | `citation_breadth_intensity.csv` |
+| 严格电池聚合物老化子集 Strict battery subset | 84/264 篇；中位数 16.64，≥15 占 53.6%；vs 老化 *p* = 3.19×10⁻¹⁷，vs 催化 *p* = 6.05×10⁻⁶；与老化/催化互引均为 0 | `sensitivity_battery_strict.csv` |
+| 老化–回收边界审计 Aging–recycling boundary audit | 43 篇被正则标记并人工分类（B 14 / M 12 / N 17）；剔除 B 后中位数仍 8.71，vs 催化 *p* = 4.22×10⁻¹⁴；老化→催化广度 4.25% → 2.59%，催化→老化 9.71% → 6.80% | `aging_recycling_boundary_audit.csv`, `sensitivity_aging_boundary.csv` |
+| 摘要可得性偏差 Abstract-availability bias | 老化：有摘要论文的期刊值中位数 6.94 vs 无摘要 8.71（*p* = 2.01×10⁻¹⁵），PDS 占比 10.0% vs 52.2%；催化与电池无差异 | `abstract_availability_bias.csv` |
+| 文献类型 Article/review split | 综述 6 / 33 / 18 篇；仅论文中位数 8.71 / 8.71 / 16.64，三组两两 *p* ≤ 2.28×10⁻¹⁴ | `article_review_split.csv` |
+| 配对化学机理案例 Paired case studies | 5 对（同一聚合物、同一降解途径、不同应用标签）；每对中老化论文所在期刊值均更低；4 对互不引用，1 对单向引用 | `case_studies.csv`, `case_studies_crossref.json` |
+
 ---
 
 ## 方法 / Methods
@@ -185,6 +205,8 @@ python3 -m venv .venv
 .venv/bin/python reproduce_offline.py
 ```
 
+全部脚本以 `Path(__file__).resolve().parent` 定位仓库根目录，克隆到任意目录均可直接运行，无需修改路径。All scripts locate the repository via `Path(__file__).resolve().parent`; no path editing is needed.
+
 `reproduce_offline.py` 读取 `snapshot/works_{aging,catalytic,battery}.jsonl`（973 篇，含作者、参考文献与倒排摘要），以及已缓存的 `results/openalex_sources.json` 与 `results/scimago_2025_matched.csv`，不调用 OpenAlex 或其他网络接口。若要重新拉取期刊两年指标，才运行 `analyze_journal_impact.py --fetch`。
 
 若要从缓存或 API 重建样本列表，运行 `analyze_overlap.py`（可能消耗 OpenAlex 配额；无密钥的共享 search 预算很容易用尽）。
@@ -219,7 +241,8 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | `analyze_methods_objects.py` | 方法/对象分析与图 2 |
 | `analyze_journals.py` | 期刊分析与图 3 |
 | `analyze_journal_impact.py` | 统一年份期刊影响与图 4 |
-| `reproduce_offline.py` | 离线一键重建全部统计与图 1–4 |
+| `analyze_sensitivity.py` | v3 敏感性分析：相似度分解、引用广度/强度、严格电池子集、边界审计、摘要偏差、文献类型、配对案例 |
+| `reproduce_offline.py` | 离线一键重建全部统计、敏感性表与图 1–4 |
 | `journal_style.py` | 统一的期刊风绘图样式 |
 | `snapshot/works_*.jsonl` | 973 篇冻结快照（离线复现用） |
 | `results/summary.json` | 全部汇总指标 |
@@ -227,7 +250,11 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | `results/scimago_2025_matched.csv` | SCImago 2025 匹配子集（217 刊） |
 | `results/journal_impact_by_journal.csv` | 刊级两年影响与 SCImago 对照 |
 | `results/journal_impact_summary.csv` | 领域级中位数/IQR/分层与 Mann–Whitney |
-| `results/journal_impact_robustness.csv` | 期刊级去重 Mann–Whitney 与期刊聚类 bootstrap（seed 42, B = 10,000）/ journal-level and clustered-bootstrap robustness |
+| `results/journal_impact_robustness.csv` | 期刊级去重 Mann–Whitney、独立与联合期刊聚类 bootstrap（seed 42, B = 10,000）/ journal-level, independent and joint clustered-bootstrap robustness |
+| `results/similarity_decomposition.csv` / `citation_breadth_intensity.csv` | 相似度分解；引用广度与强度 |
+| `results/sensitivity_battery_strict.csv` / `aging_recycling_boundary_audit.csv` / `sensitivity_aging_boundary.csv` | 严格电池子集；边界论文审计与敏感性 |
+| `results/abstract_availability_bias.csv` / `article_review_split.csv` | 摘要可得性偏差；文献类型 |
+| `results/case_studies.csv` / `case_studies_crossref.json` | 配对案例及 Crossref 核对记录 |
 | `results/works_{aging,catalytic,battery}.csv` | 三组样本 |
 | `results/author_ids.json` | 作者 ID 集合 |
 | `results/author_overlap_*.csv` / `cross_citation.csv` | 作者交叉与互引表 |

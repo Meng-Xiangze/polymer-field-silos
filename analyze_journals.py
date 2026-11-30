@@ -4,7 +4,7 @@
 No API calls. Reads results/works_{field}.csv.
 
 Re-run:
-    /workspace/polymer-overlap/.venv/bin/python /workspace/polymer-overlap/analyze_journals.py
+    python analyze_journals.py   # from the repository root
 """
 from __future__ import annotations
 
@@ -368,8 +368,8 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     panel_label(ax_b, "b", t_b, x=-0.22, y=1.04)
 
     fig.savefig(out_path, dpi=300, facecolor="white")
-    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
-    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 

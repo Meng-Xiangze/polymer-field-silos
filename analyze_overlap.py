@@ -4,7 +4,7 @@ Bibliometric sampling analysis (2020–2026):
 author overlap and cross-citation among three adjacent polymer fields.
 
 Re-run (uses on-disk caches; optional OpenAlex hydration if budget remains):
-    /workspace/polymer-overlap/.venv/bin/python /workspace/polymer-overlap/analyze_overlap.py
+    python analyze_overlap.py   # from the repository root
 
 Primary source: OpenAlex Works API (https://api.openalex.org/works).
 Author identifiers, last/corresponding-author flags, and referenced_works
@@ -31,7 +31,7 @@ from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib_venn import venn3, venn3_circles
 
-ROOT = Path("/workspace/polymer-overlap")
+ROOT = Path(__file__).resolve().parent  # repository root (auto-detected; no absolute paths)
 RAW = ROOT / "data" / "raw"
 HYDR = RAW / "hydrated"
 OUT = ROOT / "results"
@@ -254,7 +254,7 @@ def load_all_works() -> dict[str, dict]:
         if wid and w.get("display_name"):
             works[wid] = w
 
-    folders = [RAW, Path("/workspace/polymer-overlap/data/raw_v1_bad"), HYDR]
+    folders = [RAW, ROOT / "data" / "raw_v1_bad", HYDR]
     for folder in folders:
         if not folder.exists():
             continue
@@ -690,7 +690,8 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
     panel_label(ax_d, "d", t_cite, x=-0.12, y=1.10)
 
     fig.savefig(out_path, dpi=300, facecolor="white")
-    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 
