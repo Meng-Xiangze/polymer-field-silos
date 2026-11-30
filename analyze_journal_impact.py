@@ -2012,14 +2012,29 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         "10–15": OKABE["orange"],
         "≥15": OKABE["vermillion"],
     }
+    # Panel-b x positions: slightly wider within-pair spacing than panel a
+    # so the five ≥15% labels can share one baseline without touching.
+    pos_b = {
+        "aging_all": 0.00,
+        "aging_excl": 0.66,
+        "catalytic_all": 1.40,
+        "catalytic_excl": 2.18,
+        "battery_all": 3.00,
+    }
+    group_mid_b = {
+        "aging": 0.33,
+        "catalytic": 1.79,
+        "battery": 3.00,
+    }
     bar_specs = [
-        ("aging", "all", POS["aging_all"]),
-        ("aging", "excl_pds", POS["aging_excl"]),
-        ("catalytic", "all", POS["catalytic_all"]),
-        ("catalytic", "excl_pds", POS["catalytic_excl"]),
-        ("battery", "all", POS["battery_all"]),
+        ("aging", "all", pos_b["aging_all"]),
+        ("aging", "excl_pds", pos_b["aging_excl"]),
+        ("catalytic", "all", pos_b["catalytic_all"]),
+        ("catalytic", "excl_pds", pos_b["catalytic_excl"]),
+        ("battery", "all", pos_b["battery_all"]),
     ]
     width = 0.36
+    pct_y = 100.8
     for field, scope, x in bar_specs:
         d = describe(oa[field][scope])
         bottom = 0.0
@@ -2036,12 +2051,8 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
                 zorder=2,
             )
             if lab == "≥15" and hgt >= 0.5:
-                # Alternate rows, labels centered on bars. A shared y plus
-                # left/right stagger packed 1.5% into 19.8%; equal stagger
-                # cannot separate both the within-pair labels and that gutter.
-                y = 101.3 if scope == "all" else 104.8
                 ax_b.text(
-                    x, y, f"{hgt:.1f}%",
+                    x, pct_y, f"{hgt:.1f}%",
                     ha="center", va="bottom", fontsize=6.6,
                     color="#1a1a1a", fontweight="bold",
                     clip_on=False, zorder=3,
@@ -2049,7 +2060,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
             bottom += hgt
 
     ax_b.set_xticks(
-        [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
+        [pos_b["aging_all"], pos_b["aging_excl"], pos_b["catalytic_all"], pos_b["catalytic_excl"], pos_b["battery_all"]]
     )
     ax_b.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=7.6)
     ax_b.tick_params(axis="x", length=0, pad=2)
@@ -2059,9 +2070,9 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_b.set_xlim(-0.22, 3.22)
     # Nudge the outer group names a little farther apart than the bar
     # midpoints, which is enough breathing room in this narrow panel.
-    group_x_b = {"aging": GROUP_MID["aging"] - 0.04,
-                 "catalytic": GROUP_MID["catalytic"] - 0.08,
-                 "battery": GROUP_MID["battery"] + 0.10}
+    group_x_b = {"aging": group_mid_b["aging"] - 0.04,
+                 "catalytic": group_mid_b["catalytic"] - 0.08,
+                 "battery": group_mid_b["battery"] + 0.10}
     for field, xmid in group_x_b.items():
         fig.text(_fig_x(ax_b, xmid), group_label_y, field_labs[field], **group_kw)
     ax_b.set_ylabel(ylab_b, fontsize=9)
