@@ -21,7 +21,7 @@ Traditional polymer aging & degradation, chemical plastic recycling (catalytic a
 - **方法向量**（仅在重构摘要上做关键词匹配，不检索标题，以免与标题筛选的样本构建循环论证）：老化–化学回收余弦 **0.777**（同一套 FTIR / 力学 / 显微 / TGA 工具箱），但电池以电化学为主（83.7%），与另外两领域的方法余弦降至 0.248–0.342。
 - **研究对象**：三领域共享 6 类要素（聚烯烃、交联、自由基/氧化、结晶/Tg/扩散等）；老化以氧化/自由基（63.5%）为主，化学回收以聚烯烃（42.4%）/聚酯（40.1%）+ 水解解聚（40.7%）为主，电池以界面/SEI（59.8%）和 PEO/PEG（26.1%）为主。
 - **期刊**：老化与化学回收的期刊分布余弦在计入 *Polymer Degradation and Stability*（PDS）时高达 **0.91**，**剔除 PDS 后降至 0.28**。PDS 是老化样本的显式种子来源（见方法），必须单独报告。
-- **统一年份期刊影响**（OpenAlex `2yr_mean_citedness`：2025 年对 2023–2024 年论文的引用 / 这两年发文量；覆盖 972/973 = 99.9%）：老化、化学回收、电池的论文级中位数为 **8.71 / 8.71 / 16.64**；≥15 的论文占比为 **1.0% / 19.8% / 58.7%**。三组两两 Mann–Whitney U 均 *p* < 10⁻¹³。剔除 PDS 后，老化中位数降至 6.89，化学回收升至 10.61，电池不变。这不是 Clarivate JIF，也不是 Elsevier CiteScore。
+- **统一年份期刊影响**（OpenAlex `2yr_mean_citedness`：2025 年对 2023–2024 年论文的引用 / 这两年发文量；覆盖 972/973 = 99.9%）：老化、化学回收、电池的论文级中位数为 **8.7 / 8.7 / 16.6**；≥15 的论文占比为 **1.0% / 19.8% / 58.7%**。三组两两 Mann–Whitney U 均 *p* < 10⁻¹³。剔除 PDS 后，老化中位数降至 6.9，化学回收升至 10.6，电池不变。这不是 Clarivate JIF，也不是 Elsevier CiteScore。
 
 Papers in the three samples are **completely disjoint**. PI overlap is **~1%**. Method-profile cosine (keyword matching on abstracts only) is **high for aging vs. chemical recycling (0.777)** and lower once batteries (electrochemistry-dominated) enter. Journal-distribution cosine between aging and catalytic is **0.91 including PDS, 0.28 excluding PDS**. On a unified 2025-window 2-year mean citedness, the share of papers in journals ≥15 is **1.0% (aging) vs 19.8% (catalytic) vs 58.7% (battery)**.
 
@@ -61,9 +61,17 @@ Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twi
 
 ![journal_impact](journal_impact_en.svg)
 
-**图 4.** 论文级期刊两年影响的分布与分层。(a) OpenAlex `2yr_mean_citedness`（**统一窗口**：2025 年引用 ÷ 该刊 2023–2024 年发文；每刊同一口径）的小提琴 + 箱线 + 抖动点，采用**断轴**：主区 0–32 线性，顶部 36–72 仅容纳极值点（全部 972 个有指标的数据点均保留）。实心 = 全部论文，斜线空心 = 剔除 PDS。灰色/红色淡虚线分别标出 PDS（8.71）与高影响档门槛（≥15）。括号为两两 Mann–Whitney U（全部论文；\*\*\* *p* < 0.001）。(b) 按 <5、5–10、10–15、≥15 分层的论文占比（%）；五根柱顶外侧数字为 ≥15 份额：**1.0% / 1.5% / 19.8% / 27.4% / 58.7%**（老化全部、老化除 PDS、化学回收全部、化学回收除 PDS、电池）。覆盖率：老化 400/400、化学回收 308/309、电池 264/264。化学回收缺 1 篇（*Chem Circularity*，2025–2026 新刊，2023–2024 无发文，分母为空，按缺失处理，不当作 0）。PDS 本身的 OpenAlex 两年值为 8.71。Clarivate JIF 与 Elsevier CiteScore 未获得完整官方公开文件，故不以它们为全样本指标；SCImago 2025「Citations / Doc. (2years)」作为敏感性对照（覆盖 970/973），中位数为 8.20 / 8.48 / 16.74，分层结论一致。
+**图 4.** 论文级期刊两年影响的分布与分层。(a) OpenAlex `2yr_mean_citedness`（**统一窗口**：2025 年引用 ÷ 该刊 2023–2024 年发文；每刊同一口径）的小提琴 + 箱线 + 抖动点，采用**断轴**：主区 0–32 线性，顶部 36–72 仅容纳极值点（全部 972 个有指标的数据点均保留）。实心 = 全部论文，斜线空心 = 剔除 PDS。灰色/红色淡虚线分别标出 PDS（8.7）与高影响档门槛（≥15）。括号为两两 Mann–Whitney U（全部论文；\*\*\* *p* < 0.001）。(b) 按 <5、5–10、10–15、≥15 分层的论文占比（%）；五根柱顶外侧数字为 ≥15 份额：**1.0% / 1.5% / 19.8% / 27.4% / 58.7%**（老化全部、老化除 PDS、化学回收全部、化学回收除 PDS、电池）。覆盖率：老化 400/400、化学回收 308/309、电池 264/264。化学回收缺 1 篇（*Chem Circularity*，2025–2026 新刊，2023–2024 无发文，分母为空，按缺失处理，不当作 0）。PDS 本身的 OpenAlex 两年值为 8.7。Clarivate JIF 与 Elsevier CiteScore 未获得完整官方公开文件，故不以它们为全样本指标；SCImago 2025「Citations / Doc. (2years)」作为敏感性对照（覆盖 970/973），中位数为 8.2 / 8.5 / 16.7，分层结论一致。
 
-**Figure 4.** Paper-level journal 2-year impact. (a) OpenAlex `2yr_mean_citedness` (**unified window**: 2025 citations ÷ the source’s 2023–2024 works) as violin + box + jitter, with a **broken y-axis**: a linear main panel at 0–32 plus a 36–72 outlier panel that keeps every one of the 972 scored points. Filled = all papers; hatched = excluding PDS. Faint reference lines mark PDS (8.71) and the high-impact threshold (≥15). Brackets: pairwise Mann–Whitney *U* on all papers (\*\*\* *p* < 0.001). (b) Share of papers (%) in impact tiers <5, 5–10, 10–15, ≥15; the five numbers outside the bar tops are the ≥15 shares: **1.0% / 1.5% / 19.8% / 27.4% / 58.7%** (aging all, aging excl. PDS, catalytic all, catalytic excl. PDS, battery). Coverage: aging 400/400, catalytic 308/309, battery 264/264. The one missing catalytic paper is *Chem Circularity* (a 2025–2026 journal with no 2023–2024 works, so the official denominator is empty; treated as missing, not as 0). PDS itself is 8.71 on this metric. Clarivate JIF and Elsevier CiteScore were not obtained as a complete official public file and are not used as the full-sample metric. SCImago 2025 “Citations / Doc. (2years)” is reported as a sensitivity check (970/973 papers; medians 8.20 / 8.48 / 16.74) and supports the same tier contrast.
+**Figure 4.** Paper-level journal 2-year impact. (a) OpenAlex `2yr_mean_citedness` (**unified window**: 2025 citations ÷ the source’s 2023–2024 works) as violin + box + jitter, with a **broken y-axis**: a linear main panel at 0–32 plus a 36–72 outlier panel that keeps every one of the 972 scored points. Filled = all papers; hatched = excluding PDS. Faint reference lines mark PDS (8.7) and the high-impact threshold (≥15). Brackets: pairwise Mann–Whitney *U* on all papers (\*\*\* *p* < 0.001). (b) Share of papers (%) in impact tiers <5, 5–10, 10–15, ≥15; the five numbers outside the bar tops are the ≥15 shares: **1.0% / 1.5% / 19.8% / 27.4% / 58.7%** (aging all, aging excl. PDS, catalytic all, catalytic excl. PDS, battery). Coverage: aging 400/400, catalytic 308/309, battery 264/264. The one missing catalytic paper is *Chem Circularity* (a 2025–2026 journal with no 2023–2024 works, so the official denominator is empty; treated as missing, not as 0). PDS itself is 8.7 on this metric. Clarivate JIF and Elsevier CiteScore were not obtained as a complete official public file and are not used as the full-sample metric. SCImago 2025 “Citations / Doc. (2years)” is reported as a sensitivity check (970/973 papers; medians 8.2 / 8.5 / 16.7) and supports the same tier contrast.
+
+### 图 5　期刊锚点封面 / Journal-anchor covers
+
+![journal_anchors](journal_anchors_en.svg)
+
+**图 5.** 三排风格化期刊封面（无真实封面版权图），右侧星形徽章为 OpenAlex 两年篇均被引（一位小数）。(a) 与老化样本中 PDS 第 66.875 百分位相同的期刊：PDS 8.7、*Green Chemistry* 10.7、*Advanced Functional Materials* 18.5。(b) 最接近各共同体均值的期刊：分析与应用热解学报 7.6（均值 7.7）、*Green Chemistry* 10.7（均值 11.1）、*Journal of Energy Chemistry* 16.6（均值 15.7）。(c) 剔除 PDS 后的精确中位数期刊：*European Polymer Journal* 6.9、*PNAS* 10.6、*Angewandte Chemie International Edition* 16.6。
+
+**Figure 5.** Three rows of stylized typographic journal covers (no official cover art) with OpenAlex two-year mean citedness seals to one decimal place. (a) Same within-field percentile as the mid-rank of PDS in aging (66.875th): PDS 8.7, *Green Chemistry* 10.7, *Advanced Functional Materials* 18.5. (b) Closest multi-paper journal to each community mean: *Journal of Analytical and Applied Pyrolysis* 7.6 (mean 7.7), *Green Chemistry* 10.7 (mean 11.1), *Journal of Energy Chemistry* 16.6 (mean 15.7). (c) Exact community medians excluding PDS: *European Polymer Journal* 6.9, *PNAS* 10.6, *Angewandte Chemie International Edition* 16.6.
 
 ---
 
@@ -126,26 +134,26 @@ The primary metric is OpenAlex `2yr_mean_citedness` (2025 citations to 2023–20
 
 | 口径 Scope | 领域 Field | *n*（有指标/样本） | 中位数 Median | IQR (Q25–Q75) | 均值±SD Mean±SD | ≥10 % | ≥15 % |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 全部 All | 老化 Aging | 400/400 | **8.71** | 5.51–8.71 | 7.69 ± 3.95 | 10.8 | **1.0** |
-| 全部 All | 化学回收 Chemical | 308/309 | **8.71** | 7.87–13.09 | 11.15 ± 7.15 | 36.4 | **19.8** |
-| 全部 All | 电池 Battery | 264/264 | **16.64** | 9.19–19.29 | 15.71 ± 6.95 | 70.8 | **58.7** |
-| 除 PDS Excl. PDS | 老化 Aging | 263/263 | 6.89 | 4.58–8.52 | 7.16 ± 4.79 | 16.3 | 1.5 |
-| 除 PDS Excl. PDS | 化学回收 Chemical | 223/224 | 10.61 | 6.18–16.64 | 12.08 ± 8.22 | 50.2 | 27.4 |
-| 除 PDS Excl. PDS | 电池 Battery | 264/264 | 16.64 | 9.19–19.29 | 15.71 ± 6.95 | 70.8 | 58.7 |
+| 全部 All | 老化 Aging | 400/400 | **8.7** | 5.5–8.7 | 7.7 ± 3.9 | 10.8 | **1.0** |
+| 全部 All | 化学回收 Chemical | 308/309 | **8.7** | 7.9–13.1 | 11.1 ± 7.2 | 36.4 | **19.8** |
+| 全部 All | 电池 Battery | 264/264 | **16.6** | 9.2–19.3 | 15.7 ± 6.9 | 70.8 | **58.7** |
+| 除 PDS Excl. PDS | 老化 Aging | 263/263 | 6.9 | 4.6–8.5 | 7.2 ± 4.8 | 16.3 | 1.5 |
+| 除 PDS Excl. PDS | 化学回收 Chemical | 223/224 | 10.6 | 6.2–16.6 | 12.1 ± 8.2 | 50.2 | 27.4 |
+| 除 PDS Excl. PDS | 电池 Battery | 264/264 | 16.6 | 9.2–19.3 | 15.7 ± 6.9 | 70.8 | 58.7 |
 
 分层占比（全部论文，%）：老化 <5 / 5–10 / 10–15 / ≥15 = 22.0 / 67.3 / 9.8 / 1.0；化学回收 10.7 / 52.9 / 16.6 / 19.8；电池 4.2 / 25.0 / 12.1 / 58.7。
 
 Mann–Whitney *U*（双侧，全部论文）：老化 vs 化学回收 *U* = 41,266，*p* = 1.91×10⁻¹⁴；老化 vs 电池 *U* = 16,376，*p* = 1.10×10⁻⁵¹；化学回收 vs 电池 *U* = 24,111，*p* = 4.01×10⁻¹⁷。剔除 PDS 后仍均为 *p* ≤ 1.01×10⁻¹⁰。
 
-SCImago Journal & Country Rank 2025「Citations / Doc. (2years)」敏感性（覆盖 970/973 = 99.7%；**不是** Elsevier CiteScore，也**不是** Clarivate JIF）：全部论文中位数 8.20 / 8.48 / 16.74，≥15 占比 1.0% / 19.6% / 59.1%。3 种期刊无 SCImago 匹配（*Chem Circularity*、*SusMat*、德文版 *Angewandte Chemie*，各 1 篇化学回收论文）。Clarivate JIF 与 Elsevier CiteScore 没有完整官方公开文件，未填入任何估计值。
+SCImago Journal & Country Rank 2025「Citations / Doc. (2years)」敏感性（覆盖 970/973 = 99.7%；**不是** Elsevier CiteScore，也**不是** Clarivate JIF）：全部论文中位数 8.2 / 8.5 / 16.7，≥15 占比 1.0% / 19.6% / 59.1%。3 种期刊无 SCImago 匹配（*Chem Circularity*、*SusMat*、德文版 *Angewandte Chemie*，各 1 篇化学回收论文）。Clarivate JIF 与 Elsevier CiteScore 没有完整官方公开文件，未填入任何估计值。
 
-**稳健性 / Robustness（同刊论文共享同一期刊指标，非独立）。** `analyze_journal_impact.py` 另做两项检验，输出到 `results/journal_impact_robustness.csv` 与 `results/summary.json`（`journal_impact.robustness`）：(1) **期刊级去重** Mann–Whitney *U*（每个领域内每种期刊只计一次）及 Vargha–Delaney *A*；(2) **期刊聚类 bootstrap**（种子 42，*B* = 10,000，在领域内对期刊有放回抽样，按该刊在该领域的论文数加权），给出论文加权中位数/均值的 95% 百分位 CI、两两差值及双侧 bootstrap *p*（最小可分辨 ≈ 2.0×10⁻⁴）。OpenAlex、全部期刊：期刊级 *p* = 5.56×10⁻⁴（老化 vs 化学回收）、5.06×10⁻⁸（老化 vs 电池）、3.11×10⁻²（化学回收 vs 电池）；聚类 bootstrap 均值差的 95% CI 均不含 0，但老化 vs 化学回收的**中位数**差在计入 PDS 时为 0（两组中位数都落在 PDS 的 8.71），剔除 PDS 后为 −3.72（95% CI −7.24 至 −0.60）。
+**稳健性 / Robustness（同刊论文共享同一期刊指标，非独立）。** `analyze_journal_impact.py` 另做两项检验，输出到 `results/journal_impact_robustness.csv` 与 `results/summary.json`（`journal_impact.robustness`）：(1) **期刊级去重** Mann–Whitney *U*（每个领域内每种期刊只计一次）及 Vargha–Delaney *A*；(2) **期刊聚类 bootstrap**（种子 42，*B* = 10,000，在领域内对期刊有放回抽样，按该刊在该领域的论文数加权），给出论文加权中位数/均值的 95% 百分位 CI、两两差值及双侧 bootstrap *p*（最小可分辨 ≈ 2.0×10⁻⁴）。OpenAlex、全部期刊：期刊级 *p* = 5.56×10⁻⁴（老化 vs 化学回收）、5.06×10⁻⁸（老化 vs 电池）、3.11×10⁻²（化学回收 vs 电池）；聚类 bootstrap 均值差的 95% CI 均不含 0，但老化 vs 化学回收的**中位数**差在计入 PDS 时为 0（两组中位数都落在 PDS 的 8.7），剔除 PDS 后为 −3.7（95% CI −7.2 至 −0.6）。
 
-Two robustness checks address the non-independence of papers that inherit one journal value: journal-level (deduplicated) Mann–Whitney *U* with Vargha–Delaney *A*, and a journal-clustered bootstrap (seed 42, *B* = 10,000, journals resampled with replacement within each field and weighted by their paper counts) giving 95% percentile CIs for paper-weighted medians/means, pairwise differences and two-sided bootstrap *p*-values. Outputs: `results/journal_impact_robustness.csv` and `summary.json → journal_impact.robustness`. All aging–battery and catalytic–battery contrasts remain significant (journal-level *p* < 0.032; bootstrap *p* < 0.043); the aging–catalytic *median* difference is 0 when PDS is included (both medians sit at PDS = 8.71) and −3.72 (95% CI −7.24 to −0.60) without PDS, while the mean differences exclude 0 in every specification.
+Two robustness checks address the non-independence of papers that inherit one journal value: journal-level (deduplicated) Mann–Whitney *U* with Vargha–Delaney *A*, and a journal-clustered bootstrap (seed 42, *B* = 10,000, journals resampled with replacement within each field and weighted by their paper counts) giving 95% percentile CIs for paper-weighted medians/means, pairwise differences and two-sided bootstrap *p*-values. Outputs: `results/journal_impact_robustness.csv` and `summary.json → journal_impact.robustness`. All aging–battery and catalytic–battery contrasts remain significant (journal-level *p* < 0.032; bootstrap *p* < 0.043); the aging–catalytic *median* difference is 0 when PDS is included (both medians sit at PDS = 8.7) and −3.7 (95% CI −7.2 to −0.6) without PDS, while the mean differences exclude 0 in every specification.
 
-**联合期刊聚类 bootstrap / Joint journal-clustered bootstrap（v3，正文报告）.** 在三领域期刊并集（OpenAlex 全部 219 种，除 PDS 218 种）上有放回抽样期刊，每个被抽中的期刊同时携带其在三个领域的论文数（种子 42，*B* = 10,000），从而保留共享期刊（尤其 PDS）带来的相关性。OpenAlex、全部论文：均值差 老化−化学回收 −3.45（95% CI −6.50 至 −1.65），老化−电池 −8.02（−10.48 至 −5.38），化学回收−电池 −4.56（−7.12 至 −1.16）；中位数差 老化−电池与化学回收−电池均为 −7.93（*p*<sub>boot</sub> = 0.0008 / 0.0132），老化−化学回收为 0.00（−6.15 至 0.00，*p*<sub>boot</sub> = 0.8869），剔除 PDS 后为 −3.72（−7.24 至 −0.60，*p*<sub>boot</sub> = 0.0036）。结果行为 `journal_impact_robustness.csv` 中 `analysis = joint_cluster_bootstrap[_difference]`。
+**联合期刊聚类 bootstrap / Joint journal-clustered bootstrap（v3，正文报告）.** 在三领域期刊并集（OpenAlex 全部 219 种，除 PDS 218 种）上有放回抽样期刊，每个被抽中的期刊同时携带其在三个领域的论文数（种子 42，*B* = 10,000），从而保留共享期刊（尤其 PDS）带来的相关性。OpenAlex、全部论文：均值差 老化−化学回收 −3.5（95% CI −6.5 至 −1.7），老化−电池 −8.0（−10.5 至 −5.4），化学回收−电池 −4.6（−7.1 至 −1.2）；中位数差 老化−电池与化学回收−电池均为 −7.9（*p*<sub>boot</sub> = 0.0008 / 0.0132），老化−化学回收为 0.0（−6.1 至 0.0，*p*<sub>boot</sub> = 0.8869），剔除 PDS 后为 −3.7（−7.2 至 −0.6，*p*<sub>boot</sub> = 0.0036）。结果行为 `journal_impact_robustness.csv` 中 `analysis = joint_cluster_bootstrap[_difference]`。
 
-A joint journal-clustered bootstrap resamples journals from the union of all three communities (219 journals; 218 excluding PDS), each resampled journal carrying its paper counts in every community simultaneously. Every mean difference excludes 0; the aging–catalytic median difference is 0.00 (95% CI −6.15 to 0.00) with PDS and −3.72 (−7.24 to −0.60) without it.
+A joint journal-clustered bootstrap resamples journals from the union of all three communities (219 journals; 218 excluding PDS), each resampled journal carrying its paper counts in every community simultaneously. Every mean difference excludes 0; the aging–catalytic median difference is 0.0 (95% CI −6.1 to 0.0) with PDS and −3.7 (−7.2 to −0.6) without it.
 
 ---
 
@@ -157,10 +165,10 @@ A joint journal-clustered bootstrap resamples journals from the union of all thr
 |---|---|---|
 | 相似度分解 Similarity decomposition（摘要报告出现率 abstract-reported prevalence） | 老化–化学回收：全部方法余弦 0.777 → 剔除力学测试 0.566（力学测试占方法点积 64.1%）；聚合物家族 0.859（集合 Jaccard 1.000）；物化过程 0.204；全部对象 0.424 / Aging–catalytic: methods 0.777 → 0.566 without mechanical testing (64.1% of the dot product); polymer families 0.859; physicochemical processes 0.204 | `similarity_decomposition.csv` |
 | 引用广度 vs 强度 Citation breadth vs intensity | 化学回收→老化 广度 9.71%、50 条引用、1.67 条/施引论文；老化→化学回收 广度 4.25%、67 条引用、3.94 条/施引论文 / catalytic→aging broader, aging→catalytic more intense | `citation_breadth_intensity.csv` |
-| 严格电池聚合物老化子集 Strict battery subset | 84/264 篇；中位数 16.64，≥15 占 53.6%；vs 老化 *p* = 3.19×10⁻¹⁷，vs 化学回收 *p* = 6.05×10⁻⁶；与老化/化学回收互引均为 0 | `sensitivity_battery_strict.csv` |
-| 老化–回收边界审计 Aging–recycling boundary audit | 43 篇被正则标记并人工分类（B 14 / M 12 / N 17）；剔除 B 后中位数仍 8.71，vs 化学回收 *p* = 4.22×10⁻¹⁴；老化→化学回收广度 4.25% → 2.59%，化学回收→老化 9.71% → 6.80% | `aging_recycling_boundary_audit.csv`, `sensitivity_aging_boundary.csv` |
-| 摘要可得性偏差 Abstract-availability bias | 老化：有摘要论文的期刊值中位数 6.94 vs 无摘要 8.71（*p* = 2.01×10⁻¹⁵），PDS 占比 10.0% vs 52.2%；化学回收与电池无差异 | `abstract_availability_bias.csv` |
-| 文献类型 Article/review split | 综述 6 / 33 / 18 篇；仅论文中位数 8.71 / 8.71 / 16.64，三组两两 *p* ≤ 2.28×10⁻¹⁴ | `article_review_split.csv` |
+| 严格电池聚合物老化子集 Strict battery subset | 84/264 篇；中位数 16.6，≥15 占 53.6%；vs 老化 *p* = 3.19×10⁻¹⁷，vs 化学回收 *p* = 6.05×10⁻⁶；与老化/化学回收互引均为 0 | `sensitivity_battery_strict.csv` |
+| 老化–回收边界审计 Aging–recycling boundary audit | 43 篇被正则标记并人工分类（B 14 / M 12 / N 17）；剔除 B 后中位数仍 8.7，vs 化学回收 *p* = 4.22×10⁻¹⁴；老化→化学回收广度 4.25% → 2.59%，化学回收→老化 9.71% → 6.80% | `aging_recycling_boundary_audit.csv`, `sensitivity_aging_boundary.csv` |
+| 摘要可得性偏差 Abstract-availability bias | 老化：有摘要论文的期刊值中位数 6.9 vs 无摘要 8.7（*p* = 2.01×10⁻¹⁵），PDS 占比 10.0% vs 52.2%；化学回收与电池无差异 | `abstract_availability_bias.csv` |
+| 文献类型 Article/review split | 综述 6 / 33 / 18 篇；仅论文中位数 8.7 / 8.7 / 16.6，三组两两 *p* ≤ 2.28×10⁻¹⁴ | `article_review_split.csv` |
 | 配对化学机理案例 Paired case studies | 5 对（同一聚合物、同一降解途径、不同应用标签）；每对中老化论文所在期刊值均更低；4 对互不引用，1 对单向引用 | `case_studies.csv`, `case_studies_crossref.json` |
 
 ---
@@ -200,7 +208,7 @@ OpenAlex 个人主页把 `"Wei Yang"` 列为别名、并观察到额外 ORCID。
 
 ## 如何重复 / Reproducing
 
-需要 Python 3.11+。原始 OpenAlex JSON 缓存（约 124 MB）位于 `data/`，默认不纳入 git（见 `.gitignore`）。**一条命令、零网络请求**即可从冻结快照重建全部统计与图 1–4：
+需要 Python 3.11+。原始 OpenAlex JSON 缓存（约 124 MB）位于 `data/`，默认不纳入 git（见 `.gitignore`）。**一条命令、零网络请求**即可从冻结快照重建全部统计与图 1–5：
 
 ```bash
 python3 -m venv .venv
@@ -239,13 +247,14 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | `overlap_summary.png` `.pdf` `_en.*` | 图 1 作者 Venn + 有向互引 |
 | `method_object_overlap.png` `.pdf` `.svg` `_en.*` | 图 2 方法/对象 |
 | `journal_overlap.png` `.pdf` `.svg` `_en.*` | 图 3 期刊份额与重合 |
-| `journal_impact.png` `.pdf` `.svg` `_en.*` | 图 4 统一年份期刊影响 |
+| `journal_impact.png` `.pdf` `.svg` `_en.*` | 图 4 统一年份期刊影响（分布与分层） |
+| `journal_anchors.png` `.pdf` `.svg` `_en.*` | 图 5 期刊锚点封面示意图（同分位、均值、除 PDS 中位数） |
 | `analyze_overlap.py` | 样本构建、作者/互引、图 1 |
 | `analyze_methods_objects.py` | 方法/对象分析与图 2 |
 | `analyze_journals.py` | 期刊分析与图 3 |
-| `analyze_journal_impact.py` | 统一年份期刊影响与图 4 |
+| `analyze_journal_impact.py` | 统一年份期刊影响与图 4–5 |
 | `analyze_sensitivity.py` | v3 敏感性分析：相似度分解、引用广度/强度、严格电池子集、边界审计、摘要偏差、文献类型、配对案例 |
-| `reproduce_offline.py` | 离线一键重建全部统计、敏感性表与图 1–4 |
+| `reproduce_offline.py` | 离线一键重建全部统计、敏感性表与图 1–5 |
 | `journal_style.py` | 统一的期刊风绘图样式 |
 | `snapshot/works_*.jsonl` | 973 篇冻结快照（离线复现用） |
 | `results/summary.json` | 全部汇总指标 |

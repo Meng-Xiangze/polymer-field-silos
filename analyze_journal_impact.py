@@ -779,26 +779,118 @@ def _star_path(cx: float, cy: float, r_out: float, r_in: float, n: int = 16) -> 
     return MplPath(verts, codes)
 
 
+def _data_len_to_pt(ax, length: float) -> float:
+    """Convert a length in data coordinates to typographic points on *ax*."""
+    p0 = ax.transData.transform((0.0, 0.0))
+    p1 = ax.transData.transform((length, 0.0))
+    pixels = float(np.hypot(p1[0] - p0[0], p1[1] - p0[1]))
+    return pixels * 72.0 / float(ax.figure.dpi)
+
+
+def _text_wh_pt(ax, text: str, fontsize: float, fp) -> tuple[float, float]:
+    """Rendered width and height of *text* in typographic points."""
+    t = ax.text(0, 0, text, fontsize=fontsize, fontproperties=fp, alpha=0.0, zorder=0)
+    ax.figure.canvas.draw()
+    bb = t.get_window_extent(renderer=ax.figure.canvas.get_renderer())
+    t.remove()
+    return bb.width * 72.0 / ax.figure.dpi, bb.height * 72.0 / ax.figure.dpi
+
+
+def _assert_texts_inside_circle(ax, cx, cy, r_data, artists, pad_frac: float = 0.08) -> None:
+    """Raise if any text artist's bounding-box corner leaves the inner disc."""
+    ax.figure.canvas.draw()
+    renderer = ax.figure.canvas.get_renderer()
+    c = ax.transData.transform((cx, cy))
+    r_px = _data_len_to_pt(ax, r_data) * ax.figure.dpi / 72.0
+    r_ok = r_px * (1.0 - pad_frac)
+    for artist in artists:
+        bb = artist.get_window_extent(renderer=renderer)
+        for x, y in ((bb.x0, bb.y0), (bb.x0, bb.y1), (bb.x1, bb.y0), (bb.x1, bb.y1)):
+            d = float(np.hypot(x - c[0], y - c[1]))
+            if d > r_ok:
+                raise RuntimeError(
+                    f"Seal text {artist.get_text()!r} overflows the inner circle "
+                    f"(corner distance {d:.1f}px > allowed {r_ok:.1f}px, "
+                    f"inner radius {r_px:.1f}px, pad {pad_frac:.0%})"
+                )
+
+
 def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
-    """Publication-style starburst seal with 2-yr citedness and the numeric score."""
-    outer = _star_path(cx, cy, r, r * 0.70, n=16)
-    inner = _star_path(cx, cy, r * 0.90, r * 0.64, n=16)
+    """Starburst seal whose lettering stays inside the inner circle with a margin.
+
+    The cream disc is a generous fraction of the star radius. Font sizes for
+    "2-YR CITEDNESS" (or the Chinese equivalent) and the numeric score are
+    fitted to that disc: every glyph stays inside the dark inner ring.
+    """
+    outer = _star_path(cx, cy, r, r * 0.72, n=16)
+    inner = _star_path(cx, cy, r * 0.93, r * 0.70, n=16)
+    # Inner disc is large relative to the star so the three text lines have
+    # a comfortable safe radius (old design used 0.54 r and overflowed).
+    ring_r = r * 0.74
+    disc_r = r * 0.70
     ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.6, zorder=8, joinstyle="miter", clip_on=False))
     ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.4, zorder=9, joinstyle="miter", clip_on=False))
-    ax.add_patch(Circle((cx, cy), r * 0.60, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10, clip_on=False))
-    ax.add_patch(Circle((cx, cy), r * 0.54, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.4, zorder=10, clip_on=False))
+    ax.add_patch(Circle((cx, cy), ring_r, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10, clip_on=False))
+    ax.add_patch(Circle((cx, cy), disc_r, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.45, zorder=10, clip_on=False))
+
+    ax.figure.canvas.draw()
     if english:
         line1, line2 = "2-YR", "CITEDNESS"
-        f1, f2 = 4.6, 3.7
+        fp1 = fonts["mark_cond"]
+        fp2 = fonts["mark_cond"]
     else:
         line1, line2 = "两年", "篇均被引"
-        f1, f2 = 4.5, 3.6
-    ax.text(cx, cy + r * 0.30, line1, ha="center", va="center", fontsize=f1,
-            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11, clip_on=False)
-    ax.text(cx, cy + r * 0.10, line2, ha="center", va="center", fontsize=f2,
-            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11, clip_on=False)
-    ax.text(cx, cy - r * 0.20, f"{value:.2f}", ha="center", va="center", fontsize=8.8,
-            fontproperties=fonts["serif_b"], color="#1A1206", zorder=11, clip_on=False)
+        fp1 = fonts["sans_b"]
+        fp2 = fonts["sans_b"]
+    fp_s = fonts["serif_b"]
+    score = f"{round(float(value), 1):.1f}"
+
+    # Safe typographic radius: 16% in from the dark inner ring, plus the
+    # ring stroke, so no glyph approaches the edge.
+    inner_r_pt = _data_len_to_pt(ax, disc_r)
+    safe_r_pt = inner_r_pt * 0.82
+    safe_w_pt = 2.0 * safe_r_pt
+    # First-guess sizes scale with the disc, then shrink to fit.
+    f1, f2, fs = safe_r_pt * 0.30, safe_r_pt * 0.26, safe_r_pt * 0.50
+    pt_to_data = disc_r / inner_r_pt if inner_r_pt else 0.0
+
+    def metrics(a, b, c):
+        w1, h1 = _text_wh_pt(ax, line1, a, fp1)
+        w2, h2 = _text_wh_pt(ax, line2, b, fp2)
+        ws, hs = _text_wh_pt(ax, score, c, fp_s)
+        return w1, h1, w2, h2, ws, hs
+
+    gap_lab_pt = 0.8
+    gap_score_pt = 1.6
+    pad_pt = safe_r_pt * 0.10
+    for _ in range(50):
+        w1, h1, w2, h2, ws, hs = metrics(f1, f2, fs)
+        total_h = pad_pt + h1 + gap_lab_pt + h2 + gap_score_pt + hs + pad_pt
+        if max(w1, w2, ws) <= safe_w_pt and total_h <= 2.0 * safe_r_pt:
+            break
+        f1 *= 0.94
+        f2 *= 0.94
+        fs *= 0.94
+    else:
+        raise RuntimeError(f"Could not fit seal text for value {score} inside the inner circle")
+
+    # Stack from the top of the safe disc downward, score sitting on the
+    # lower pad, with a clear gap between the label block and the number.
+    y_top = cy + safe_r_pt * pt_to_data
+    y_bot = cy - safe_r_pt * pt_to_data
+    y1 = y_top - (pad_pt + 0.5 * h1) * pt_to_data
+    y2 = y1 - (0.5 * h1 + gap_lab_pt + 0.5 * h2) * pt_to_data
+    ys = y_bot + (pad_pt + 0.5 * hs) * pt_to_data
+
+    t1 = ax.text(cx, y1, line1, ha="center", va="center", fontsize=f1,
+                 fontproperties=fp1, color="#2A1A08", zorder=11, clip_on=False)
+    t2 = ax.text(cx, y2, line2, ha="center", va="center", fontsize=f2,
+                 fontproperties=fp2, color="#2A1A08", zorder=11, clip_on=False)
+    t3 = ax.text(cx, ys, score, ha="center", va="center", fontsize=fs,
+                 fontproperties=fp_s, color="#1A1206", zorder=11, clip_on=False)
+    # Strict geometric check: every bounding-box corner stays inside the
+    # cream disc, with an 8% radius margin from the dark inner ring.
+    _assert_texts_inside_circle(ax, cx, cy, disc_r, [t1, t2, t3], pad_frac=0.08)
 
 
 def _xform_path(coords, cx, cy, s) -> MplPath:
@@ -1062,6 +1154,61 @@ def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts) -> None:
     )
 
 
+NAS_NAVY = "#0A2540"
+NAS_GOLD = "#D4B16A"
+
+
+def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
+    """Original typographic NAS disc + NATIONAL ACADEMY OF SCIENCES masthead.
+
+    A navy disc with a gold ring and an NAS monogram, plus a stacked
+    wordmark in a reserved column to the right. This is original artwork,
+    not a tracing of the official Academy seal or the PNAS logo.
+    """
+    r = scale * 0.52
+    gap = scale * 0.26
+    text_w = scale * 2.70
+    total = 2.0 * r + gap + text_w
+    left = cx - total / 2.0
+    disc_cx = left + r
+    text_x = disc_cx + r + gap
+    ax.add_patch(Circle((disc_cx, cy), r, facecolor=NAS_NAVY, edgecolor="none", zorder=6, clip_on=False))
+    ax.add_patch(Circle(
+        (disc_cx, cy),
+        r * 0.84,
+        facecolor=NAS_NAVY,
+        edgecolor=NAS_GOLD,
+        lw=0.55,
+        zorder=7,
+        clip_on=False,
+    ))
+    ax.text(
+        disc_cx,
+        cy - scale * 0.02,
+        "NAS",
+        ha="center",
+        va="center",
+        fontsize=max(3.8, 5.2 * (scale / 0.118)),
+        fontproperties=fonts["serif_b"],
+        color="#F4E6C3",
+        zorder=8,
+        clip_on=False,
+    )
+    ax.text(
+        text_x,
+        cy,
+        "NATIONAL ACADEMY\nOF SCIENCES",
+        ha="left",
+        va="center",
+        fontsize=max(3.2, 3.5 * (scale / 0.118)),
+        fontproperties=fonts["mark"],
+        color=fg,
+        zorder=7,
+        clip_on=False,
+        linespacing=1.15,
+    )
+
+
 def _draw_publisher_mark(ax, publisher: str, cx, cy, scale, fg, fonts) -> None:
     if publisher == "elsevier":
         _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts)
@@ -1069,18 +1216,20 @@ def _draw_publisher_mark(ax, publisher: str, cx, cy, scale, fg, fonts) -> None:
         _draw_rsc_mark(ax, cx, cy, scale, fg, fonts)
     elif publisher == "wiley":
         _draw_wiley_mark(ax, cx, cy, scale, fg, fonts)
+    elif publisher == "nas":
+        _draw_nas_mark(ax, cx, cy, scale, fg, fonts)
     else:
         raise ValueError(f"Unknown publisher mark: {publisher}")
 
 
 # Stylized typographic "covers". Invented geometric layouts only: no real
 # journal cover art is reproduced. Publisher identification marks (Elsevier,
-# RSC, Wiley-VCH) are original vector drawings plus wordmarks, used solely
-# to identify the publisher of each journal.
+# RSC, Wiley-VCH, National Academy of Sciences) are original vector drawings
+# plus wordmarks, used solely to identify the publisher of each journal.
 COVER_SPECS = [
     {
         "issn": "0141-3910",
-        "value": 8.71,
+        "value": 8.7,
         "abbrev": "PDS",
         "lines_en": ("POLYMER", "DEGRADATION", "AND STABILITY"),
         "lines_zh": ("聚合物降解", "与稳定性"),
@@ -1095,7 +1244,7 @@ COVER_SPECS = [
     },
     {
         "issn": "1463-9262",
-        "value": 10.73,
+        "value": 10.7,
         "abbrev": "Green Chem.",
         "lines_en": ("GREEN", "CHEMISTRY"),
         "lines_zh": ("绿色化学",),
@@ -1110,7 +1259,7 @@ COVER_SPECS = [
     },
     {
         "issn": "1616-301X",
-        "value": 18.54,
+        "value": 18.5,
         "abbrev": "Adv. Funct. Mater.",
         "lines_en": ("ADVANCED", "FUNCTIONAL", "MATERIALS"),
         "lines_zh": ("先进功能材料",),
@@ -1134,14 +1283,14 @@ COVER_SPECS = [
 MEAN_COVER_SPECS = [
     {
         "issn": "0165-2370",
-        "value": 7.63,
+        "value": 7.6,
         "abbrev": "J. Anal. Appl. Pyrolysis",
         "lines_en": ("JOURNAL OF", "ANALYTICAL", "AND APPLIED", "PYROLYSIS"),
         "lines_zh": ("分析与应用", "热解学报"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Aging (mean 7.69)",
-        "sub_zh": "老化（均值 7.69）",
+        "sub_en": "Aging (mean 7.7)",
+        "sub_zh": "老化（均值 7.7）",
         "bg": "#3A2418",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1149,14 +1298,14 @@ MEAN_COVER_SPECS = [
     },
     {
         "issn": "1463-9262",
-        "value": 10.73,
+        "value": 10.7,
         "abbrev": "Green Chem.",
         "lines_en": ("GREEN", "CHEMISTRY"),
         "lines_zh": ("绿色化学",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Chemical (mean 11.15)",
-        "sub_zh": "化学回收（均值 11.15）",
+        "sub_en": "Chemical (mean 11.1)",
+        "sub_zh": "化学回收（均值 11.1）",
         "bg": "#1E3F34",
         "fg": "#F4F1EA",
         "accent": "#D9C48B",
@@ -1164,18 +1313,68 @@ MEAN_COVER_SPECS = [
     },
     {
         "issn": "2095-4956",
-        "value": 16.61,
+        "value": 16.6,
         "abbrev": "J. Energy Chem.",
         "lines_en": ("JOURNAL OF", "ENERGY", "CHEMISTRY"),
         "lines_zh": ("能源化学",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Battery (mean 15.71)",
-        "sub_zh": "电池（均值 15.71）",
+        "sub_en": "Battery (mean 15.7)",
+        "sub_zh": "电池（均值 15.7）",
         "bg": "#1A2433",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
         "publisher": "elsevier",
+    },
+]
+
+
+# Exact community medians excluding PDS (Fig. 5, row c).
+EXCL_PDS_COVER_SPECS = [
+    {
+        "issn": "0014-3057",
+        "value": 6.9,
+        "abbrev": "Eur. Polym. J.",
+        "lines_en": ("EUROPEAN", "POLYMER", "JOURNAL"),
+        "lines_zh": ("欧洲聚合物", "杂志"),
+        "kicker_en": "",
+        "kicker_zh": "",
+        "sub_en": "Aging (excl. PDS\nmedian 6.9)",
+        "sub_zh": "老化（除 PDS\n中位数 6.9）",
+        "bg": "#1F3A3A",
+        "fg": "#F4F1EA",
+        "accent": "#E0C983",
+        "publisher": "elsevier",
+    },
+    {
+        "issn": "0027-8424",
+        "value": 10.6,
+        "abbrev": "PNAS",
+        "lines_en": ("PNAS",),
+        "lines_zh": ("美国科学院院报",),
+        "kicker_en": "PROCEEDINGS OF THE\nNATIONAL ACADEMY\nOF SCIENCES",
+        "kicker_zh": "PNAS",
+        "sub_en": "Chemical (excl. PDS\nmedian 10.6)",
+        "sub_zh": "化学回收（除 PDS\n中位数 10.6）",
+        "bg": "#0C1C33",
+        "fg": "#F4F1EA",
+        "accent": "#E0C983",
+        "publisher": "nas",
+    },
+    {
+        "issn": "1433-7851",
+        "value": 16.6,
+        "abbrev": "Angew. Chem. Int. Ed.",
+        "lines_en": ("ANGEWANDTE", "CHEMIE", "INTERNATIONAL", "EDITION"),
+        "lines_zh": ("应用化学", "国际版"),
+        "kicker_en": "",
+        "kicker_zh": "",
+        "sub_en": "Battery (median 16.6)",
+        "sub_zh": "电池（中位数 16.6）",
+        "bg": "#1A1010",
+        "fg": "#F4F1EA",
+        "accent": "#E0C983",
+        "publisher": "wiley",
     },
 ]
 
@@ -1213,19 +1412,20 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     # sits entirely outside the card).
     mark_cx = x0 + w / 2.0
     mark_cy = y0 + h * 0.82
-    _draw_publisher_mark(ax, spec["publisher"], mark_cx, mark_cy, scale=0.118, fg=fg, fonts=fonts)
+    fs = float(spec.get("font_scale", 1.0))
+    _draw_publisher_mark(ax, spec["publisher"], mark_cx, mark_cy, scale=0.118 * fs, fg=fg, fonts=fonts)
 
     lines = spec["lines_en"] if english else spec["lines_zh"]
     n_lines = len(lines)
     title_fp = fonts["serif_b"] if english else fonts["cjk_b"]
     if n_lines == 1 and len(lines[0]) <= 8:
-        title_size = 11.0 if english else 8.5
+        title_size = (12.4 if english else 9.6) * fs
     elif n_lines == 1:
-        title_size = 7.0 if english else 7.4
+        title_size = (7.8 if english else 8.2) * fs
     elif n_lines >= 4:
-        title_size = 6.05 if english else 6.5
+        title_size = (6.7 if english else 7.2) * fs
     else:
-        title_size = 6.6 if english else 7.2
+        title_size = (7.4 if english else 8.0) * fs
     # Title block occupies the lower 60% of the card, below the publisher mark.
     title_y = y0 + h * 0.40
 
@@ -1260,16 +1460,18 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
 
     kicker = spec["kicker_en"] if english else spec["kicker_zh"]
     if kicker:
+        n_k = kicker.count("\n") + 1
         ax.text(
             x0 + w / 2.0,
-            y0 + h * 0.13,
+            y0 + h * (0.16 if n_k == 1 else 0.17),
             kicker,
             ha="center",
             va="center",
             color=accent,
-            fontsize=5.2,
+            fontsize=(5.6 if n_k == 1 else (3.9 if n_k >= 3 else 4.3)) * fs,
             fontproperties=fonts["serif_sb"],
             zorder=6,
+            linespacing=1.12,
         )
 
 
@@ -1333,39 +1535,41 @@ def _draw_cover_panel(
 ) -> None:
     """One row of stylized typographic covers + right-side starburst seals.
 
-    Layout matches the established panel-c design: each card has a reserved
-    publisher-mark band, a gold inner frame and a dedicated seal column with
-    a generous gutter. Nothing overlaps the seal, the title or the mark.
+    Each card has a reserved publisher-mark band, a gold inner frame and a
+    dedicated seal column with a generous gutter. Nothing overlaps the seal,
+    the title or the mark. Lettering on every seal is fitted inside the
+    inner circle (see `_draw_seal`).
     """
     fonts = _register_cover_fonts()
     ax.set_axis_off()
+    # Draw once so data-to-point conversions in `_draw_seal` are valid.
+    fig.canvas.draw()
     bbox = ax.get_position()
     fig_w, fig_h = fig.get_size_inches()
     ax_w, ax_h = bbox.width * fig_w, bbox.height * fig_h
-    xspan = 4.24
+
+    n = len(specs)
+    card_w, card_h = 1.00, 1.18
+    seal_r = 0.205
+    seal_gap = 0.145  # card right edge -> outermost star tip
+    unit_w = card_w + seal_gap + 2.0 * seal_r
+    header_h = 0.26
+    sub_space = 0.32
+    side = 0.10
+    inter_min = 0.18
+    xspan = n * unit_w + 2.0 * side + (n - 1) * inter_min
     yspan = xspan * ax_h / ax_w
     ax.set_xlim(0, xspan)
     ax.set_ylim(0, yspan)
     ax.set_aspect("equal", adjustable="box")
 
-    n = len(specs)
-    # Card + dedicated seal column to the right. The nearest star tip stays
-    # a generous clear gap away from the card edge, title, publisher mark
-    # and subtitle. Nothing sits under the seal.
-    card_w, card_h = 0.74, 0.88
-    seal_r = 0.165
-    seal_gap = 0.11  # card right edge -> outermost star tip
-    unit_w = card_w + seal_gap + 2.0 * seal_r
-    remaining = xspan - n * unit_w
-    side = 0.08
-    inter = (remaining - 2.0 * side) / (n - 1) if n > 1 else 0.0
-
-    header_h = 0.145
-    sub_space = 0.200
     y0 = sub_space
     max_h = (yspan - header_h) - y0
     if card_h > max_h:
-        card_h = max(0.70, max_h)
+        card_h = max(0.85, max_h)
+
+    remaining = xspan - n * unit_w
+    inter = (remaining - 2.0 * side) / (n - 1) if n > 1 else 0.0
 
     ax.text(
         0.0,
@@ -1373,29 +1577,29 @@ def _draw_cover_panel(
         rf"$\mathbf{{{letter}}}$  " + title,
         ha="left",
         va="top",
-        fontsize=8.5,
+        fontsize=9.6,
         fontproperties=fonts["sans_b"],
         color="#1a1a1a",
         zorder=7,
         clip_on=False,
     )
 
+    font_scale = card_w / 0.74
     for i, spec in enumerate(specs):
+        spec = {**spec, "font_scale": font_scale}
         x0 = side + i * (unit_w + inter)
         _draw_cover(ax, x0, y0, card_w, card_h, spec, english, fonts)
-        # Seal in its own column, vertically centred on the card, fully
-        # outside the card with a clear white-space gutter.
         cx = x0 + card_w + seal_gap + seal_r
         cy = y0 + card_h / 2.0
         _draw_seal(ax, cx, cy, seal_r, spec["value"], english, fonts)
         sub = spec["sub_en"] if english else spec["sub_zh"]
         ax.text(
             x0 + card_w / 2.0,
-            y0 - 0.050,
+            y0 - 0.055,
             sub,
             ha="center",
             va="top",
-            fontsize=6.6 if sub_bold else 5.8,
+            fontsize=7.4 if sub_bold else 6.9,
             fontproperties=fonts["sans_b"] if sub_bold else fonts["sans"],
             color="#1a1a1a",
             zorder=6,
@@ -1411,22 +1615,21 @@ def _median_callout(ax, x, y, text, ha="left", va="center", dx=0.0, dy=0.0):
         text,
         ha=ha,
         va=va,
-        fontsize=5.6,
+        fontsize=7.0,
         color="#1a1a1a",
-        bbox=dict(facecolor="white", edgecolor="none", pad=0.55, alpha=0.90),
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.60, alpha=0.90),
         zorder=5,
         clip_on=False,
     )
 
 
 def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool = True) -> None:
+    """Fig. 4: two-panel statistical figure (broken-axis distribution + impact tiers)."""
     setup_style()
     oa = paper_values(papers, {}, "oa_2yr")
     if english:
         t_a = "Journal 2-year impact"
         t_b = "Share by impact tier"
-        t_c = "Same within-community percentile as PDS in aging"
-        t_d = "Journals closest to each community mean"
         legend_median, legend_mean = "Median", "Mean"
         ylab_a = "OpenAlex 2-year mean citedness"
         ylab_b = "% of papers"
@@ -1434,13 +1637,11 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         all_lab, excl_lab = "all", "excl."
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "all papers", "excl. PDS"
-        pds_lab, t15_lab = "PDS (8.71)", "tier ≥15"
-        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.89)", "PNAS (10.61)", "Angew. (16.64)"
+        pds_lab, t15_lab = "PDS (8.7)", "tier ≥15"
+        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.9)", "PNAS (10.6)", "Angew. (16.6)"
     else:
         t_a = "期刊两年影响"
         t_b = "影响分层占比"
-        t_c = "与老化样本中 PDS 相同百分位的期刊"
-        t_d = "最接近各共同体均值的期刊"
         legend_median, legend_mean = "中位数", "均值"
         ylab_a = "OpenAlex 两年篇均被引"
         ylab_b = "论文占比 %"
@@ -1448,27 +1649,21 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         all_lab, excl_lab = "全部", "除 PDS"
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "全部论文", "除 PDS"
-        pds_lab, t15_lab = "PDS (8.71)", "≥15 档"
-        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.89)", "PNAS (10.61)", "Angew. (16.64)"
+        pds_lab, t15_lab = "PDS (8.7)", "≥15 档"
+        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.9)", "PNAS (10.6)", "Angew. (16.6)"
 
-    fig = plt.figure(figsize=(7.2, 7.05), dpi=600)
+    fig = plt.figure(figsize=(7.2, 4.05), dpi=600)
     fig.patch.set_facecolor("white")
 
-    # Top row: panels a (broken axis) and b.
-    # Lower rows: panel c (percentile-equivalent covers) and panel d
-    # (closest-to-mean covers), stacked with matching card layouts.
-    y0, h = 0.630, 0.312
-    gap = 0.016
-    h_top = 0.070
+    # Generous two-panel layout now that journal-cover rows live in Fig. 5.
+    y0, h = 0.145, 0.72
+    gap = 0.018
+    h_top = 0.145
     h_bot = h - h_top - gap
-    ax_bot = fig.add_axes([0.085, y0, 0.50, h_bot])
-    ax_top = fig.add_axes([0.085, y0 + h_bot + gap, 0.50, h_top], sharex=ax_bot)
-    ax_b = fig.add_axes([0.66, y0, 0.25, h])
-    row_h, gap_cd, bottom = 0.268, 0.018, 0.012
-    ax_d = fig.add_axes([0.045, bottom, 0.91, row_h])
-    ax_c = fig.add_axes([0.045, bottom + row_h + gap_cd, 0.91, row_h])
+    ax_bot = fig.add_axes([0.086, y0, 0.515, h_bot])
+    ax_top = fig.add_axes([0.086, y0 + h_bot + gap, 0.515, h_top], sharex=ax_bot)
+    ax_b = fig.add_axes([0.70, y0, 0.215, h])
 
-    # --- panel a (broken y-axis: 0-32 linear main + 36-72 outlier top) ---
     series = [
         ("aging", "all", POS["aging_all"], True),
         ("aging", "excl_pds", POS["aging_excl"], False),
@@ -1492,29 +1687,23 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_top.spines["bottom"].set_visible(False)
     ax_top.tick_params(axis="x", bottom=False, labelbottom=False)
 
-    # Axis break slashes
     d_brk = 0.012
     brk_kw = dict(transform=ax_top.transAxes, color="#444444", clip_on=False, lw=0.7)
     ax_top.plot((-d_brk, +d_brk), (-0.06, +0.06), **brk_kw)
     brk_kw.update(transform=ax_bot.transAxes)
     ax_bot.plot((-d_brk, +d_brk), (1 - 0.018, 1 + 0.018), **brk_kw)
 
-    # Reference lines distinguished by line style (dashed vs dotted), not colour alone.
+    # Reference lines distinguished by line style, not colour alone.
+    # Horizontal positions use the exact (unrounded) journal values.
     ax_bot.axhline(8.71, color="#555555", lw=0.7, ls="--", zorder=1.5)
     ax_bot.axhline(15.0, color="#333333", lw=0.7, ls=":", alpha=0.95, zorder=1.5)
-    ax_bot.text(-0.36, 15.0 + 0.35, t15_lab, ha="left", va="bottom", fontsize=5.6, color="#333333")
+    ax_bot.text(-0.36, 15.0 + 0.35, t15_lab, ha="left", va="bottom", fontsize=7.0, color="#333333")
 
-    # Median-journal callouts sit in the two inter-group gaps, at the exact median levels.
-    # Shared PDS median (aging all & recycling all) in the gap between the two groups.
-    _median_callout(ax_bot, 1.02, 8.71, pds_lab, ha="center", va="bottom", dy=0.38)
-    # Aging excl. PDS: European Polymer Journal, same gap, lower.
-    _median_callout(ax_bot, 1.02, 6.89, epj_lab, ha="center", va="top", dy=-0.38)
-    # Recycling excl. PDS: PNAS, in the gap before battery.
-    _median_callout(ax_bot, 2.52, 10.61, pnas_lab, ha="center", va="top", dy=-0.38)
-    # Battery median: Angewandte Chemie International Edition.
-    _median_callout(ax_bot, 2.52, 16.64, angew_lab, ha="center", va="bottom", dy=0.38)
+    _median_callout(ax_bot, 1.02, 8.71, pds_lab, ha="center", va="bottom", dy=0.42)
+    _median_callout(ax_bot, 1.02, 6.89, epj_lab, ha="center", va="top", dy=-0.42)
+    _median_callout(ax_bot, 2.48, 10.61, pnas_lab, ha="center", va="top", dy=-0.50)
+    _median_callout(ax_bot, 2.55, 16.64, angew_lab, ha="left", va="bottom", dy=0.55)
 
-    # Pairwise significance brackets on top panel
     mw = summary["openalex_2yr"]["mannwhitney_all"]
     _bracket(ax_top, POS["aging_all"], POS["catalytic_all"], 61.5, stars(mw["aging|catalytic"]["p"]), dh=2.2)
     _bracket(ax_top, POS["catalytic_all"], POS["battery_all"], 61.5, stars(mw["catalytic|battery"]["p"]), dh=2.2)
@@ -1523,33 +1712,35 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_bot.set_xticks(
         [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
     )
-    ax_bot.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
+    ax_bot.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=7.6)
     ax_bot.tick_params(axis="x", length=0, pad=2)
+    ax_bot.tick_params(axis="y", labelsize=7.6)
+    ax_top.tick_params(axis="y", labelsize=7.6)
     for field, xmid in GROUP_MID.items():
         ax_bot.text(
             xmid,
-            -0.07,
+            -0.08,
             field_labs[field],
             ha="center",
             va="top",
-            fontsize=7.5,
+            fontsize=8.6,
             color="#1a1a1a",
             transform=ax_bot.get_xaxis_transform(),
             clip_on=False,
         )
-    fig.text(0.022, y0 + h / 2.0, ylab_a, va="center", rotation="vertical", fontsize=8)
+    fig.text(0.018, y0 + h / 2.0, ylab_a, va="center", rotation="vertical", fontsize=9)
     handles = [
         Patch(facecolor="#666666", edgecolor="#666666", label=legend_all, alpha=0.9),
         Patch(facecolor="white", edgecolor="#666666", hatch="///", label=legend_excl),
-        Line2D([0], [0], color="#111111", lw=1.4, solid_capstyle="butt", label=legend_median),
+        Line2D([0], [0], color="#111111", lw=1.5, solid_capstyle="butt", label=legend_median),
         Line2D(
             [0],
             [0],
             color="#111111",
-            lw=1.45,
+            lw=1.5,
             ls=(0, (1.35, 0.70)),
             marker="D",
-            markersize=4.6,
+            markersize=5.0,
             markerfacecolor="#111111",
             markeredgecolor="white",
             markeredgewidth=0.55,
@@ -1559,16 +1750,15 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_bot.legend(
         handles=handles,
         loc="upper left",
-        fontsize=6.2,
+        fontsize=7.2,
         frameon=False,
-        handlelength=1.45,
+        handlelength=1.55,
         borderpad=0.15,
-        labelspacing=0.28,
+        labelspacing=0.30,
         handletextpad=0.45,
     )
-    panel_label(ax_top, "a", t_a, x=-0.14, y=1.30)
+    panel_label(ax_top, "a", t_a, x=-0.14, y=1.22)
 
-    # --- panel b: stacked bars of impact tiers ---
     tier_colors = {
         "<5": "#D9D9D9",
         "5–10": OKABE["sky"],
@@ -1599,10 +1789,13 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
                 zorder=2,
             )
             if lab == "≥15" and hgt >= 0.5:
-                # Bold dark labels remain legible in greyscale print.
+                # Alternate rows, labels centered on bars. A shared y plus
+                # left/right stagger packed 1.5% into 19.8%; equal stagger
+                # cannot separate both the within-pair labels and that gutter.
+                y = 101.3 if scope == "all" else 104.8
                 ax_b.text(
-                    x, 101.6, f"{hgt:.1f}%",
-                    ha="center", va="bottom", fontsize=5.8,
+                    x, y, f"{hgt:.1f}%",
+                    ha="center", va="bottom", fontsize=6.6,
                     color="#1a1a1a", fontweight="bold",
                     clip_on=False, zorder=3,
                 )
@@ -1611,20 +1804,21 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_b.set_xticks(
         [POS["aging_all"], POS["aging_excl"], POS["catalytic_all"], POS["catalytic_excl"], POS["battery_all"]]
     )
-    ax_b.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=6.2)
+    ax_b.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=7.6)
     ax_b.tick_params(axis="x", length=0, pad=2)
+    ax_b.tick_params(axis="y", labelsize=7.6)
     for field, xmid in GROUP_MID.items():
         ax_b.text(
             xmid,
-            -0.08 * 100,
+            -0.09 * 100,
             field_labs[field],
             ha="center",
             va="top",
-            fontsize=7.5,
+            fontsize=8.6,
             color="#1a1a1a",
             clip_on=False,
         )
-    ax_b.set_ylabel(ylab_b, fontsize=8)
+    ax_b.set_ylabel(ylab_b, fontsize=9)
     ax_b.set_ylim(0, 100)
     ax_b.set_xlim(-0.40, 3.40)
     ax_b.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
@@ -1633,18 +1827,14 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_b.legend(
         handles=[Patch(facecolor=tier_colors[lab], edgecolor="none", label=lab) for lab in tier_labs],
         loc="upper left",
-        fontsize=6.5,
+        fontsize=7.4,
         frameon=False,
         handlelength=1.0,
         bbox_to_anchor=(1.02, 1.0),
         borderpad=0.2,
         labelspacing=0.35,
     )
-    panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
-
-    # --- panels c and d: stylized typographic covers + publisher marks and seals ---
-    _draw_cover_panel(ax_c, fig, english, COVER_SPECS, "c", t_c, sub_bold=False)
-    _draw_cover_panel(ax_d, fig, english, MEAN_COVER_SPECS, "d", t_d, sub_bold=True)
+    panel_label(ax_b, "b", t_b, x=-0.28, y=1.22)
 
     fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
@@ -1652,6 +1842,38 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 
+
+def plot_journal_anchors(out_path: Path, english: bool = True) -> None:
+    """Fig. 5: three-row stylized journal-cover showcase at evaluative anchors."""
+    setup_style()
+    if english:
+        t_a = "Same within-field percentile (66.875th, mid-rank of PDS in aging)"
+        t_b = "Closest multi-paper journal to each community mean"
+        t_c = "Exact community medians excluding PDS"
+    else:
+        t_a = "与老化样本中 PDS 相同百分位的期刊（第 66.875 百分位）"
+        t_b = "最接近各共同体均值、且样本内不止一篇的期刊"
+        t_c = "剔除 PDS 后的精确共同体中位数期刊"
+
+    fig = plt.figure(figsize=(7.4, 7.55), dpi=600)
+    fig.patch.set_facecolor("white")
+    left, width = 0.035, 0.93
+    bottom0, top_margin, gap = 0.016, 0.012, 0.024
+    total_h = 1.0 - bottom0 - top_margin - 2.0 * gap
+    row_h = total_h / 3.0
+    ax_c = fig.add_axes([left, bottom0, width, row_h])
+    ax_b = fig.add_axes([left, bottom0 + row_h + gap, width, row_h])
+    ax_a = fig.add_axes([left, bottom0 + 2.0 * (row_h + gap), width, row_h])
+
+    _draw_cover_panel(ax_a, fig, english, COVER_SPECS, "a", t_a, sub_bold=False)
+    _draw_cover_panel(ax_b, fig, english, MEAN_COVER_SPECS, "b", t_b, sub_bold=True)
+    _draw_cover_panel(ax_c, fig, english, EXCL_PDS_COVER_SPECS, "c", t_c, sub_bold=True)
+
+    fig.savefig(out_path, dpi=600, facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
+    plt.close(fig)
+    print(f"Wrote chart: {out_path}", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -2088,6 +2310,8 @@ def main(argv: list[str] | None = None) -> int:
                       f"CI=[{dm['ci95'][0]:.2f}, {dm['ci95'][1]:.2f}] p_boot={dm['p_boot']:.4g}")
     plot_impact(papers, summary, ROOT / "journal_impact.png", english=False)
     plot_impact(papers, summary, ROOT / "journal_impact_en.png", english=True)
+    plot_journal_anchors(ROOT / "journal_anchors.png", english=False)
+    plot_journal_anchors(ROOT / "journal_anchors_en.png", english=True)
     return 0
 
 
