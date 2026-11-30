@@ -229,6 +229,34 @@ def write_outputs(cnts, all_m, nopds_m):
     print(f"Wrote {path} and updated summary.json", flush=True)
 
 
+JOURNAL_ABBREV = {
+    "polymer degradation and stability": "Polym. Degrad. Stab.",
+    "polymers": "Polymers",
+    "chemical engineering journal": "Chem. Eng. J.",
+    "acs sustainable chemistry & engineering": "ACS Sustainable Chem. Eng.",
+    "angewandte chemie international edition": "Angew. Chem., Int. Ed.",
+    "energy storage materials": "Energy Storage Mater.",
+    "advanced functional materials": "Adv. Funct. Mater.",
+    "advanced materials": "Adv. Mater.",
+    "green chemistry": "Green Chem.",
+    "nature communications": "Nat. Commun.",
+    "advanced energy materials": "Adv. Energy Mater.",
+    "journal of the american chemical society": "J. Am. Chem. Soc.",
+    "chemsuschem": "ChemSusChem",
+    "acs applied materials & interfaces": "ACS Appl. Mater. Interfaces",
+    "materials": "Materials",
+    "polymer": "Polymer",
+    "nano energy": "Nano Energy",
+    "construction and building materials": "Constr. Build. Mater.",
+    "polymer testing": "Polym. Test.",
+    "journal of applied polymer science": "J. Appl. Polym. Sci.",
+    "environmental science & technology": "Environ. Sci. Technol.",
+}
+
+def abbrev_journal(name: str) -> str:
+    return JOURNAL_ABBREV.get(name.strip().lower(), name)
+
+
 def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     setup_style()
     if english:
@@ -269,18 +297,12 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     fig = plt.figure(figsize=(7.2, 4.35), dpi=300)
     fig.patch.set_facecolor("white")
 
-    ax_a = fig.add_axes([0.32, 0.12, 0.26, 0.76])
-    cax = fig.add_axes([0.588, 0.12, 0.012, 0.76])
+    ax_a = fig.add_axes([0.27, 0.12, 0.30, 0.76])
+    cax = fig.add_axes([0.578, 0.12, 0.012, 0.76])
     cmap = LinearSegmentedColormap.from_list("seq", ["#FFFFFF", "#DEEBF7", "#9ECAE1", "#3182BD", "#08519C"])
     im = ax_a.imshow(mat, aspect="auto", cmap=cmap, vmin=0, vmax=max(40, float(mat.max())))
     ax_a.set_xticks(range(3), labels)
-    ylabels = []
-    for j in seen:
-        lab = "PDS" if j == PDS_NAME else j
-        # shorten very long names
-        if len(lab) > 38:
-            lab = lab[:36] + "…"
-        ylabels.append(lab)
+    ylabels = [abbrev_journal(j) for j in seen]
     ax_a.set_yticks(range(len(seen)), ylabels)
     ax_a.tick_params(length=0, labelsize=6.5)
     ax_a.yaxis.set_tick_params(labelsize=6.2)
