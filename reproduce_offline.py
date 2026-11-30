@@ -4,7 +4,8 @@
 Zero OpenAlex API calls or API keys required. Reads the 973-paper frozen snapshot
 (400 aging, 309 catalytic, 264 battery) containing authorships, referenced_works,
 and abstract_inverted_index, and regenerates all CSVs, JSON summaries, and
-publication-grade figures 1–4 (English + Chinese, PNG + PDF + SVG).
+publication-grade figures 1–4 (English + Chinese, PNG + PDF + SVG), plus the
+v3 sensitivity tables written by analyze_sensitivity.py.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import analyze_overlap as ao
 import analyze_methods_objects as amo
 import analyze_journals as aj
 import analyze_journal_impact as aji
+import analyze_sensitivity as asens
 
 ROOT = Path(__file__).resolve().parent
 SNAP = ROOT / "snapshot"
@@ -79,7 +81,12 @@ def main() -> None:
     aj.main()
 
     # 4. Unified-year journal impact + Figure 4 (cached OpenAlex / SCImago only)
-    aji.main()
+    aji.main([])
+
+    # 5. v3 sensitivity analyses (similarity decomposition, citation breadth vs.
+    # intensity, strict battery subset, aging–recycling boundary audit,
+    # abstract-availability bias, article/review split, case studies)
+    asens.main()
     print("Offline reproduction complete (zero network calls).", flush=True)
 
 

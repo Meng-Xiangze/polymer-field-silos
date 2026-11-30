@@ -32,8 +32,8 @@ Offline
 Reads ``results/openalex_sources.json`` and ``results/scimago_2025_matched.csv``.
 No network calls unless invoked with ``--fetch``.
 
-Re-run:
-    /workspace/polymer-overlap/.venv/bin/python analyze_journal_impact.py
+Re-run (from the repository root):
+    python analyze_journal_impact.py
 """
 from __future__ import annotations
 
@@ -870,8 +870,8 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
 
     fig.savefig(out_path, dpi=300, facecolor="white")
-    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
-    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 
@@ -1015,6 +1015,88 @@ def robustness_checks(papers: list[dict]) -> tuple[dict, list[dict]]:
     return out, rows
 
 
+def joint_journal_table(papers: list[dict], key: str, scope: str):
+    """Union of unique journals across all three fields: value (K,) and paper counts (K, 3).
+
+    A journal publishing papers of several communities (e.g. PDS) is a single cluster whose
+    per-field paper counts are resampled together, so shared-journal covariance is preserved.
+    """
+    vals: dict[str, float] = {}
+    cnt: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
+    for p in papers:
+        if p.get(key) is None:
+            continue
+        if scope == "excl_pds" and p["is_pds"]:
+            continue
+        j = p["issn_l"] or p["journal"]
+        vals[j] = float(p[key])
+        cnt[j][FIELD_ORDER.index(p["field"])] += 1
+    order = sorted(vals)
+    return (np.array([vals[j] for j in order], dtype=float),
+            np.array([cnt[j] for j in order], dtype=float))
+
+
+def joint_bootstrap(papers: list[dict]) -> tuple[dict, list[dict]]:
+    """Joint journal-clustered bootstrap (seed 42, B = 10,000).
+
+    Journals are resampled with replacement from the union of all unique journals across the
+    three communities; each resampled journal carries its paper counts in aging, catalytic and
+    battery simultaneously. Paper-weighted medians/means are computed per field on every
+    replicate, so between-field differences inherit the covariance induced by shared journals.
+    """
+    rng = np.random.default_rng(ROBUST_SEED)
+    out: dict = {"description": joint_bootstrap.__doc__.strip().replace("\n    ", " "),
+                 "seed": ROBUST_SEED, "B": ROBUST_B}
+    rows: list[dict] = []
+    for key, mname in ROBUST_METRICS:
+        out[mname] = {}
+        for scope, sname in ROBUST_SCOPES:
+            v, C = joint_journal_table(papers, key, scope)
+            K = len(v)
+            boots = {f: {"median": np.full(ROBUST_B, np.nan), "mean": np.full(ROBUST_B, np.nan)} for f in FIELD_ORDER}
+            for b in range(ROBUST_B):
+                idx = rng.integers(0, K, size=K)
+                vv, CC = v[idx], C[idx]
+                for fi, f in enumerate(FIELD_ORDER):
+                    w = CC[:, fi]
+                    m = w > 0
+                    if not m.any():
+                        continue
+                    boots[f]["median"][b] = weighted_median(vv[m], w[m])
+                    boots[f]["mean"][b] = float(np.dot(vv[m], w[m]) / w[m].sum())
+            blk: dict = {"n_journals_union": int(K), "fields": {}, "differences": {}}
+            for fi, f in enumerate(FIELD_ORDER):
+                w = C[:, fi]; m = w > 0
+                est = {"median": weighted_median(v[m], w[m]), "mean": float(np.dot(v[m], w[m]) / w[m].sum())}
+                blk["fields"][f] = {"n_journals": int(m.sum()), "n_papers": int(w.sum())}
+                for stat in ("median", "mean"):
+                    bs = boots[f][stat][~np.isnan(boots[f][stat])]
+                    lo, hi = np.percentile(bs, [2.5, 97.5])
+                    blk["fields"][f][stat] = {"estimate": est[stat], "ci95": [float(lo), float(hi)]}
+                    rows.append({"metric": mname, "scope": sname, "analysis": "joint_cluster_bootstrap",
+                                 "group": f, "statistic": stat, "n_journals_a": int(m.sum()),
+                                 "n_journals_b": int(K), "n_papers_a": int(w.sum()), "estimate": est[stat],
+                                 "ci95_low": float(lo), "ci95_high": float(hi)})
+            for i, a in enumerate(FIELD_ORDER):
+                for b_ in FIELD_ORDER[i + 1:]:
+                    pair = f"{a}|{b_}"
+                    blk["differences"][pair] = {}
+                    for stat in ("median", "mean"):
+                        d = boots[a][stat] - boots[b_][stat]
+                        d = d[~np.isnan(d)]
+                        est = blk["fields"][a][stat]["estimate"] - blk["fields"][b_][stat]["estimate"]
+                        lo, hi = np.percentile(d, [2.5, 97.5])
+                        pb = boot_p(d)
+                        blk["differences"][pair][stat] = {"estimate": est, "ci95": [float(lo), float(hi)],
+                                                          "p_boot": pb, "n_valid_replicates": int(len(d))}
+                        rows.append({"metric": mname, "scope": sname, "analysis": "joint_cluster_bootstrap_difference",
+                                     "group": pair, "statistic": f"{stat}_difference", "n_journals_a": int(K),
+                                     "n_journals_b": int(K), "estimate": est, "ci95_low": float(lo),
+                                     "ci95_high": float(hi), "p": pb})
+            out[mname][sname] = blk
+    return out, rows
+
+
 def write_robustness_csv(rows: list[dict]) -> None:
     path = OUT / "journal_impact_robustness.csv"
     cols = ["metric", "scope", "analysis", "group", "statistic", "n_journals_a", "n_journals_b",
@@ -1051,6 +1133,9 @@ def main(argv: list[str] | None = None) -> int:
     summary = build_summary(papers)
     write_summary_csv(summary)
     robust, robust_rows = robustness_checks(papers)
+    joint, joint_rows = joint_bootstrap(papers)
+    robust["joint_cluster_bootstrap"] = joint
+    robust_rows.extend(joint_rows)
     summary["robustness"] = robust
     write_robustness_csv(robust_rows)
     update_summary_json(summary)
