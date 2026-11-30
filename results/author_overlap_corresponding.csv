@@ -1,0 +1,5 @@
+kind,field_a,field_b,n_a,n_b,intersection,union,pct_of_smaller,jaccard
+corresponding,aging,catalytic,427,386,6,807,1.5544,0.007435
+corresponding,aging,battery,427,408,4,831,0.9804,0.004813
+corresponding,catalytic,battery,386,408,3,791,0.7772,0.003793
+corresponding,aging+catalytic+battery,,,,0,,,
