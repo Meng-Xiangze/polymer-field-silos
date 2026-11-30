@@ -694,21 +694,31 @@ def _bracket(ax, x1, x2, y, text, dh=0.7):
 
 
 from matplotlib.font_manager import FontProperties
-from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch, Polygon
 from matplotlib.path import Path as MplPath
 
 SERIF_REG = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Regular.ttf"
 SERIF_BD = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Bold.ttf"
 SERIF_SMBD = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Semibold.ttf"
+SANS_BD = "/usr/share/fonts/truetype/sand-box/google/Lato/Lato-Bold.ttf"
+SANS_REG = "/usr/share/fonts/truetype/sand-box/google/Lato/Lato-Regular.ttf"
+SANS_BLK = "/usr/share/fonts/truetype/sand-box/google/Fira Sans/FiraSans-ExtraBold.ttf"
+SANS_COND = "/usr/share/fonts/truetype/sand-box/google/Fira Sans Extra Condensed/FiraSansExtraCondensed-Black.ttf"
+
+ELSEVIER_ORANGE = "#FF6C00"
+RSC_RED = "#C8102E"
+RSC_NAVY = "#1B365D"
+WILEY_RED = "#C43A2F"
 
 
 def _register_cover_fonts() -> dict[str, FontProperties]:
-    for fp in (SERIF_REG, SERIF_BD, SERIF_SMBD):
+    for fp in (SERIF_REG, SERIF_BD, SERIF_SMBD, SANS_BD, SANS_REG, SANS_BLK, SANS_COND):
         if Path(fp).exists():
             try:
                 font_manager.fontManager.addfont(fp)
             except Exception:
                 pass
+
     def fp(fname, weight="normal"):
         if Path(fname).exists():
             return FontProperties(fname=fname)
@@ -724,6 +734,10 @@ def _register_cover_fonts() -> dict[str, FontProperties]:
         "cjk_b": cjk_bd,
         "sans": FontProperties(family="Noto Sans CJK SC"),
         "sans_b": FontProperties(family="Noto Sans CJK SC", weight="bold"),
+        "mark": fp(SANS_BD, "bold"),
+        "mark_reg": fp(SANS_REG),
+        "mark_blk": fp(SANS_BLK, "bold"),
+        "mark_cond": fp(SANS_COND, "bold"),
     }
 
 
@@ -742,10 +756,10 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
     """Publication-style starburst seal with 2-yr citedness and the numeric score."""
     outer = _star_path(cx, cy, r, r * 0.70, n=16)
     inner = _star_path(cx, cy, r * 0.90, r * 0.64, n=16)
-    ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.6, zorder=8, joinstyle="miter"))
-    ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.4, zorder=9, joinstyle="miter"))
-    ax.add_patch(Circle((cx, cy), r * 0.60, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10))
-    ax.add_patch(Circle((cx, cy), r * 0.54, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.4, zorder=10))
+    ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.6, zorder=8, joinstyle="miter", clip_on=False))
+    ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.4, zorder=9, joinstyle="miter", clip_on=False))
+    ax.add_patch(Circle((cx, cy), r * 0.60, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10, clip_on=False))
+    ax.add_patch(Circle((cx, cy), r * 0.54, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.4, zorder=10, clip_on=False))
     if english:
         line1, line2 = "2-YR", "CITEDNESS"
         f1, f2 = 4.6, 3.7
@@ -753,15 +767,289 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
         line1, line2 = "两年", "篇均被引"
         f1, f2 = 4.5, 3.6
     ax.text(cx, cy + r * 0.30, line1, ha="center", va="center", fontsize=f1,
-            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11)
+            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11, clip_on=False)
     ax.text(cx, cy + r * 0.10, line2, ha="center", va="center", fontsize=f2,
-            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11)
+            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11, clip_on=False)
     ax.text(cx, cy - r * 0.20, f"{value:.2f}", ha="center", va="center", fontsize=8.8,
-            fontproperties=fonts["serif_b"], color="#1A1206", zorder=11)
+            fontproperties=fonts["serif_b"], color="#1A1206", zorder=11, clip_on=False)
 
 
-# Stylized typographic "covers". Invented geometric motifs only: no publisher
-# logos, wordmarks, or real journal cover art (copyright / trade dress).
+def _xform_path(coords, cx, cy, s) -> MplPath:
+    """Build a closed cubic/linear path from unit-space commands.
+
+    Each item is ('M'|'L'|'C'|'Z', *xy). Coordinates are in a unit system
+    where s scales and (cx, cy) is the origin.
+    """
+    verts = []
+    codes = []
+    for item in coords:
+        op = item[0]
+        if op == "M":
+            x, y = item[1], item[2]
+            verts.append((cx + s * x, cy + s * y))
+            codes.append(MplPath.MOVETO)
+        elif op == "L":
+            x, y = item[1], item[2]
+            verts.append((cx + s * x, cy + s * y))
+            codes.append(MplPath.LINETO)
+        elif op == "C":
+            for k in range(3):
+                x, y = item[1 + 2 * k], item[2 + 2 * k]
+                verts.append((cx + s * x, cy + s * y))
+                codes.append(MplPath.CURVE4)
+        elif op == "Z":
+            verts.append(verts[0])
+            codes.append(MplPath.CLOSEPOLY)
+    return MplPath(verts, codes)
+
+
+def _elsevier_tree_path(cx, cy, r) -> MplPath:
+    """Original stylized spreading-tree silhouette for the Elsevier mark.
+
+    The canopy is the outer union of four overlapping discs (left, right,
+    crown, and a small central filler), plus a flared trunk. This reads as
+    a tree at small sizes rather than a lollipop. Original artwork, not a
+    tracing of the official logo.
+    """
+    circles = (
+        (-0.32, 0.22, 0.42),
+        (0.32, 0.22, 0.42),
+        (0.00, 0.52, 0.40),
+        (0.00, 0.05, 0.22),
+    )
+    pts: list[tuple[float, float]] = []
+    n_arc = 120
+    for i, (ocx, ocy, orad) in enumerate(circles):
+        for a in np.linspace(0.0, 2.0 * np.pi, n_arc, endpoint=False):
+            x = ocx + orad * np.cos(a)
+            y = ocy + orad * np.sin(a)
+            if any((x - cx2) ** 2 + (y - cy2) ** 2 < r2 ** 2 - 1e-12
+                   for j, (cx2, cy2, r2) in enumerate(circles) if j != i):
+                continue
+            pts.append((float(x), float(y)))
+    mx = float(np.mean([p[0] for p in pts]))
+    my = float(np.mean([p[1] for p in pts]))
+    pts = sorted(pts, key=lambda p: np.arctan2(p[1] - my, p[0] - mx))
+
+    def _closest(tx: float, ty: float) -> tuple[float, float]:
+        return min(pts, key=lambda p: (p[0] - tx) ** 2 + (p[1] - ty) ** 2)
+
+    left_join = _closest(-0.19, -0.06)
+    right_join = _closest(0.19, -0.06)
+    i_l = pts.index(left_join)
+    rot = pts[i_l:] + pts[:i_l]
+    i_r = rot.index(right_join)
+    canopy = [rot[0]] + rot[:i_r:-1] + [rot[i_r]]
+    trunk = [
+        (0.12, left_join[1]),
+        (0.135, -0.72),
+        (-0.135, -0.72),
+        (-0.12, left_join[1]),
+    ]
+    # Shift slightly down so the tree sits visually centred in the disc.
+    y_shift = -0.08
+    verts = [(cx + r * x, cy + r * (y + y_shift)) for x, y in (canopy + trunk + [canopy[0]])]
+    codes = [MplPath.MOVETO] + [MplPath.LINETO] * (len(verts) - 2) + [MplPath.CLOSEPOLY]
+    return MplPath(verts, codes)
+
+
+def _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts) -> None:
+    """Orange tree disc + ELSEVIER wordmark, centred on (cx, cy).
+
+    The wordmark is left-aligned from a guaranteed gutter to the right of
+    the disc, so the two never overlap.
+    """
+    r = scale * 0.50
+    gap = scale * 0.28
+    text_w = scale * 2.30  # conservative width of "ELSEVIER" at 5.6 pt
+    total = 2.0 * r + gap + text_w
+    left = cx - total / 2.0
+    tree_cx = left + r
+    text_x = tree_cx + r + gap
+    ax.add_patch(Circle((tree_cx, cy), r, facecolor=ELSEVIER_ORANGE, edgecolor="none", zorder=6, clip_on=False))
+    ax.add_patch(PathPatch(
+        _elsevier_tree_path(tree_cx, cy + r * 0.04, r * 0.80),
+        facecolor="#FFFFFF",
+        edgecolor="none",
+        zorder=7,
+        clip_on=False,
+    ))
+    ax.text(
+        text_x,
+        cy - scale * 0.02,
+        "ELSEVIER",
+        ha="left",
+        va="center",
+        fontsize=5.6,
+        fontproperties=fonts["mark"],
+        color=fg,
+        zorder=7,
+        clip_on=False,
+    )
+
+
+def _heater_shield_path(cx, cy, s) -> MplPath:
+    cmds = [
+        ("M", -0.46, 0.50),
+        ("L", 0.46, 0.50),
+        ("C", 0.46, 0.08, 0.22, -0.32, 0.00, -0.58),
+        ("C", -0.22, -0.32, -0.46, 0.08, -0.46, 0.50),
+        ("Z",),
+    ]
+    return _xform_path(cmds, cx, cy, s)
+
+
+def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts) -> None:
+    """Heraldic shield + RSC wordmark + Royal Society of Chemistry line.
+
+    All type sits in a column to the right of the crest, with a clear
+    gutter, so the long name never runs under the shield.
+    """
+    s = scale * 0.52
+    gap = scale * 0.26
+    text_w = scale * 2.55
+    crest_half = s * 1.08 * 0.46
+    total = 2.0 * crest_half + gap + text_w
+    left = cx - total / 2.0
+    sh_cx = left + crest_half
+    sh_cy = cy + scale * 0.00
+    text_x = sh_cx + crest_half + gap
+
+    ax.add_patch(PathPatch(
+        _heater_shield_path(sh_cx, sh_cy, s * 1.08),
+        facecolor="#E0C983",
+        edgecolor="none",
+        zorder=6,
+        clip_on=False,
+    ))
+    ax.add_patch(PathPatch(
+        _heater_shield_path(sh_cx, sh_cy, s),
+        facecolor=RSC_RED,
+        edgecolor="none",
+        zorder=7,
+        clip_on=False,
+    ))
+    # Three-point coronet sitting on the shield (inside the card frame).
+    crown_y = sh_cy + s * 0.50
+    band_w, band_h = s * 0.78, s * 0.09
+    ax.add_patch(FancyBboxPatch(
+        (sh_cx - band_w / 2.0, crown_y - band_h * 0.15),
+        band_w,
+        band_h,
+        boxstyle="square,pad=0",
+        facecolor="#E0C983",
+        edgecolor="none",
+        zorder=8,
+        clip_on=False,
+    ))
+    for dx, h in ((-0.28, 0.26), (0.00, 0.36), (0.28, 0.26)):
+        xs = [sh_cx + s * (dx - 0.10), sh_cx + s * dx, sh_cx + s * (dx + 0.10)]
+        ys = [crown_y + band_h * 0.7, crown_y + s * h, crown_y + band_h * 0.7]
+        ax.add_patch(Polygon(list(zip(xs, ys)), facecolor="#E0C983", edgecolor="none", zorder=8, clip_on=False))
+    # Gold hexagon on the shield (chemical sciences cue).
+    hex_r = s * 0.28
+    angs = np.linspace(0, 2 * np.pi, 7) + np.pi / 6.0
+    hx = sh_cx + hex_r * np.cos(angs)
+    hy = sh_cy - s * 0.04 + hex_r * np.sin(angs)
+    ax.plot(hx, hy, color="#E0C983", lw=0.7, zorder=8, solid_capstyle="round", clip_on=False)
+    ax.text(
+        text_x,
+        cy + scale * 0.22,
+        "RSC",
+        ha="left",
+        va="center",
+        fontsize=6.4,
+        fontproperties=fonts["serif_b"],
+        color=fg,
+        zorder=7,
+        clip_on=False,
+    )
+    ax.text(
+        text_x,
+        cy - scale * 0.16,
+        "ROYAL SOCIETY\nOF CHEMISTRY",
+        ha="left",
+        va="center",
+        fontsize=3.15,
+        fontproperties=fonts["mark"],
+        color=fg,
+        zorder=7,
+        clip_on=False,
+        linespacing=1.15,
+    )
+
+
+def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts) -> None:
+    """Bold WILEY-VCH masthead with a W monogram badge and a clear gutter."""
+    b = scale * 0.78
+    gap = scale * 0.28
+    text_w = scale * 2.15
+    total = b + gap + text_w
+    left = cx - total / 2.0
+    badge_cx = left + b / 2.0
+    text_x = badge_cx + b / 2.0 + gap
+    ax.add_patch(FancyBboxPatch(
+        (badge_cx - b / 2.0, cy - b / 2.0),
+        b,
+        b,
+        boxstyle="square,pad=0",
+        facecolor=WILEY_RED,
+        edgecolor="none",
+        zorder=6,
+        clip_on=False,
+    ))
+    ax.text(
+        badge_cx,
+        cy - scale * 0.015,
+        "W",
+        ha="center",
+        va="center",
+        fontsize=7.2,
+        fontproperties=fonts["mark_blk"],
+        color="#FFFFFF",
+        zorder=7,
+        clip_on=False,
+    )
+    ax.text(
+        text_x,
+        cy + scale * 0.12,
+        "WILEY-VCH",
+        ha="left",
+        va="center",
+        fontsize=5.8,
+        fontproperties=fonts["mark_cond"],
+        color=fg,
+        zorder=7,
+        clip_on=False,
+    )
+    # Rule under the wordmark, starting at the same left edge.
+    rule_w = scale * 1.70
+    ax.plot(
+        [text_x, text_x + rule_w],
+        [cy - scale * 0.22, cy - scale * 0.22],
+        color=fg,
+        lw=0.45,
+        solid_capstyle="butt",
+        zorder=7,
+        clip_on=False,
+    )
+
+
+def _draw_publisher_mark(ax, publisher: str, cx, cy, scale, fg, fonts) -> None:
+    if publisher == "elsevier":
+        _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts)
+    elif publisher == "rsc":
+        _draw_rsc_mark(ax, cx, cy, scale, fg, fonts)
+    elif publisher == "wiley":
+        _draw_wiley_mark(ax, cx, cy, scale, fg, fonts)
+    else:
+        raise ValueError(f"Unknown publisher mark: {publisher}")
+
+
+# Stylized typographic "covers". Invented geometric layouts only: no real
+# journal cover art is reproduced. Publisher identification marks (Elsevier,
+# RSC, Wiley-VCH) are original vector drawings plus wordmarks, used solely
+# to identify the publisher of each journal.
 COVER_SPECS = [
     {
         "issn": "0141-3910",
@@ -776,7 +1064,7 @@ COVER_SPECS = [
         "bg": "#2A4556",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
-        "motif": "chain",
+        "publisher": "elsevier",
     },
     {
         "issn": "1463-9262",
@@ -791,7 +1079,7 @@ COVER_SPECS = [
         "bg": "#1E3F34",
         "fg": "#F4F1EA",
         "accent": "#D9C48B",
-        "motif": "hexagon",
+        "publisher": "rsc",
     },
     {
         "issn": "1616-301X",
@@ -806,62 +1094,13 @@ COVER_SPECS = [
         "bg": "#0E0E12",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
-        "motif": "grid",
+        "publisher": "wiley",
     },
 ]
 
 
-def _draw_motif(ax, motif, x0, y0, w, h, accent, fg):
-    cx, cy = x0 + w / 2.0, y0 + h * 0.72
-    if motif == "chain":
-        n, rr, gap = 5, 0.028, 0.11
-        xs = [cx + (i - (n - 1) / 2.0) * gap for i in range(n)]
-        yy = y0 + h * 0.78
-        ax.plot(xs, [yy] * n, color=accent, lw=0.8, zorder=4, solid_capstyle="round")
-        for x in xs:
-            ax.add_patch(Circle((x, yy), rr, facecolor="none", edgecolor=accent, lw=0.8, zorder=5))
-    elif motif == "bars":
-        yy = y0 + h * 0.80
-        for i, ww in enumerate((0.46, 0.32, 0.20)):
-            ax.plot(
-                [cx - w * ww / 2, cx + w * ww / 2],
-                [yy - i * 0.035, yy - i * 0.035],
-                color=accent,
-                lw=0.7,
-                zorder=4,
-                solid_capstyle="butt",
-            )
-    elif motif == "medallion":
-        yy = y0 + h * 0.80
-        ax.add_patch(Circle((cx, yy), 0.070, facecolor="none", edgecolor=accent, lw=0.7, zorder=4))
-        ax.add_patch(Circle((cx, yy), 0.048, facecolor="none", edgecolor=accent, lw=0.45, zorder=4))
-        star = _star_path(cx, yy, 0.028, 0.012, n=8)
-        ax.add_patch(PathPatch(star, facecolor=accent, edgecolor=accent, lw=0.2, zorder=5))
-    elif motif == "hexagon":
-        yy = y0 + h * 0.80
-        rr = 0.055
-        angs = np.linspace(0, 2 * np.pi, 7) + np.pi / 6.0
-        ax.plot(cx + rr * np.cos(angs), yy + rr * np.sin(angs), color=accent, lw=0.8, zorder=4, solid_capstyle="round")
-        ax.add_patch(Circle((cx, yy), 0.016, facecolor="none", edgecolor=accent, lw=0.55, zorder=4))
-    elif motif == "grid":
-        yy = y0 + h * 0.80
-        s, g = 0.026, 0.010
-        for dx in (-1, 1):
-            for dy in (-1, 1):
-                ax.add_patch(
-                    FancyBboxPatch(
-                        (cx + dx * (s + g) / 2.0 - s / 2.0, yy + dy * (s + g) / 2.0 - s / 2.0),
-                        s, s, boxstyle="square,pad=0", facecolor="none", edgecolor=accent, linewidth=0.6, zorder=4,
-                    )
-                )
-    elif motif == "banner":
-        # Drawn with the subtitle band in the cover body.
-        pass
-
-
 def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     bg, fg, accent = spec["bg"], spec["fg"], spec["accent"]
-    # Outer board and inner typographic frame (invented, not a facsimile).
     ax.add_patch(
         FancyBboxPatch(
             (x0, y0),
@@ -874,7 +1113,7 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
             zorder=2,
         )
     )
-    inset = 0.035
+    inset = 0.032
     ax.add_patch(
         FancyBboxPatch(
             (x0 + inset, y0 + inset),
@@ -887,38 +1126,26 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
             zorder=3,
         )
     )
-    _draw_motif(ax, spec["motif"], x0, y0, w, h, accent, fg)
 
-    kicker = spec["kicker_en"] if english else spec["kicker_zh"]
-    if kicker:
-        ax.text(
-            x0 + w / 2.0,
-            y0 + h * 0.90,
-            kicker,
-            ha="center",
-            va="center",
-            color=accent,
-            fontsize=5.2,
-            fontproperties=fonts["serif_sb"],
-            zorder=6,
-        )
+    # Publisher identification mark in a reserved top band, well clear of
+    # the gold frame, the journal title, and the starburst seal (the seal
+    # sits entirely outside the card).
+    mark_cx = x0 + w / 2.0
+    mark_cy = y0 + h * 0.82
+    _draw_publisher_mark(ax, spec["publisher"], mark_cx, mark_cy, scale=0.118, fg=fg, fonts=fonts)
 
     lines = spec["lines_en"] if english else spec["lines_zh"]
-    sublines = (spec.get("sublines_en") if english else spec.get("sublines_zh")) or ()
-    # Title block sits in the middle/lower half, leaving the top-right free for the seal.
     n_lines = len(lines)
     title_fp = fonts["serif_b"] if english else fonts["cjk_b"]
     if n_lines == 1 and len(lines[0]) <= 8:
         title_size = 11.0 if english else 8.5
-        title_y = y0 + h * 0.50
     elif n_lines == 1:
         title_size = 7.0 if english else 7.4
-        title_y = y0 + h * 0.52
     else:
         title_size = 6.6 if english else 7.2
-        title_y = y0 + h * (0.56 if not sublines else 0.52)
+    # Title block occupies the lower 60% of the card, below the publisher mark.
+    title_y = y0 + h * 0.40
 
-    # For multi-line English titles, stack with tight leading.
     if n_lines == 1:
         ax.text(
             x0 + w / 2.0,
@@ -932,7 +1159,6 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
             zorder=6,
         )
     else:
-        # Manual stack so CJK and Latin share the same visual center.
         span = 0.105 * (n_lines - 1)
         top = title_y + span / 2.0
         for i, line in enumerate(lines):
@@ -948,47 +1174,19 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
                 zorder=6,
             )
 
-    if sublines:
-        base = title_y - (0.105 * (n_lines - 1) / 2.0 if n_lines > 1 else 0.0) - 0.12
-        # Banner band for Angewandte (and a thin rule otherwise).
-        if spec["motif"] == "banner":
-            band_h = 0.085
-            ax.add_patch(
-                FancyBboxPatch(
-                    (x0 + inset * 1.6, base - band_h / 2.0),
-                    w - 3.2 * inset,
-                    band_h,
-                    boxstyle="square,pad=0",
-                    facecolor=accent,
-                    edgecolor="none",
-                    linewidth=0,
-                    zorder=5,
-                )
-            )
-            ax.text(
-                x0 + w / 2.0,
-                base,
-                sublines[0],
-                ha="center",
-                va="center",
-                color=bg,
-                fontsize=3.9,
-                fontproperties=fonts["serif_b"],
-                zorder=6,
-            )
-        else:
-            for j, sl in enumerate(sublines):
-                ax.text(
-                    x0 + w / 2.0,
-                    base - j * 0.070,
-                    sl,
-                    ha="center",
-                    va="center",
-                    color=accent,
-                    fontsize=3.8,
-                    fontproperties=fonts["serif_sb"],
-                    zorder=6,
-                )
+    kicker = spec["kicker_en"] if english else spec["kicker_zh"]
+    if kicker:
+        ax.text(
+            x0 + w / 2.0,
+            y0 + h * 0.13,
+            kicker,
+            ha="center",
+            va="center",
+            color=accent,
+            fontsize=5.2,
+            fontproperties=fonts["serif_sb"],
+            zorder=6,
+        )
 
 
 def _pds_percentile_equivalence(papers: list[dict]) -> dict:
@@ -1052,21 +1250,25 @@ def _draw_panel_c(ax, fig, english: bool) -> None:
     ax.set_aspect("equal", adjustable="box")
 
     n = len(COVER_SPECS)
-    card_w, card_h = 0.86, 0.88
-    seal_r = 0.185
-    side = 0.22
-    gap = (xspan - 2 * side - n * card_w) / (n - 1) if n > 1 else 0.0
+    # Card + dedicated seal column to the right. The nearest star tip stays
+    # a generous clear gap away from the card edge, title, publisher mark
+    # and subtitle. Nothing sits under the seal.
+    card_w, card_h = 0.74, 0.88
+    seal_r = 0.165
+    seal_gap = 0.11  # card right edge -> outermost star tip
+    unit_w = card_w + seal_gap + 2.0 * seal_r
+    remaining = xspan - n * unit_w
+    side = 0.08
+    inter = (remaining - 2.0 * side) / (n - 1) if n > 1 else 0.0
 
-    # Reserve a median-journal strip at the bottom and a header at the top.
-    strip_h = 0.20
-    header_h = 0.15
-    y0 = strip_h + 0.26
-    top_need = y0 + card_h + seal_r * 0.55
-    if top_need > yspan - header_h:
-        scale = (yspan - header_h - y0) / (card_h + seal_r * 0.55)
-        card_h *= max(0.75, min(scale, 1.0))
+    strip_h = 0.185
+    header_h = 0.145
+    sub_space = 0.215
+    y0 = strip_h + sub_space
+    max_h = (yspan - header_h) - y0
+    if card_h > max_h:
+        card_h = max(0.70, max_h)
 
-    # Header (panel letter + title) inside the axes so it cannot collide with panel a.
     title = (
         "Same within-community percentile as PDS in aging"
         if english
@@ -1086,10 +1288,12 @@ def _draw_panel_c(ax, fig, english: bool) -> None:
     )
 
     for i, spec in enumerate(COVER_SPECS):
-        x0 = side + i * (card_w + gap)
+        x0 = side + i * (unit_w + inter)
         _draw_cover(ax, x0, y0, card_w, card_h, spec, english, fonts)
-        cx = x0 + card_w - 0.01
-        cy = y0 + card_h - 0.01
+        # Seal in its own column, vertically centred on the card, fully
+        # outside the card with a clear white-space gutter.
+        cx = x0 + card_w + seal_gap + seal_r
+        cy = y0 + card_h / 2.0
         _draw_seal(ax, cx, cy, seal_r, spec["value"], english, fonts)
         sub = spec["sub_en"] if english else spec["sub_zh"]
         ax.text(
@@ -1103,6 +1307,7 @@ def _draw_panel_c(ax, fig, english: bool) -> None:
             color="#1a1a1a",
             zorder=6,
             linespacing=1.15,
+            clip_on=False,
         )
 
     # Typographic median strip (panel a already carries the median callouts).
@@ -1130,6 +1335,7 @@ def _draw_panel_c(ax, fig, english: bool) -> None:
         color="#333333",
         zorder=6,
         linespacing=1.25,
+        clip_on=False,
     )
 
 
@@ -1340,7 +1546,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     )
     panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
 
-    # --- panel c: stylized typographic covers of the four median journals ---
+    # --- panel c: stylized typographic covers + publisher marks and seals ---
     _draw_panel_c(ax_c, fig, english)
 
     fig.savefig(out_path, dpi=600, facecolor="white")
