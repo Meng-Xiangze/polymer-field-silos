@@ -527,12 +527,12 @@
     }
   },
   "method_overlap": {
-    "denominator": "papers with non-empty abstract; title+abstract",
-    "presence_rule": "prevalence >= 5% or count >= 3",
+    "denominator": "papers with a non-empty reconstructed OpenAlex abstract; keyword matching on abstracts only (titles excluded to avoid circularity with title-based corpus selection)",
+    "presence_rule": "prevalence >= 5% or count >= 3 (on the abstract-available subset)",
     "pairwise": {
       "aging|catalytic": {
-        "cosine": 0.7764102491389687,
-        "weighted_jaccard": 0.1691779120788145,
+        "cosine": 0.7771520742240297,
+        "weighted_jaccard": 0.1674476987447699,
         "n_shared_present": 7,
         "n_union_present": 17,
         "set_jaccard": 0.4117647058823529,
@@ -547,8 +547,8 @@
         ]
       },
       "aging|battery": {
-        "cosine": 0.2461856013474828,
-        "weighted_jaccard": 0.1544530381023824,
+        "cosine": 0.24750798619676928,
+        "weighted_jaccard": 0.15590892474802864,
         "n_shared_present": 5,
         "n_union_present": 17,
         "set_jaccard": 0.29411764705882354,
@@ -561,8 +561,8 @@
         ]
       },
       "catalytic|battery": {
-        "cosine": 0.33947170314576014,
-        "weighted_jaccard": 0.10996143354341077,
+        "cosine": 0.3416230182298773,
+        "weighted_jaccard": 0.10669060669060669,
         "n_shared_present": 2,
         "n_union_present": 10,
         "set_jaccard": 0.2,
@@ -600,9 +600,9 @@
     "prevalence": {
       "aging": {
         "ftir": {
-          "count": 47,
+          "count": 46,
           "n": 170,
-          "prevalence": 0.27647058823529413
+          "prevalence": 0.27058823529411763
         },
         "raman": {
           "count": 6,
@@ -640,9 +640,9 @@
           "prevalence": 0.1411764705882353
         },
         "gpc": {
-          "count": 11,
+          "count": 10,
           "n": 170,
-          "prevalence": 0.06470588235294118
+          "prevalence": 0.058823529411764705
         },
         "dma": {
           "count": 14,
@@ -665,9 +665,9 @@
           "prevalence": 0.023529411764705882
         },
         "mechanical": {
-          "count": 62,
+          "count": 61,
           "n": 170,
-          "prevalence": 0.36470588235294116
+          "prevalence": 0.3588235294117647
         },
         "electrochem": {
           "count": 3,
@@ -797,9 +797,9 @@
           "prevalence": 0.0
         },
         "kinetic": {
-          "count": 2,
+          "count": 1,
           "n": 172,
-          "prevalence": 0.011627906976744186
+          "prevalence": 0.005813953488372093
         }
       },
       "battery": {
@@ -874,9 +874,9 @@
           "prevalence": 0.2608695652173913
         },
         "electrochem": {
-          "count": 155,
+          "count": 154,
           "n": 184,
-          "prevalence": 0.842391304347826
+          "prevalence": 0.8369565217391305
         },
         "dft": {
           "count": 4,
@@ -907,12 +907,12 @@
     }
   },
   "object_element_overlap": {
-    "denominator": "papers with non-empty abstract; title+abstract",
-    "presence_rule": "prevalence >= 5% or count >= 3",
+    "denominator": "papers with a non-empty reconstructed OpenAlex abstract; keyword matching on abstracts only (titles excluded to avoid circularity with title-based corpus selection)",
+    "presence_rule": "prevalence >= 5% or count >= 3 (on the abstract-available subset)",
     "pairwise": {
       "aging|catalytic": {
-        "cosine": 0.38491887372669487,
-        "weighted_jaccard": 0.2930349394839004,
+        "cosine": 0.42393243644551404,
+        "weighted_jaccard": 0.3105313162318205,
         "n_shared_present": 10,
         "n_union_present": 12,
         "set_jaccard": 0.8333333333333334,
@@ -930,8 +930,8 @@
         ]
       },
       "aging|battery": {
-        "cosine": 0.27412755008101286,
-        "weighted_jaccard": 0.2519583333333334,
+        "cosine": 0.2865195318871443,
+        "weighted_jaccard": 0.24903990106099064,
         "n_shared_present": 8,
         "n_union_present": 14,
         "set_jaccard": 0.5714285714285714,
@@ -947,8 +947,8 @@
         ]
       },
       "catalytic|battery": {
-        "cosine": 0.15204005407311189,
-        "weighted_jaccard": 0.10638131382291953,
+        "cosine": 0.15178821313921442,
+        "weighted_jaccard": 0.10812558083154877,
         "n_shared_present": 6,
         "n_union_present": 14,
         "set_jaccard": 0.42857142857142855,
@@ -1011,9 +1011,9 @@
           "prevalence": 0.011764705882352941
         },
         "pu_pa_pi": {
-          "count": 21,
+          "count": 20,
           "n": 170,
-          "prevalence": 0.12352941176470589
+          "prevalence": 0.11764705882352941
         },
         "fluoro": {
           "count": 0,
@@ -1026,9 +1026,9 @@
           "prevalence": 0.08235294117647059
         },
         "epoxy_acryl": {
-          "count": 25,
+          "count": 23,
           "n": 170,
-          "prevalence": 0.14705882352941177
+          "prevalence": 0.13529411764705881
         },
         "scission": {
           "count": 11,
@@ -1036,14 +1036,14 @@
           "prevalence": 0.06470588235294118
         },
         "crosslink": {
-          "count": 34,
+          "count": 33,
           "n": 170,
-          "prevalence": 0.2
+          "prevalence": 0.19411764705882353
         },
         "radicals": {
-          "count": 124,
+          "count": 108,
           "n": 170,
-          "prevalence": 0.7294117647058823
+          "prevalence": 0.6352941176470588
         },
         "hydrolysis": {
           "count": 6,
@@ -1056,9 +1056,9 @@
           "prevalence": 0.16470588235294117
         },
         "thermal_stab": {
-          "count": 17,
+          "count": 16,
           "n": 170,
-          "prevalence": 0.1
+          "prevalence": 0.09411764705882353
         },
         "interface": {
           "count": 8,
@@ -1068,14 +1068,14 @@
       },
       "catalytic": {
         "polyolefin": {
-          "count": 76,
+          "count": 73,
           "n": 172,
-          "prevalence": 0.4418604651162791
+          "prevalence": 0.42441860465116277
         },
         "polyester": {
-          "count": 71,
+          "count": 69,
           "n": 172,
-          "prevalence": 0.4127906976744186
+          "prevalence": 0.4011627906976744
         },
         "polyether": {
           "count": 1,
@@ -1103,9 +1103,9 @@
           "prevalence": 0.08139534883720931
         },
         "scission": {
-          "count": 11,
+          "count": 10,
           "n": 172,
-          "prevalence": 0.06395348837209303
+          "prevalence": 0.05813953488372093
         },
         "crosslink": {
           "count": 6,
@@ -1118,9 +1118,9 @@
           "prevalence": 0.040697674418604654
         },
         "hydrolysis": {
-          "count": 76,
+          "count": 70,
           "n": 172,
-          "prevalence": 0.4418604651162791
+          "prevalence": 0.4069767441860465
         },
         "structure": {
           "count": 7,
@@ -1140,9 +1140,9 @@
       },
       "battery": {
         "polyolefin": {
-          "count": 19,
+          "count": 18,
           "n": 184,
-          "prevalence": 0.10326086956521739
+          "prevalence": 0.09782608695652174
         },
         "polyester": {
           "count": 0,
@@ -1170,9 +1170,9 @@
           "prevalence": 0.005434782608695652
         },
         "epoxy_acryl": {
-          "count": 34,
+          "count": 33,
           "n": 184,
-          "prevalence": 0.18478260869565216
+          "prevalence": 0.1793478260869565
         },
         "scission": {
           "count": 1,
@@ -1180,9 +1180,9 @@
           "prevalence": 0.005434782608695652
         },
         "crosslink": {
-          "count": 35,
+          "count": 33,
           "n": 184,
-          "prevalence": 0.19021739130434784
+          "prevalence": 0.1793478260869565
         },
         "radicals": {
           "count": 4,
@@ -1195,33 +1195,34 @@
           "prevalence": 0.005434782608695652
         },
         "structure": {
-          "count": 22,
+          "count": 21,
           "n": 184,
-          "prevalence": 0.11956521739130435
+          "prevalence": 0.11413043478260869
         },
         "thermal_stab": {
-          "count": 24,
+          "count": 23,
           "n": 184,
-          "prevalence": 0.13043478260869565
+          "prevalence": 0.125
         },
         "interface": {
-          "count": 111,
+          "count": 110,
           "n": 184,
-          "prevalence": 0.6032608695652174
+          "prevalence": 0.5978260869565217
         }
       }
     }
   },
   "sensitivity_all_papers_including_title_only": {
+    "denominator": "all papers; title+abstract searched (sensitivity only, not the primary result)",
     "method_cosine": {
-      "aging|catalytic": 0.7913254854674306,
-      "aging|battery": 0.25397934482173334,
-      "catalytic|battery": 0.3336334620481539
+      "aging|catalytic": 0.7771520742240298,
+      "aging|battery": 0.24750798619676925,
+      "catalytic|battery": 0.34162301822987734
     },
     "object_cosine": {
-      "aging|catalytic": 0.419303093194189,
-      "aging|battery": 0.2531098217087289,
-      "catalytic|battery": 0.1412627643666961
+      "aging|catalytic": 0.423932436445514,
+      "aging|battery": 0.2865195318871442,
+      "catalytic|battery": 0.1517882131392144
     }
   },
   "journal_overlap": {
@@ -1287,8 +1288,8 @@
         "ACS Sustainable Chemistry & Engineering",
         "Journal of the American Chemical Society",
         "Macromolecules",
-        "Chemical Society Reviews",
-        "RSC Advances"
+        "RSC Advances",
+        "Chemical Society Reviews"
       ]
     },
     "excluding_PDS": {
@@ -1341,8 +1342,8 @@
         "ACS Sustainable Chemistry & Engineering",
         "Journal of the American Chemical Society",
         "Macromolecules",
-        "Chemical Society Reviews",
-        "RSC Advances"
+        "RSC Advances",
+        "Chemical Society Reviews"
       ]
     },
     "top_journals": [

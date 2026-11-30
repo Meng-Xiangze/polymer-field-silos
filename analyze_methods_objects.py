@@ -155,6 +155,29 @@ def _compile(items):
 METHODS_C = _compile(METHODS)
 OBJECTS_C = _compile(OBJECTS)
 
+# Primary analysis searches reconstructed abstracts only. Titles are excluded
+# because the corpus itself was defined by title terms, and title matching
+# would partly reproduce the selection rules (circularity).
+DENOMINATOR_LABEL = (
+    "papers with a non-empty reconstructed OpenAlex abstract; "
+    "keyword matching on abstracts only (titles excluded to avoid circularity "
+    "with title-based corpus selection)"
+)
+PRESENCE_RULE = "prevalence >= 5% or count >= 3 (on the abstract-available subset)"
+
+
+def make_sample_row(openalex_id: str, title: str | None, abstract: str | None) -> dict:
+    title = title or ""
+    abstract = abstract or ""
+    return {
+        "openalex_id": openalex_id,
+        "title": title,
+        "abstract": abstract,
+        "has_abstract": bool(abstract.strip()),
+        "text_all": f"{title}\n{abstract}".strip(),
+        "text_abstract": abstract,
+    }
+
 
 def reconstruct_abstract(inv) -> str:
     if not inv:
@@ -180,16 +203,7 @@ def load_sample_texts() -> dict[str, list[dict]]:
                 w = works.get(row["openalex_id"]) or {}
                 title = row.get("title") or w.get("display_name") or ""
                 abstract = reconstruct_abstract(w.get("abstract_inverted_index"))
-                samples[f].append(
-                    {
-                        "openalex_id": row["openalex_id"],
-                        "title": title,
-                        "abstract": abstract,
-                        "has_abstract": bool(abstract.strip()),
-                        "text_all": f"{title}\n{abstract}",
-                        "text_abs_subset": f"{title}\n{abstract}" if abstract.strip() else "",
-                    }
-                )
+                samples[f].append(make_sample_row(row["openalex_id"], title, abstract))
     return samples
 
 
@@ -215,14 +229,16 @@ def prevalence_table(samples, compiled, use_abstract_subset=True):
     for f, rows in samples.items():
         if use_abstract_subset:
             pool = [r for r in rows if r["has_abstract"]]
-            key = "text_all"
         else:
             pool = rows
-            key = "text_all"
         n = len(pool)
         counts = defaultdict(int)
         for r in pool:
-            found = detect(r[key], compiled)
+            if use_abstract_subset:
+                text_to_search = r.get("text_abstract") or r.get("abstract") or ""
+            else:
+                text_to_search = r.get("text_all") or f"{r.get('title') or ''}\n{r.get('abstract') or ''}"
+            found = detect(text_to_search, compiled)
             hits[f].append((r["openalex_id"], found))
             for i in set(found):
                 counts[i] += 1
@@ -508,8 +524,9 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
 
     fig.savefig(out_path, dpi=300, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white")
+    fig.savefig(out_path.with_suffix(".svg"), facecolor="white")
     plt.close(fig)
-    print(f"Wrote chart: {out_path}", flush=True)
+    print(f"Wrote chart: {out_path} (+ .pdf, .svg)", flush=True)
 
 
 def plot_method_object(summary_ao, method_metrics, object_metrics, method_stats, object_stats, cov, out_path: Path):
@@ -518,6 +535,77 @@ def plot_method_object(summary_ao, method_metrics, object_metrics, method_stats,
 
 def plot_method_object_en(summary_ao, method_metrics, object_metrics, method_stats, object_stats, out_path: Path):
     _draw_method_object_figure(summary_ao, method_metrics, object_metrics, method_stats, object_stats, out_path, english=True)
+
+
+def samples_from_works(trimmed: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """Build sample rows from a frozen OpenAlex works snapshot (offline path)."""
+    samples: dict[str, list[dict]] = {f: [] for f in FIELD_ORDER}
+    for f in FIELD_ORDER:
+        for w in trimmed[f]:
+            wid = w.get("id") or ""
+            if isinstance(wid, str) and "/" in wid:
+                wid = wid.rsplit("/", 1)[-1]
+            title = w.get("title") or w.get("display_name") or ""
+            abstract = reconstruct_abstract(w.get("abstract_inverted_index"))
+            samples[f].append(make_sample_row(wid, title, abstract))
+    return samples
+
+
+def write_taxonomies(path: Path | None = None) -> None:
+    path = path or (OUT / "taxonomies.json")
+    tax = {
+        "denominator": DENOMINATOR_LABEL,
+        "presence_rule": "an item is 'present' in a field if " + PRESENCE_RULE,
+        "methods": [{"id": m[0], "label_zh": m[1], "label_en": m[2], "category": m[3], "patterns": m[4]} for m in METHODS],
+        "objects": [{"id": m[0], "label_zh": m[1], "label_en": m[2], "category": m[3], "patterns": m[4]} for m in OBJECTS],
+    }
+    path.write_text(json.dumps(tax, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def update_summary_methods_objects(
+    cov,
+    method_metrics,
+    object_metrics,
+    method_stats,
+    object_stats,
+    method_stats_all=None,
+    object_stats_all=None,
+    summary_path: Path | None = None,
+) -> dict:
+    """Merge abstract-only method/object metrics into results/summary.json.
+
+    Called by both analyze_methods_objects.main() and reproduce_offline.py so
+    summary.json stays 100% consistent with the CSVs written in the same run.
+    """
+    summary_path = summary_path or (OUT / "summary.json")
+    summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+    summary["abstract_coverage"] = cov
+    pairwise_keys = ["aging|catalytic", "aging|battery", "catalytic|battery"]
+    summary["method_overlap"] = {
+        "denominator": DENOMINATOR_LABEL,
+        "presence_rule": PRESENCE_RULE,
+        "pairwise": {k: method_metrics[k] for k in pairwise_keys},
+        "three_way": method_metrics["three_way"],
+        "prevalence": {f: {i: method_stats[f][i] for i in method_stats[f]} for f in FIELD_ORDER},
+    }
+    summary["object_element_overlap"] = {
+        "denominator": DENOMINATOR_LABEL,
+        "presence_rule": PRESENCE_RULE,
+        "pairwise": {k: object_metrics[k] for k in pairwise_keys},
+        "three_way": object_metrics["three_way"],
+        "prevalence": {f: {i: object_stats[f][i] for i in object_stats[f]} for f in FIELD_ORDER},
+    }
+    if method_stats_all is not None and object_stats_all is not None:
+        mm_all, _ = pairwise_metrics(method_stats_all, METHODS_C)
+        om_all, _ = pairwise_metrics(object_stats_all, OBJECTS_C)
+        summary["sensitivity_all_papers_including_title_only"] = {
+            "denominator": "all papers; title+abstract searched (sensitivity only, not the primary result)",
+            "method_cosine": {k: mm_all[k]["cosine"] for k in pairwise_keys},
+            "object_cosine": {k: om_all[k]["cosine"] for k in pairwise_keys},
+        }
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Updated {summary_path}", flush=True)
+    return summary
 
 
 def main() -> int:
@@ -540,14 +628,7 @@ def main() -> int:
     write_overlap_csv(OUT / "method_overlap.csv", method_metrics, METHODS_C, "method")
     write_overlap_csv(OUT / "object_element_overlap.csv", object_metrics, OBJECTS_C, "object")
 
-    # taxonomy dump for transparency
-    tax = {
-        "denominator": "papers with a non-empty reconstructed OpenAlex abstract; title+abstract searched",
-        "presence_rule": "an item is 'present' in a field if prevalence >= 5% or count >= 3 (on the abstract-available subset)",
-        "methods": [{"id": m[0], "label_zh": m[1], "label_en": m[2], "category": m[3], "patterns": m[4]} for m in METHODS],
-        "objects": [{"id": m[0], "label_zh": m[1], "label_en": m[2], "category": m[3], "patterns": m[4]} for m in OBJECTS],
-    }
-    (OUT / "taxonomies.json").write_text(json.dumps(tax, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_taxonomies()
 
     # Print headline numbers
     def show(kind, metrics, compiled, stats):
@@ -569,52 +650,15 @@ def main() -> int:
     show("METHODS", method_metrics, METHODS_C, method_stats)
     show("OBJECTS", object_metrics, OBJECTS_C, object_stats)
 
-    # merge into summary.json
-    summary_path = OUT / "summary.json"
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    # remap keys used by plots
-    if "pairwise_pi" not in summary and "pairwise_pi" not in summary:
-        summary["pairwise_pi"] = summary.get("pairwise_pi") or summary.get("pairwise_pi")
-    # summary.json uses pairwise_pi already? earlier it was pairwise_pi in compute but saved as pairwise_pi
-    if "pairwise_pi" not in summary:
-        summary["pairwise_pi"] = summary["pairwise_pi"] if "pairwise_pi" in summary else summary.get("pairwise_pi", {})
-    # Actual keys from write_outputs: pairwise_pi is saved as "pairwise_pi"
-    # Checking... write_outputs uses "pairwise_pi": summary["pairwise_pi"] - wait, the json has "pairwise_pi"? 
-    # From earlier inspection: 'pairwise_pi' was in the keys. Good.
-
-    def ser_metrics(m):
-        out = {}
-        for k, v in m.items():
-            if k == "three_way":
-                out[k] = v
-            else:
-                out[k] = {kk: vv for kk, vv in v.items()}
-        return out
-
-    summary["abstract_coverage"] = cov
-    summary["method_overlap"] = {
-        "denominator": "papers with non-empty abstract; title+abstract",
-        "presence_rule": "prevalence >= 5% or count >= 3",
-        "pairwise": {k: method_metrics[k] for k in ["aging|catalytic", "aging|battery", "catalytic|battery"]},
-        "three_way": method_metrics["three_way"],
-        "prevalence": {f: {i: method_stats[f][i] for i in method_stats[f]} for f in FIELD_ORDER},
-    }
-    summary["object_element_overlap"] = {
-        "denominator": "papers with non-empty abstract; title+abstract",
-        "presence_rule": "prevalence >= 5% or count >= 3",
-        "pairwise": {k: object_metrics[k] for k in ["aging|catalytic", "aging|battery", "catalytic|battery"]},
-        "three_way": object_metrics["three_way"],
-        "prevalence": {f: {i: object_stats[f][i] for i in object_stats[f]} for f in FIELD_ORDER},
-    }
-    # also store all-paper (title-only fallback) sensitivity quickly
-    mm_all, _ = pairwise_metrics(method_stats_all, METHODS_C)
-    om_all, _ = pairwise_metrics(object_stats_all, OBJECTS_C)
-    summary["sensitivity_all_papers_including_title_only"] = {
-        "method_cosine": {k: mm_all[k]["cosine"] for k in ["aging|catalytic", "aging|battery", "catalytic|battery"]},
-        "object_cosine": {k: om_all[k]["cosine"] for k in ["aging|catalytic", "aging|battery", "catalytic|battery"]},
-    }
-    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Updated {summary_path}", flush=True)
+    summary = update_summary_methods_objects(
+        cov,
+        method_metrics,
+        object_metrics,
+        method_stats,
+        object_stats,
+        method_stats_all=method_stats_all,
+        object_stats_all=object_stats_all,
+    )
 
     # Load PI / citation with remapped keys if needed
     if "pairwise_pi" not in summary:

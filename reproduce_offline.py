@@ -43,32 +43,35 @@ def main() -> None:
     ao.plot_summary(summary, ROOT / "overlap_summary.png", english=False)
     ao.plot_summary(summary, ROOT / "overlap_summary_en.png", english=True)
 
-    # 2. Method & research-object element overlap + Figure 2 (from snapshot abstracts)
-    samples = {}
-    for f in ao.FIELD_ORDER:
-        rows = []
-        for w in trimmed[f]:
-            title = w.get("title") or ""
-            abs_txt = amo.reconstruct_abstract(w.get("abstract_inverted_index"))
-            rows.append({
-                "openalex_id": w["id"].rsplit("/", 1)[-1],
-                "title": title,
-                "abstract": abs_txt,
-                "has_abstract": bool(abs_txt.strip()),
-                "text": (title + " " + abs_txt).strip(),
-                "text_all": (title + " " + abs_txt).strip(),
-                "text_title": title,
-            })
-        samples[f] = rows
+    # 2. Method & research-object element overlap + Figure 2
+    # Keyword matching is performed on reconstructed abstracts only (titles are
+    # excluded to avoid circularity with title-based corpus selection).
+    samples = amo.samples_from_works(trimmed)
     cov = amo.coverage(samples)
     m_stats, _ = amo.prevalence_table(samples, amo.METHODS_C, use_abstract_subset=True)
     o_stats, _ = amo.prevalence_table(samples, amo.OBJECTS_C, use_abstract_subset=True)
+    m_stats_all, _ = amo.prevalence_table(samples, amo.METHODS_C, use_abstract_subset=False)
+    o_stats_all, _ = amo.prevalence_table(samples, amo.OBJECTS_C, use_abstract_subset=False)
     m_metrics, _ = amo.pairwise_metrics(m_stats, amo.METHODS_C)
     o_metrics, _ = amo.pairwise_metrics(o_stats, amo.OBJECTS_C)
     amo.write_long_csv(ROOT / "results/method_prevalence.csv", m_stats, amo.METHODS_C, cov, "method")
     amo.write_long_csv(ROOT / "results/object_element_prevalence.csv", o_stats, amo.OBJECTS_C, cov, "object")
     amo.write_overlap_csv(ROOT / "results/method_overlap.csv", m_metrics, amo.METHODS_C, "method")
     amo.write_overlap_csv(ROOT / "results/object_element_overlap.csv", o_metrics, amo.OBJECTS_C, "object")
+    amo.write_taxonomies()
+    # Keep results/summary.json consistent with the CSVs written above.
+    # ao.compute() just rewrote summary.json (author/citation only), so this
+    # merge must run here; later journal steps only add their own keys.
+    amo.update_summary_methods_objects(
+        cov,
+        m_metrics,
+        o_metrics,
+        m_stats,
+        o_stats,
+        method_stats_all=m_stats_all,
+        object_stats_all=o_stats_all,
+        summary_path=ROOT / "results/summary.json",
+    )
     amo.plot_method_object(summary, m_metrics, o_metrics, m_stats, o_stats, cov, ROOT / "method_object_overlap.png")
     amo.plot_method_object_en(summary, m_metrics, o_metrics, m_stats, o_stats, ROOT / "method_object_overlap_en.png")
 

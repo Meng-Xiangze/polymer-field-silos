@@ -1,5 +1,5 @@
 {
-  "denominator": "papers with a non-empty reconstructed OpenAlex abstract; title+abstract searched",
+  "denominator": "papers with a non-empty reconstructed OpenAlex abstract; keyword matching on abstracts only (titles excluded to avoid circularity with title-based corpus selection)",
   "presence_rule": "an item is 'present' in a field if prevalence >= 5% or count >= 3 (on the abstract-available subset)",
   "methods": [
     {
