@@ -49,7 +49,7 @@ L 0 2.5
       </g>
      </g>
      <g id="text_1">
-      <!-- 老化–催化 -->
+      <!-- 老化–化学 -->
       <g transform="translate(103.93952 141.38496) scale(0.075 -0.075)">
        <defs>
         <path id="NotoSansCJKsc-Regular-7e0f" d="M 5357 5126 
@@ -134,84 +134,61 @@ L 294 1997
 L 294 1600 
 z
 " transform="scale(0.015625)"/>
-        <path id="NotoSansCJKsc-Regular-293a" d="M 1466 5344 
-C 1184 4358 717 3373 198 2726 
-C 275 2605 410 2355 454 2240 
-C 646 2483 838 2771 1011 3078 
-L 1011 -512 
-L 1466 -512 
-L 1466 4006 
-C 1638 4397 1786 4813 1914 5222 
-L 1466 5344 
+        <path id="NotoSansCJKsc-Regular-3c23" d="M 2944 2221 
+L 2944 1760 
+L 384 1760 
+L 384 1306 
+L 2944 1306 
+L 2944 90 
+C 2944 -6 2912 -32 2784 -45 
+C 2650 -51 2221 -51 1722 -38 
+C 1805 -166 1894 -365 1933 -499 
+C 2515 -499 2880 -493 3117 -416 
+C 3354 -352 3430 -211 3430 83 
+L 3430 1306 
+L 6048 1306 
+L 6048 1760 
+L 3430 1760 
+L 3430 2016 
+C 4013 2266 4602 2630 5018 3002 
+L 4704 3238 
+L 4602 3213 
+L 1459 3213 
+L 1459 2790 
+L 4064 2790 
+C 3731 2573 3322 2355 2944 2221 
 z
-M 2330 5082 
-L 2330 3667 
-L 5843 3667 
-L 5843 5082 
-L 5382 5082 
-L 5382 4096 
-L 4339 4096 
-L 4339 5370 
-L 3878 5370 
-L 3878 4096 
-L 2765 4096 
-L 2765 5082 
-L 2330 5082 
-z
-M 3885 3482 
-C 3994 3296 4102 3059 4173 2867 
-L 2886 2867 
-C 2976 3066 3053 3270 3117 3475 
-L 2688 3590 
-C 2464 2867 2080 2176 1632 1722 
-C 1715 1619 1856 1389 1901 1293 
-C 2067 1466 2221 1670 2368 1894 
-L 2368 -518 
-L 2810 -518 
-L 2810 -218 
-L 6131 -218 
-L 6131 198 
-L 4563 198 
-L 4563 723 
-L 5875 723 
-L 5875 1088 
-L 4563 1088 
-L 4563 1606 
-L 5875 1606 
-L 5875 1971 
-L 4563 1971 
-L 4563 2470 
-L 6029 2470 
-L 6029 2867 
-L 4659 2867 
-C 4595 3072 4448 3373 4301 3603 
-L 3885 3482 
-z
-M 2810 198 
-L 2810 723 
-L 4109 723 
-L 4109 198 
-L 2810 198 
-z
-M 2810 1606 
-L 4109 1606 
-L 4109 1088 
-L 2810 1088 
-L 2810 1606 
-z
-M 2810 1971 
-L 2810 2470 
-L 4109 2470 
-L 4109 1971 
-L 2810 1971 
+M 2714 5274 
+C 2906 4979 3110 4582 3200 4314 
+L 1792 4314 
+L 2035 4435 
+C 1926 4685 1658 5043 1414 5312 
+L 1018 5133 
+C 1222 4890 1453 4557 1574 4314 
+L 512 4314 
+L 512 3040 
+L 973 3040 
+L 973 3878 
+L 5459 3878 
+L 5459 3040 
+L 5939 3040 
+L 5939 4314 
+L 4883 4314 
+C 5094 4570 5318 4883 5510 5171 
+L 5024 5338 
+C 4877 5024 4608 4614 4371 4314 
+L 3328 4314 
+L 3661 4442 
+C 3578 4717 3354 5126 3136 5434 
+L 2714 5274 
 z
 " transform="scale(0.015625)"/>
        </defs>
        <use xlink:href="#NotoSansCJKsc-Regular-7e0f"/>
        <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(100 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-2d1" transform="translate(200 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-293a" transform="translate(253.59375 0)"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(353.59375 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(253.59375 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-3c23" transform="translate(353.59375 0)"/>
       </g>
      </g>
     </g>
@@ -345,10 +322,10 @@ z
       </g>
      </g>
      <g id="text_3">
-      <!-- 催化–电池 -->
+      <!-- 化学–电池 -->
       <g transform="translate(396.568949 141.38496) scale(0.075 -0.075)">
-       <use xlink:href="#NotoSansCJKsc-Regular-293a"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(100 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-2d2c"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-3c23" transform="translate(100 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-2d1" transform="translate(200 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-69be" transform="translate(253.59375 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-5a22" transform="translate(353.59375 0)"/>
@@ -1698,7 +1675,7 @@ z
     <g id="xtick_5">
      <g id="line2d_17"/>
      <g id="text_17">
-      <!-- 催化回收 -->
+      <!-- 化学回收 -->
       <g transform="translate(268.816 361.35696) scale(0.07 -0.07)">
        <defs>
         <path id="NotoSansCJKsc-Regular-3351" d="M 2394 3200 
@@ -1770,8 +1747,8 @@ C 467 973 557 762 589 640
 z
 " transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#NotoSansCJKsc-Regular-293a"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(100 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-2d2c"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-3c23" transform="translate(100 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-3351" transform="translate(200 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-4dc5" transform="translate(300 0)"/>
       </g>
@@ -1796,57 +1773,6 @@ z
      <g id="text_19">
       <!-- 电化学 -->
       <g transform="translate(102.796 173.66096) scale(0.07 -0.07)">
-       <defs>
-        <path id="NotoSansCJKsc-Regular-3c23" d="M 2944 2221 
-L 2944 1760 
-L 384 1760 
-L 384 1306 
-L 2944 1306 
-L 2944 90 
-C 2944 -6 2912 -32 2784 -45 
-C 2650 -51 2221 -51 1722 -38 
-C 1805 -166 1894 -365 1933 -499 
-C 2515 -499 2880 -493 3117 -416 
-C 3354 -352 3430 -211 3430 83 
-L 3430 1306 
-L 6048 1306 
-L 6048 1760 
-L 3430 1760 
-L 3430 2016 
-C 4013 2266 4602 2630 5018 3002 
-L 4704 3238 
-L 4602 3213 
-L 1459 3213 
-L 1459 2790 
-L 4064 2790 
-C 3731 2573 3322 2355 2944 2221 
-z
-M 2714 5274 
-C 2906 4979 3110 4582 3200 4314 
-L 1792 4314 
-L 2035 4435 
-C 1926 4685 1658 5043 1414 5312 
-L 1018 5133 
-C 1222 4890 1453 4557 1574 4314 
-L 512 4314 
-L 512 3040 
-L 973 3040 
-L 973 3878 
-L 5459 3878 
-L 5459 3040 
-L 5939 3040 
-L 5939 4314 
-L 4883 4314 
-C 5094 4570 5318 4883 5510 5171 
-L 5024 5338 
-C 4877 5024 4608 4614 4371 4314 
-L 3328 4314 
-L 3661 4442 
-C 3578 4717 3354 5126 3136 5434 
-L 2714 5274 
-z
-" transform="scale(0.015625)"/>
-       </defs>
        <use xlink:href="#NotoSansCJKsc-Regular-69be"/>
        <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(100 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-3c23" transform="translate(200 0)"/>
@@ -4128,10 +4054,10 @@ iVBORw0KGgoAAAANSUhEUgAABRAAAALSCAYAAAClG/21AAAVRElEQVR4nO3avY1dVRhGYc74DhoLEZFC
     <g id="xtick_8">
      <g id="line2d_41"/>
      <g id="text_102">
-      <!-- 催化回收 -->
+      <!-- 化学回收 -->
       <g transform="translate(268.816 578.07696) scale(0.07 -0.07)">
-       <use xlink:href="#NotoSansCJKsc-Regular-293a"/>
-       <use xlink:href="#NotoSansCJKsc-Regular-2d2c" transform="translate(100 0)"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-2d2c"/>
+       <use xlink:href="#NotoSansCJKsc-Regular-3c23" transform="translate(100 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-3351" transform="translate(200 0)"/>
        <use xlink:href="#NotoSansCJKsc-Regular-4dc5" transform="translate(300 0)"/>
       </g>
