@@ -48,6 +48,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib import font_manager
 from scipy.stats import mannwhitneyu
 
 import analyze_overlap as ao
@@ -692,38 +693,501 @@ def _bracket(ax, x1, x2, y, text, dh=0.7):
     ax.text((x1 + x2) / 2.0, y + 0.15, text, ha="center", va="bottom", fontsize=6.5, color="#1a1a1a")
 
 
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
+from matplotlib.path import Path as MplPath
+
+SERIF_REG = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Regular.ttf"
+SERIF_BD = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Bold.ttf"
+SERIF_SMBD = "/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Semibold.ttf"
+
+
+def _register_cover_fonts() -> dict[str, FontProperties]:
+    for fp in (SERIF_REG, SERIF_BD, SERIF_SMBD):
+        if Path(fp).exists():
+            try:
+                font_manager.fontManager.addfont(fp)
+            except Exception:
+                pass
+    def fp(fname, weight="normal"):
+        if Path(fname).exists():
+            return FontProperties(fname=fname)
+        return FontProperties(family="DejaVu Serif", weight=weight)
+
+    cjk_reg = FontProperties(family="Noto Serif CJK SC")
+    cjk_bd = FontProperties(family="Noto Serif CJK SC", weight="bold")
+    return {
+        "serif": fp(SERIF_REG),
+        "serif_b": fp(SERIF_BD, "bold"),
+        "serif_sb": fp(SERIF_SMBD, "semibold"),
+        "cjk": cjk_reg,
+        "cjk_b": cjk_bd,
+        "sans": FontProperties(family="Noto Sans CJK SC"),
+        "sans_b": FontProperties(family="Noto Sans CJK SC", weight="bold"),
+    }
+
+
+def _star_path(cx: float, cy: float, r_out: float, r_in: float, n: int = 16) -> MplPath:
+    verts = []
+    for i in range(n * 2):
+        ang = -np.pi / 2.0 + i * np.pi / n
+        r = r_out if i % 2 == 0 else r_in
+        verts.append((cx + r * np.cos(ang), cy + r * np.sin(ang)))
+    verts.append(verts[0])
+    codes = [MplPath.MOVETO] + [MplPath.LINETO] * (len(verts) - 2) + [MplPath.CLOSEPOLY]
+    return MplPath(verts, codes)
+
+
+def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
+    """Publication-style starburst seal with 2-yr citedness and the numeric score."""
+    outer = _star_path(cx, cy, r, r * 0.70, n=16)
+    inner = _star_path(cx, cy, r * 0.90, r * 0.64, n=16)
+    ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.6, zorder=8, joinstyle="miter"))
+    ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.4, zorder=9, joinstyle="miter"))
+    ax.add_patch(Circle((cx, cy), r * 0.60, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10))
+    ax.add_patch(Circle((cx, cy), r * 0.54, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.4, zorder=10))
+    if english:
+        line1, line2 = "2-YR", "CITEDNESS"
+        f1, f2 = 4.6, 3.7
+    else:
+        line1, line2 = "两年", "篇均被引"
+        f1, f2 = 4.5, 3.6
+    ax.text(cx, cy + r * 0.30, line1, ha="center", va="center", fontsize=f1,
+            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11)
+    ax.text(cx, cy + r * 0.10, line2, ha="center", va="center", fontsize=f2,
+            fontproperties=fonts["sans_b"], color="#2A1A08", zorder=11)
+    ax.text(cx, cy - r * 0.20, f"{value:.2f}", ha="center", va="center", fontsize=8.8,
+            fontproperties=fonts["serif_b"], color="#1A1206", zorder=11)
+
+
+# Stylized typographic "covers". Invented geometric motifs only: no publisher
+# logos, wordmarks, or real journal cover art (copyright / trade dress).
+COVER_SPECS = [
+    {
+        "issn": "0141-3910",
+        "value": 8.71,
+        "abbrev": "PDS",
+        "lines_en": ("POLYMER", "DEGRADATION", "AND STABILITY"),
+        "lines_zh": ("聚合物降解", "与稳定性"),
+        "kicker_en": "PDS",
+        "kicker_zh": "PDS",
+        "sub_en": "Aging, 49.75th–84th percentile\n(midpoint 66.9th)",
+        "sub_zh": "老化，第 49.75–84 百分位\n（中点第 66.9 百分位）",
+        "bg": "#2A4556",
+        "fg": "#F4F1EA",
+        "accent": "#E0C983",
+        "motif": "chain",
+    },
+    {
+        "issn": "1463-9262",
+        "value": 10.73,
+        "abbrev": "Green Chem.",
+        "lines_en": ("GREEN", "CHEMISTRY"),
+        "lines_zh": ("绿色化学",),
+        "kicker_en": "",
+        "kicker_zh": "",
+        "sub_en": "Chemical recycling,\n66.9th percentile",
+        "sub_zh": "化学回收，第 66.9 百分位",
+        "bg": "#1E3F34",
+        "fg": "#F4F1EA",
+        "accent": "#D9C48B",
+        "motif": "hexagon",
+    },
+    {
+        "issn": "1616-301X",
+        "value": 18.54,
+        "abbrev": "Adv. Funct. Mater.",
+        "lines_en": ("ADVANCED", "FUNCTIONAL", "MATERIALS"),
+        "lines_zh": ("先进功能材料",),
+        "kicker_en": "",
+        "kicker_zh": "",
+        "sub_en": "Battery,\n66.9th percentile",
+        "sub_zh": "电池，第 66.9 百分位",
+        "bg": "#0E0E12",
+        "fg": "#F4F1EA",
+        "accent": "#E0C983",
+        "motif": "grid",
+    },
+]
+
+
+def _draw_motif(ax, motif, x0, y0, w, h, accent, fg):
+    cx, cy = x0 + w / 2.0, y0 + h * 0.72
+    if motif == "chain":
+        n, rr, gap = 5, 0.028, 0.11
+        xs = [cx + (i - (n - 1) / 2.0) * gap for i in range(n)]
+        yy = y0 + h * 0.78
+        ax.plot(xs, [yy] * n, color=accent, lw=0.8, zorder=4, solid_capstyle="round")
+        for x in xs:
+            ax.add_patch(Circle((x, yy), rr, facecolor="none", edgecolor=accent, lw=0.8, zorder=5))
+    elif motif == "bars":
+        yy = y0 + h * 0.80
+        for i, ww in enumerate((0.46, 0.32, 0.20)):
+            ax.plot(
+                [cx - w * ww / 2, cx + w * ww / 2],
+                [yy - i * 0.035, yy - i * 0.035],
+                color=accent,
+                lw=0.7,
+                zorder=4,
+                solid_capstyle="butt",
+            )
+    elif motif == "medallion":
+        yy = y0 + h * 0.80
+        ax.add_patch(Circle((cx, yy), 0.070, facecolor="none", edgecolor=accent, lw=0.7, zorder=4))
+        ax.add_patch(Circle((cx, yy), 0.048, facecolor="none", edgecolor=accent, lw=0.45, zorder=4))
+        star = _star_path(cx, yy, 0.028, 0.012, n=8)
+        ax.add_patch(PathPatch(star, facecolor=accent, edgecolor=accent, lw=0.2, zorder=5))
+    elif motif == "hexagon":
+        yy = y0 + h * 0.80
+        rr = 0.055
+        angs = np.linspace(0, 2 * np.pi, 7) + np.pi / 6.0
+        ax.plot(cx + rr * np.cos(angs), yy + rr * np.sin(angs), color=accent, lw=0.8, zorder=4, solid_capstyle="round")
+        ax.add_patch(Circle((cx, yy), 0.016, facecolor="none", edgecolor=accent, lw=0.55, zorder=4))
+    elif motif == "grid":
+        yy = y0 + h * 0.80
+        s, g = 0.026, 0.010
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                ax.add_patch(
+                    FancyBboxPatch(
+                        (cx + dx * (s + g) / 2.0 - s / 2.0, yy + dy * (s + g) / 2.0 - s / 2.0),
+                        s, s, boxstyle="square,pad=0", facecolor="none", edgecolor=accent, linewidth=0.6, zorder=4,
+                    )
+                )
+    elif motif == "banner":
+        # Drawn with the subtitle band in the cover body.
+        pass
+
+
+def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
+    bg, fg, accent = spec["bg"], spec["fg"], spec["accent"]
+    # Outer board and inner typographic frame (invented, not a facsimile).
+    ax.add_patch(
+        FancyBboxPatch(
+            (x0, y0),
+            w,
+            h,
+            boxstyle="square,pad=0",
+            facecolor=bg,
+            edgecolor="#0A0A0A",
+            linewidth=0.7,
+            zorder=2,
+        )
+    )
+    inset = 0.035
+    ax.add_patch(
+        FancyBboxPatch(
+            (x0 + inset, y0 + inset),
+            w - 2 * inset,
+            h - 2 * inset,
+            boxstyle="square,pad=0",
+            facecolor="none",
+            edgecolor=accent,
+            linewidth=0.5,
+            zorder=3,
+        )
+    )
+    _draw_motif(ax, spec["motif"], x0, y0, w, h, accent, fg)
+
+    kicker = spec["kicker_en"] if english else spec["kicker_zh"]
+    if kicker:
+        ax.text(
+            x0 + w / 2.0,
+            y0 + h * 0.90,
+            kicker,
+            ha="center",
+            va="center",
+            color=accent,
+            fontsize=5.2,
+            fontproperties=fonts["serif_sb"],
+            zorder=6,
+        )
+
+    lines = spec["lines_en"] if english else spec["lines_zh"]
+    sublines = (spec.get("sublines_en") if english else spec.get("sublines_zh")) or ()
+    # Title block sits in the middle/lower half, leaving the top-right free for the seal.
+    n_lines = len(lines)
+    title_fp = fonts["serif_b"] if english else fonts["cjk_b"]
+    if n_lines == 1 and len(lines[0]) <= 8:
+        title_size = 11.0 if english else 8.5
+        title_y = y0 + h * 0.50
+    elif n_lines == 1:
+        title_size = 7.0 if english else 7.4
+        title_y = y0 + h * 0.52
+    else:
+        title_size = 6.6 if english else 7.2
+        title_y = y0 + h * (0.56 if not sublines else 0.52)
+
+    # For multi-line English titles, stack with tight leading.
+    if n_lines == 1:
+        ax.text(
+            x0 + w / 2.0,
+            title_y,
+            lines[0],
+            ha="center",
+            va="center",
+            color=fg,
+            fontsize=title_size,
+            fontproperties=title_fp,
+            zorder=6,
+        )
+    else:
+        # Manual stack so CJK and Latin share the same visual center.
+        span = 0.105 * (n_lines - 1)
+        top = title_y + span / 2.0
+        for i, line in enumerate(lines):
+            ax.text(
+                x0 + w / 2.0,
+                top - i * 0.105,
+                line,
+                ha="center",
+                va="center",
+                color=fg,
+                fontsize=title_size,
+                fontproperties=title_fp,
+                zorder=6,
+            )
+
+    if sublines:
+        base = title_y - (0.105 * (n_lines - 1) / 2.0 if n_lines > 1 else 0.0) - 0.12
+        # Banner band for Angewandte (and a thin rule otherwise).
+        if spec["motif"] == "banner":
+            band_h = 0.085
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x0 + inset * 1.6, base - band_h / 2.0),
+                    w - 3.2 * inset,
+                    band_h,
+                    boxstyle="square,pad=0",
+                    facecolor=accent,
+                    edgecolor="none",
+                    linewidth=0,
+                    zorder=5,
+                )
+            )
+            ax.text(
+                x0 + w / 2.0,
+                base,
+                sublines[0],
+                ha="center",
+                va="center",
+                color=bg,
+                fontsize=3.9,
+                fontproperties=fonts["serif_b"],
+                zorder=6,
+            )
+        else:
+            for j, sl in enumerate(sublines):
+                ax.text(
+                    x0 + w / 2.0,
+                    base - j * 0.070,
+                    sl,
+                    ha="center",
+                    va="center",
+                    color=accent,
+                    fontsize=3.8,
+                    fontproperties=fonts["serif_sb"],
+                    zorder=6,
+                )
+
+
+def _pds_percentile_equivalence(papers: list[dict]) -> dict:
+    """Empirical percentile range of PDS (8.71) in aging, and same-percentile journals.
+
+    The tied PDS block occupies [100 * n_< / n, 100 * n_<= / n]. The midpoint
+    percentile is 100 * (n_< + 0.5 n_=) / n. Equivalents in the other samples
+    are the unique journal at that percentile (NumPy linear / Hyndman–Fan type 7).
+    """
+    def vals(field):
+        return np.array([p["oa_2yr"] for p in papers if p["field"] == field and p.get("oa_2yr") is not None], dtype=float)
+
+    aging = vals("aging")
+    n = int(aging.size)
+    n_lt = int(np.sum(aging < 8.71))
+    n_eq = int(np.sum(np.isclose(aging, 8.71)))
+    n_le = n_lt + n_eq
+    p_lt = 100.0 * n_lt / n
+    p_le = 100.0 * n_le / n
+    p_mid = 100.0 * (n_lt + 0.5 * n_eq) / n
+    out = {
+        "n_aging": n,
+        "n_lt": n_lt,
+        "n_eq": n_eq,
+        "n_le": n_le,
+        "n_gt": n - n_le,
+        "p_lt": p_lt,
+        "p_le": p_le,
+        "p_mid": p_mid,
+        "equivalents": {},
+    }
+    for field in FIELD_ORDER:
+        items = [
+            (p["oa_2yr"], p["journal"], p.get("issn_l") or "")
+            for p in papers
+            if p["field"] == field and p.get("oa_2yr") is not None
+        ]
+        v = np.array([x[0] for x in items], dtype=float)
+        y = float(np.percentile(v, p_mid))
+        at = [it for it in items if abs(it[0] - y) < 1e-9]
+        journals: dict[str, dict] = {}
+        for val, name, issn in at:
+            rec = journals.setdefault(issn, {"journal": name, "issn_l": issn, "oa_2yr": val, "n_papers": 0})
+            rec["n_papers"] += 1
+        # unique primary journal at this value (largest n, then name)
+        primary = sorted(journals.values(), key=lambda r: (-r["n_papers"], r["journal"]))[0]
+        out["equivalents"][field] = {**primary, "n_at_value": sum(r["n_papers"] for r in journals.values())}
+    return out
+
+
+def _draw_panel_c(ax, fig, english: bool) -> None:
+    fonts = _register_cover_fonts()
+    ax.set_axis_off()
+    bbox = ax.get_position()
+    fig_w, fig_h = fig.get_size_inches()
+    ax_w, ax_h = bbox.width * fig_w, bbox.height * fig_h
+    xspan = 4.24
+    yspan = xspan * ax_h / ax_w
+    ax.set_xlim(0, xspan)
+    ax.set_ylim(0, yspan)
+    ax.set_aspect("equal", adjustable="box")
+
+    n = len(COVER_SPECS)
+    card_w, card_h = 0.86, 0.88
+    seal_r = 0.185
+    side = 0.22
+    gap = (xspan - 2 * side - n * card_w) / (n - 1) if n > 1 else 0.0
+
+    # Reserve a median-journal strip at the bottom and a header at the top.
+    strip_h = 0.20
+    header_h = 0.15
+    y0 = strip_h + 0.26
+    top_need = y0 + card_h + seal_r * 0.55
+    if top_need > yspan - header_h:
+        scale = (yspan - header_h - y0) / (card_h + seal_r * 0.55)
+        card_h *= max(0.75, min(scale, 1.0))
+
+    # Header (panel letter + title) inside the axes so it cannot collide with panel a.
+    title = (
+        "Same within-community percentile as PDS in aging"
+        if english
+        else "与老化样本中 PDS 相同百分位的期刊"
+    )
+    ax.text(
+        0.0,
+        yspan - 0.02,
+        r"$\mathbf{c}$  " + title,
+        ha="left",
+        va="top",
+        fontsize=8.5,
+        fontproperties=fonts["sans_b"],
+        color="#1a1a1a",
+        zorder=7,
+        clip_on=False,
+    )
+
+    for i, spec in enumerate(COVER_SPECS):
+        x0 = side + i * (card_w + gap)
+        _draw_cover(ax, x0, y0, card_w, card_h, spec, english, fonts)
+        cx = x0 + card_w - 0.01
+        cy = y0 + card_h - 0.01
+        _draw_seal(ax, cx, cy, seal_r, spec["value"], english, fonts)
+        sub = spec["sub_en"] if english else spec["sub_zh"]
+        ax.text(
+            x0 + card_w / 2.0,
+            y0 - 0.055,
+            sub,
+            ha="center",
+            va="top",
+            fontsize=5.8,
+            fontproperties=fonts["sans"],
+            color="#1a1a1a",
+            zorder=6,
+            linespacing=1.15,
+        )
+
+    # Typographic median strip (panel a already carries the median callouts).
+    ax.plot([0.08, xspan - 0.08], [0.155, 0.155], color="#BBBBBB", lw=0.5, zorder=4)
+    if english:
+        strip = (
+            "Medians (panel a):  PDS 8.71 (aging and recycling)   ·   "
+            "Eur. Polym. J. 6.89 (aging, excl. PDS)\n"
+            "PNAS 10.61 (recycling, excl. PDS)   ·   "
+            "Angew. Chem. Int. Ed. 16.64 (battery)"
+        )
+    else:
+        strip = (
+            "中位数（见图 a）：PDS 8.71（老化与回收）  ·  Eur. Polym. J. 6.89（老化，除 PDS）\n"
+            "PNAS 10.61（回收，除 PDS）  ·  Angew. Chem. Int. Ed. 16.64（电池）"
+        )
+    ax.text(
+        xspan / 2.0,
+        0.02,
+        strip,
+        ha="center",
+        va="bottom",
+        fontsize=5.6,
+        fontproperties=fonts["sans"],
+        color="#333333",
+        zorder=6,
+        linespacing=1.25,
+    )
+
+
+def _median_callout(ax, x, y, text, ha="left", va="center", dx=0.0, dy=0.0):
+    ax.text(
+        x + dx,
+        y + dy,
+        text,
+        ha=ha,
+        va=va,
+        fontsize=5.6,
+        color="#1a1a1a",
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.55, alpha=0.90),
+        zorder=5,
+        clip_on=False,
+    )
+
+
 def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool = True) -> None:
     setup_style()
     oa = paper_values(papers, {}, "oa_2yr")
     if english:
         t_a = "Journal 2-year impact"
         t_b = "Share by impact tier"
+        t_c = "Median journals"
         ylab_a = "OpenAlex 2-year mean citedness"
         ylab_b = "% of papers"
         field_labs = {"aging": "Aging", "catalytic": "Chemical", "battery": "Battery"}
         all_lab, excl_lab = "all", "excl."
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "all papers", "excl. PDS"
+        pds_lab, t15_lab = "PDS (8.71)", "tier ≥15"
+        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.89)", "PNAS (10.61)", "Angew. (16.64)"
     else:
         t_a = "期刊两年影响"
         t_b = "影响分层占比"
+        t_c = "中位数期刊"
         ylab_a = "OpenAlex 两年篇均被引"
         ylab_b = "论文占比 %"
         field_labs = {k: QUERIES[k]["short_zh"] for k in FIELD_ORDER}
         all_lab, excl_lab = "全部", "除 PDS"
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "全部论文", "除 PDS"
+        pds_lab, t15_lab = "PDS (8.71)", "≥15 档"
+        epj_lab, pnas_lab, angew_lab = "Eur. Polym. J. (6.89)", "PNAS (10.61)", "Angew. (16.64)"
 
-    rng = np.random.default_rng(42)
-    fig = plt.figure(figsize=(7.2, 3.70), dpi=600)
+    fig = plt.figure(figsize=(7.2, 5.72), dpi=600)
     fig.patch.set_facecolor("white")
-    y0, h = 0.16, 0.70
-    gap = 0.025
-    h_top = 0.14
+
+    # Top row: panels a (broken axis) and b. Bottom row: panel c (percentile-equivalent covers).
+    y0, h = 0.518, 0.400
+    gap = 0.018
+    h_top = 0.090
     h_bot = h - h_top - gap
     ax_bot = fig.add_axes([0.085, y0, 0.50, h_bot])
     ax_top = fig.add_axes([0.085, y0 + h_bot + gap, 0.50, h_top], sharex=ax_bot)
     ax_b = fig.add_axes([0.66, y0, 0.25, h])
+    ax_c = fig.add_axes([0.045, 0.022, 0.91, 0.388])
 
     # --- panel a (broken y-axis: 0-32 linear main + 36-72 outlier top) ---
     series = [
@@ -756,13 +1220,20 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     brk_kw.update(transform=ax_bot.transAxes)
     ax_bot.plot((-d_brk, +d_brk), (1 - 0.018, 1 + 0.018), **brk_kw)
 
-    # Reference lines (PDS = 8.71 and tier >=15) with non-overlapping left labels
-    pds_lab = "PDS (8.7)" if english else "PDS (8.7)"
-    t15_lab = "tier ≥15" if english else "≥15 档"
-    ax_bot.axhline(8.71, color="#666666", lw=0.7, ls="--", zorder=1.5)
-    ax_bot.text(1.02, 8.71 + 0.45, pds_lab, ha="center", va="bottom", fontsize=5.6, color="#555555", bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.85), zorder=4)
-    ax_bot.axhline(15.0, color=OKABE["vermillion"], lw=0.7, ls=":", alpha=0.85, zorder=1.5)
-    ax_bot.text(-0.36, 15.0 + 0.35, t15_lab, ha="left", va="bottom", fontsize=5.6, color=OKABE["vermillion"])
+    # Reference lines distinguished by line style (dashed vs dotted), not colour alone.
+    ax_bot.axhline(8.71, color="#555555", lw=0.7, ls="--", zorder=1.5)
+    ax_bot.axhline(15.0, color="#333333", lw=0.7, ls=":", alpha=0.95, zorder=1.5)
+    ax_bot.text(-0.36, 15.0 + 0.35, t15_lab, ha="left", va="bottom", fontsize=5.6, color="#333333")
+
+    # Median-journal callouts sit in the two inter-group gaps, at the exact median levels.
+    # Shared PDS median (aging all & recycling all) in the gap between the two groups.
+    _median_callout(ax_bot, 1.02, 8.71, pds_lab, ha="center", va="bottom", dy=0.38)
+    # Aging excl. PDS: European Polymer Journal, same gap, lower.
+    _median_callout(ax_bot, 1.02, 6.89, epj_lab, ha="center", va="top", dy=-0.38)
+    # Recycling excl. PDS: PNAS, in the gap before battery.
+    _median_callout(ax_bot, 2.52, 10.61, pnas_lab, ha="center", va="top", dy=-0.38)
+    # Battery median: Angewandte Chemie International Edition.
+    _median_callout(ax_bot, 2.52, 16.64, angew_lab, ha="center", va="bottom", dy=0.38)
 
     # Pairwise significance brackets on top panel
     mw = summary["openalex_2yr"]["mannwhitney_all"]
@@ -778,7 +1249,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     for field, xmid in GROUP_MID.items():
         ax_bot.text(
             xmid,
-            -0.145,
+            -0.10,
             field_labs[field],
             ha="center",
             va="top",
@@ -826,11 +1297,11 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
                 zorder=2,
             )
             if lab == "≥15" and hgt >= 0.5:
-                # Place all >=15 shares uniformly above the vermilion cap in matching color.
+                # Bold dark labels remain legible in greyscale print.
                 ax_b.text(
                     x, 101.6, f"{hgt:.1f}%",
                     ha="center", va="bottom", fontsize=5.8,
-                    color=tier_colors["≥15"], fontweight="bold",
+                    color="#1a1a1a", fontweight="bold",
                     clip_on=False, zorder=3,
                 )
             bottom += hgt
@@ -843,7 +1314,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     for field, xmid in GROUP_MID.items():
         ax_b.text(
             xmid,
-            -0.11 * 100,
+            -0.08 * 100,
             field_labs[field],
             ha="center",
             va="top",
@@ -869,11 +1340,15 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     )
     panel_label(ax_b, "b", t_b, x=-0.24, y=1.06)
 
+    # --- panel c: stylized typographic covers of the four median journals ---
+    _draw_panel_c(ax_c, fig, english)
+
     fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
+
 
 
 # ---------------------------------------------------------------------------
@@ -1097,6 +1572,137 @@ def joint_bootstrap(papers: list[dict]) -> tuple[dict, list[dict]]:
     return out, rows
 
 
+
+def write_anchor_journals(papers: list[dict]) -> list[dict]:
+    """Record exact 50th-percentile journals and close-to-mean representative venues.
+
+    Median journals are the unique source at the paper-level median of OpenAlex
+    2yr_mean_citedness. Mean-anchor journals are well-known venues present in
+    the community sample and close to the paper-level mean (not the median).
+    The selected representative for each community prefers a well-known journal
+    with multiple papers over a singleton with a slightly smaller deviation.
+    """
+    from collections import defaultdict
+
+    # Paper-level means (OpenAlex 2yr_mean_citedness), already reported in Table 3.
+    means = {"aging": 7.69, "catalytic": 11.15, "battery": 15.71}
+    # Selected representative closest-to-mean journals (ISSN-L).
+    chosen = {
+        "aging": "0165-2370",       # Journal of Analytical and Applied Pyrolysis, 7.63, n=4
+        "catalytic": "1463-9262",   # Green Chemistry, 10.73, n=16
+        "battery": "2095-4956",     # Journal of Energy Chemistry, 16.61, n=7
+    }
+    rows: list[dict] = []
+    by_field: dict[str, list[dict]] = defaultdict(list)
+    for p in papers:
+        by_field[p["field"]].append(p)
+
+    def pack(field, scope, role, name, issn, val, n, target, note):
+        return {
+            "field": field,
+            "scope": scope,
+            "role": role,
+            "journal": name,
+            "issn_l": issn or "",
+            "oa_2yr": None if val is None else round(float(val), 4),
+            "n_papers": n,
+            "target": None if target is None else round(float(target), 4),
+            "abs_diff_from_target": None if (val is None or target is None) else round(abs(float(val) - float(target)), 4),
+            "note": note,
+        }
+
+    for field in FIELD_ORDER:
+        items = [p for p in by_field[field] if p.get("oa_2yr") is not None]
+        for scope, subset, label in (
+            ("all", items, "all papers"),
+            ("excl_pds", [p for p in items if not p.get("is_pds")], "excluding PDS"),
+        ):
+            if not subset:
+                continue
+            vals = sorted(subset, key=lambda p: (p["oa_2yr"], p.get("journal") or ""))
+            n = len(vals)
+            if n % 2 == 1:
+                mid = [vals[n // 2]]
+                med = mid[0]["oa_2yr"]
+            else:
+                mid = [vals[n // 2 - 1], vals[n // 2]]
+                med = 0.5 * (mid[0]["oa_2yr"] + mid[1]["oa_2yr"])
+            at = [p for p in subset if abs(p["oa_2yr"] - med) < 1e-9]
+            # unique journals sitting at the median value
+            jn: dict[str, dict] = {}
+            for p in at:
+                issn = p.get("issn_l") or ""
+                jn.setdefault(issn, {"name": p.get("journal") or p.get("source_name") or "", "n": 0, "val": p["oa_2yr"]})
+                jn[issn]["n"] += 1
+                if not jn[issn]["name"]:
+                    jn[issn]["name"] = p.get("journal") or ""
+            # If attach_metrics uses different keys, recover from first paper
+            if not jn:
+                continue
+            for issn, info in jn.items():
+                rows.append(pack(field, scope, "median_journal", info["name"] or issn, issn, info["val"], info["n"], med,
+                                 f"journal at the paper-level median ({label})"))
+
+        # Close-to-mean inventory and selected representative (all papers).
+        mean = means[field]
+        journals: dict[str, dict] = {}
+        for p in items:
+            issn = p.get("issn_l") or ""
+            name = p.get("journal") or p.get("source_name") or issn
+            rec = journals.setdefault(issn, {"name": name, "val": p["oa_2yr"], "n": 0})
+            rec["n"] += 1
+        # absolute closest (any n)
+        closest = sorted(journals.values(), key=lambda j: (abs(j["val"] - mean), -j["n"], j["name"]))
+        if closest:
+            j = closest[0]
+            issn = next(k for k, v in journals.items() if v is j)
+            rows.append(pack(field, "all", "closest_to_mean_any", j["name"], issn, j["val"], j["n"], mean,
+                             "numerically closest journal of any size (may be a singleton)"))
+        # selected representative
+        issn = chosen[field]
+        if issn in journals:
+            j = journals[issn]
+            rows.append(pack(field, "all", "closest_to_mean_representative", j["name"], issn, j["val"], j["n"], mean,
+                             "well-known journal close to the mean, preferring multiple papers in the sample"))
+
+    # PDS tied block in aging and same-percentile equivalents in the other samples.
+    eq = _pds_percentile_equivalence(papers)
+    rows.append(pack(
+        "aging", "all", "pds_block_n_lt", "Polymer Degradation and Stability", "0141-3910",
+        8.71, eq["n_lt"], eq["p_lt"],
+        "papers strictly below PDS, target is the start percentile of the tied block",
+    ))
+    rows.append(pack(
+        "aging", "all", "pds_block_n_le", "Polymer Degradation and Stability", "0141-3910",
+        8.71, eq["n_le"], eq["p_le"],
+        "papers at or below PDS, target is the end percentile of the tied block",
+    ))
+    rows.append(pack(
+        "aging", "all", "pds_block_n_gt", "Polymer Degradation and Stability", "0141-3910",
+        8.71, eq["n_gt"], eq["p_mid"],
+        "papers strictly above PDS, target is the midpoint percentile of the tied block",
+    ))
+    rows.append(pack(
+        "aging", "all", "pds_midpoint_percentile", "Polymer Degradation and Stability", "0141-3910",
+        eq["p_mid"], eq["n_eq"], 66.9,
+        "exact midpoint percentile 66.875, rounded to 66.9 for figure labels",
+    ))
+    for field, rec in eq["equivalents"].items():
+        rows.append(pack(
+            field, "all", "pds_midpoint_equivalent", rec["journal"], rec["issn_l"],
+            rec["oa_2yr"], rec["n_papers"], eq["p_mid"],
+            "journal at the midpoint percentile of the PDS block in the aging sample",
+        ))
+
+    path = OUT / "journal_impact_anchors.csv"
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Wrote {path}", flush=True)
+    return rows
+
+
 def write_robustness_csv(rows: list[dict]) -> None:
     path = OUT / "journal_impact_robustness.csv"
     cols = ["metric", "scope", "analysis", "group", "statistic", "n_journals_a", "n_journals_b",
@@ -1139,6 +1745,7 @@ def main(argv: list[str] | None = None) -> int:
     summary["robustness"] = robust
     write_robustness_csv(robust_rows)
     update_summary_json(summary)
+    write_anchor_journals(papers)
 
     # Console recap (OpenAlex primary)
     print("\n=== OpenAlex 2yr_mean_citedness  (window: 2025 cites / 2023–2024 works) ===")
