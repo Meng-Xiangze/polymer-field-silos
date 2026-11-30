@@ -24,6 +24,58 @@ FIELD_COLORS = {
 }
 CJK_FONT = "Noto Sans CJK SC"
 
+# Standard short community names for figures. Newlines keep a shared two-line
+# rhythm on compact axes: Polymer aging, Chemical recycling, Battery aging.
+COMMUNITY_LABELS = {
+    True: ("Polymer\naging", "Chemical\nrecycling", "Battery\naging"),
+    False: ("聚合物\n老化", "化学\n回收", "电池\n老化"),
+}
+PAIR_LABELS = {
+    True: (
+        "Polymer aging–\nChemical recycling",
+        "Polymer aging–\nBattery aging",
+        "Chemical recycling–\nBattery aging",
+    ),
+    False: (
+        "聚合物老化–\n化学回收",
+        "聚合物老化–\n电池老化",
+        "化学回收–\n电池老化",
+    ),
+}
+
+
+def community_labels(english: bool) -> tuple[str, str, str]:
+    return COMMUNITY_LABELS[bool(english)]
+
+
+def community_label_map(english: bool) -> dict[str, str]:
+    aging, chemical, battery = community_labels(english)
+    return {"aging": aging, "catalytic": chemical, "battery": battery}
+
+
+def pair_labels(english: bool) -> tuple[str, str, str]:
+    return PAIR_LABELS[bool(english)]
+
+
+# Four short lines, for narrow axes (Fig. 3b) where two-line pair names collide.
+PAIR_LABELS_NARROW = {
+    True: (
+        "Polymer\naging–\nChemical\nrecycling",
+        "Polymer\naging–\nBattery\naging",
+        "Chemical\nrecycling–\nBattery\naging",
+    ),
+    False: (
+        "聚合物\n老化–\n化学\n回收",
+        "聚合物\n老化–\n电池\n老化",
+        "化学\n回收–\n电池\n老化",
+    ),
+}
+
+
+def pair_labels_narrow(english: bool) -> tuple[str, str, str]:
+    return PAIR_LABELS_NARROW[bool(english)]
+
+
 
 def setup_style() -> str:
     regular = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"

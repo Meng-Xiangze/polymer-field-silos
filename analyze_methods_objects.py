@@ -27,6 +27,8 @@ import analyze_overlap as ao
 from journal_style import (
     FIELD_COLORS,
     OKABE,
+    community_labels,
+    pair_labels,
     panel_label,
     setup_style,
     thin_spines,
@@ -400,16 +402,16 @@ def write_overlap_csv(path: Path, metrics, compiled, kind: str):
 def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, method_stats, object_stats, out_path, english=False):
     setup_style()
     if english:
-        field_labels = ["Aging", "Chemical", "Battery"]
-        short_pair = ["Aging–Chem.", "Aging–Batt.", "Chem.–Batt."]
+        field_labels = list(community_labels(True))
+        short_pair = list(pair_labels(True))
         series_names = ["Method cosine", "Object cosine", "PI overlap", "Cross-citation"]
         ylab_a = "Similarity / overlap (%)"
         title_b, title_c = "Method prevalence", "Object / element prevalence"
         label_key = "label_en"
         letter_off_b, letter_off_c = -0.55, -0.55
     else:
-        field_labels = [QUERIES[k]["short_zh"] for k in FIELD_ORDER]
-        short_pair = ["老化–化学", "老化–电池", "化学–电池"]
+        field_labels = list(community_labels(False))
+        short_pair = list(pair_labels(False))
         series_names = ["方法余弦", "对象余弦", "PI 重合率", "互引率"]
         ylab_a = "相似度 / 重合率（%）"
         title_b, title_c = "方法出现率", "研究对象 / 物化要素出现率"
@@ -435,7 +437,7 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
     fig = plt.figure(figsize=(7.2, 8.6), dpi=600)
     fig.patch.set_facecolor("white")
 
-    ax_a = fig.add_axes([0.11, 0.78, 0.84, 0.16])
+    ax_a = fig.add_axes([0.11, 0.80, 0.84, 0.145])
     x = np.arange(len(pair_keys))
     width = 0.18
     series = [
@@ -454,7 +456,9 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
             label=lab,
             zorder=2,
         )
-    ax_a.set_xticks(x, short_pair)
+    ax_a.set_xticks(x, short_pair, fontsize=7)
+    for lab in ax_a.get_xticklabels():
+        lab.set_linespacing(0.95)
     ax_a.set_ylabel(ylab_a)
     ax_a.set_ylim(0, 100)
     ax_a.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0f}"))
@@ -489,14 +493,17 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
 
     # Stacked heatmaps so long y-labels do not collide; one shared colorbar.
     ax_b = fig.add_axes([0.26, 0.42, 0.60, 0.30])
-    ax_c = fig.add_axes([0.26, 0.07, 0.60, 0.28])
-    cax = fig.add_axes([0.88, 0.07, 0.015, 0.65])
+    ax_c = fig.add_axes([0.26, 0.08, 0.60, 0.27])
+    cax = fig.add_axes([0.88, 0.08, 0.015, 0.64])
 
     def draw_heat(ax, mat, rows, cuts, letter, title):
         im = ax.imshow(mat, aspect="auto", cmap=cmap, vmin=0, vmax=vmax)
         ax.set_xticks(range(3), field_labels)
         ax.set_yticks(range(len(rows)), [it[label_key] for it in rows])
         ax.tick_params(length=0, labelsize=7)
+        for lab in ax.get_xticklabels():
+            lab.set_linespacing(0.95)
+            lab.set_fontsize(6.8)
         for spine in ax.spines.values():
             spine.set_visible(True)
             spine.set_linewidth(0.5)

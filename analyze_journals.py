@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
 import analyze_overlap as ao
-from journal_style import OKABE, panel_label, setup_style, thin_spines
+from journal_style import OKABE, community_labels, pair_labels_narrow, panel_label, setup_style, thin_spines
 
 ROOT = ao.ROOT
 OUT = ao.OUT
@@ -260,19 +260,19 @@ def abbrev_journal(name: str) -> str:
 def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     setup_style()
     if english:
-        labels = ["Aging", "Chemical", "Battery"]
+        labels = list(community_labels(True))
         t_a, t_b = "Journal share", "Journal overlap"
         xlab_b = ""
         ylab_a = ""
         series_names = ["Jaccard (all)", "Cosine (all)", "Jaccard (excl. PDS)", "Cosine (excl. PDS)"]
-        pair_labs = ["Aging–Chem.", "Aging–Batt.", "Chem.–Batt."]
+        pair_labs = list(pair_labels_narrow(True))
         pds_short = "PDS"
         cbar_lab = "% of field"
     else:
-        labels = [QUERIES[k]["short_zh"] for k in FIELD_ORDER]
+        labels = list(community_labels(False))
         t_a, t_b = "期刊份额", "期刊集合重合"
         series_names = ["Jaccard（全部）", "余弦（全部）", "Jaccard（除 PDS）", "余弦（除 PDS）"]
-        pair_labs = ["老化–化学", "老化–电池", "化学–电池"]
+        pair_labs = list(pair_labels_narrow(False))
         pds_short = "PDS"
         cbar_lab = "占该领域样本 %"
 
@@ -298,12 +298,14 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     fig.patch.set_facecolor("white")
 
     # Shared vertical band so panels a and b have identical top/bottom edges.
-    y0, h = 0.12, 0.76
+    y0, h = 0.20, 0.68
     ax_a = fig.add_axes([0.27, y0, 0.30, h])
     cax = fig.add_axes([0.578, y0, 0.012, h])
     cmap = LinearSegmentedColormap.from_list("seq", ["#FFFFFF", "#DEEBF7", "#9ECAE1", "#3182BD", "#08519C"])
     im = ax_a.imshow(mat, aspect="auto", cmap=cmap, vmin=0, vmax=max(40, float(mat.max())))
     ax_a.set_xticks(range(3), labels)
+    for lab in ax_a.get_xticklabels():
+        lab.set_linespacing(0.95)
     ylabels = [abbrev_journal(j) for j in seen]
     ax_a.set_yticks(range(len(seen)), ylabels)
     ax_a.tick_params(length=0, labelsize=6.5)
@@ -352,7 +354,9 @@ def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     ]
     for i, (vals, lab, color) in enumerate(series):
         ax_b.bar(x + (i - 1.5) * width, vals, width=width * 0.92, color=color, edgecolor="none", label=lab, zorder=2)
-    ax_b.set_xticks(x, pair_labs, fontsize=6.5)
+    ax_b.set_xticks(x, pair_labs, fontsize=5.8)
+    for lab in ax_b.get_xticklabels():
+        lab.set_linespacing(0.90)
     ax_b.set_ylabel("%" if english else "%", fontsize=8)
     ax_b.set_ylim(0, max(100, max(cos_all + jacc_all + cos_ex + jacc_ex) * 1.15))
     # cosine can be high because of PDS; let it auto but cap nicely

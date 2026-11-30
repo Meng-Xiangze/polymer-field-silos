@@ -532,13 +532,13 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
     No titles, footnotes, or numeric KPI callout columns. Overlaps are shown
     as Venn diagrams; citation rates as a directed heatmap (row → column).
     """
-    from journal_style import setup_style, panel_label
+    from journal_style import setup_style, panel_label, community_labels
     from matplotlib.colors import LinearSegmentedColormap
     import csv
 
     setup_style()
     if english:
-        labels = ["Aging", "Chemical", "Battery"]
+        labels = list(community_labels(True))
         t_pi, t_all, t_pap, t_cite = (
             "PI authors",
             "All authors",
@@ -548,7 +548,7 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
         xlab, ylab = "Cited (column)", "Citing"
         cbar_cite = "row→col. %"
     else:
-        labels = [QUERIES[k]["short_zh"] for k in FIELD_ORDER]
+        labels = list(community_labels(False))
         t_pi, t_all, t_pap, t_cite = (
             "通讯/末位作者",
             "全部作者",
@@ -641,16 +641,16 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
                 color="#1a1a1a",
                 zorder=5,
             )
-        ax.text(ca[0] - 0.15, ca[1] + R + 0.10, labels[0], ha="center", va="bottom", fontsize=7.5)
-        ax.text(cb[0] + 0.15, cb[1] + R + 0.10, labels[1], ha="center", va="bottom", fontsize=7.5)
-        ax.text(cc[0], cc[1] - R - 0.10, labels[2], ha="center", va="top", fontsize=7.5)
+        ax.text(ca[0] - 0.15, ca[1] + R + 0.12, labels[0], ha="center", va="bottom", fontsize=7.2, linespacing=0.95)
+        ax.text(cb[0] + 0.15, cb[1] + R + 0.12, labels[1], ha="center", va="bottom", fontsize=7.2, linespacing=0.95)
+        ax.text(cc[0], cc[1] - R - 0.12, labels[2], ha="center", va="top", fontsize=7.2, linespacing=0.95)
         ax.set_aspect("equal")
         xs = np.array([ca[0] - R, cb[0] + R])
         ys = np.array([cc[1] - R, ca[1] + R])
         xspan = xs[1] - xs[0]
         yspan = ys[1] - ys[0]
-        ax.set_xlim(xs[0] - 0.12 * xspan, xs[1] + 0.12 * xspan)
-        ax.set_ylim(ys[0] - 0.14 * yspan, ys[1] + 0.22 * yspan)
+        ax.set_xlim(xs[0] - 0.16 * xspan, xs[1] + 0.16 * xspan)
+        ax.set_ylim(ys[0] - 0.22 * yspan, ys[1] + 0.32 * yspan)
         ax.set_axis_off()
         panel_label(ax, letter, title, x=0.02, y=1.06)
 
@@ -673,8 +673,9 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
         venn3_circles(subsets=sets, linestyle="solid", linewidth=0.6, color="#333333", ax=ax)
         for text in v.set_labels or []:
             if text is not None:
-                text.set_fontsize(7.5)
+                text.set_fontsize(7.2)
                 text.set_fontweight("normal")
+                text.set_linespacing(0.95)
         # Keep main circle counts inside; pull narrow overlap counts out with bent leader lines.
         callout_ids = ("110", "101", "011", "111")
         for sid in ("100", "010", "001"):
@@ -744,8 +745,8 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
     ax_a = fig.add_axes([0.02, 0.54, 0.44, 0.40])
     ax_b = fig.add_axes([0.52, 0.54, 0.44, 0.40])
     ax_c = fig.add_axes([0.02, 0.06, 0.44, 0.40])
-    ax_d = fig.add_axes([0.56, 0.10, 0.30, 0.34])
-    cax = fig.add_axes([0.875, 0.10, 0.014, 0.34])
+    ax_d = fig.add_axes([0.58, 0.12, 0.28, 0.32])
+    cax = fig.add_axes([0.875, 0.12, 0.014, 0.32])
 
     pi_sets = [set(summary["authors"]["pi"][k]) for k in FIELD_ORDER]
     all_sets = [set(summary["authors"]["all"][k]) for k in FIELD_ORDER]
@@ -763,16 +764,18 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
     )
     vmax = max(25.0, float(np.nanmax(cite_mat)) * 1.05)
     im = ax_d.imshow(cite_mat, cmap=cmap, vmin=0, vmax=vmax)
-    ax_d.set_xticks(range(3), labels, fontsize=6.5)
-    ax_d.set_yticks(range(3), labels, fontsize=6.5)
+    ax_d.set_xticks(range(3), labels, fontsize=6.2)
+    ax_d.set_yticks(range(3), labels, fontsize=6.2)
+    for lab in list(ax_d.get_xticklabels()) + list(ax_d.get_yticklabels()):
+        lab.set_linespacing(0.95)
     for i in range(3):
         for j in range(3):
             val = cite_mat[i, j]
             color = "white" if val >= vmax * 0.62 else "#1a1a1a"
             ax_d.text(j, i, f"{val:.1f}", ha="center", va="center", fontsize=7, color=color)
     ax_d.tick_params(length=0)
-    ax_d.set_xlabel(xlab, fontsize=7, labelpad=3)
-    ax_d.set_ylabel(ylab, fontsize=7, labelpad=3)
+    ax_d.set_xlabel(xlab, fontsize=7, labelpad=4)
+    ax_d.set_ylabel(ylab, fontsize=7, labelpad=6)
     for spine in ax_d.spines.values():
         spine.set_visible(True)
         spine.set_linewidth(0.5)
