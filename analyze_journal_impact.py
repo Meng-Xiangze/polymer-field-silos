@@ -1891,13 +1891,20 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     fig.patch.set_facecolor("white")
 
     # Generous two-panel layout now that journal-cover rows live in Fig. 5.
+    # Panel a is a broken y-axis (ax_bot + ax_top); panel b is one full-height
+    # axis. Both panels share the same figure y0 and the same top (y0 + h) so
+    # the x-axis baselines and the title baseline can be locked together.
     y0, h = 0.145, 0.72
     gap = 0.018
     h_top = 0.145
     h_bot = h - h_top - gap
-    ax_bot = fig.add_axes([0.086, y0, 0.515, h_bot])
-    ax_top = fig.add_axes([0.086, y0 + h_bot + gap, 0.515, h_top], sharex=ax_bot)
-    ax_b = fig.add_axes([0.70, y0, 0.215, h])
+    left_a, width_a = 0.086, 0.515
+    # Wider panel b than the old 0.215, so "Chemical" / "Battery" group
+    # labels have a visible gutter between them.
+    left_b, width_b = 0.648, 0.260
+    ax_bot = fig.add_axes([left_a, y0, width_a, h_bot])
+    ax_top = fig.add_axes([left_a, y0 + h_bot + gap, width_a, h_top], sharex=ax_bot)
+    ax_b = fig.add_axes([left_b, y0, width_b, h])
 
     series = [
         ("aging", "all", POS["aging_all"], True),
@@ -1951,18 +1958,16 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_bot.tick_params(axis="x", length=0, pad=2)
     ax_bot.tick_params(axis="y", labelsize=7.6)
     ax_top.tick_params(axis="y", labelsize=7.6)
+    def _fig_x(ax, xdata: float) -> float:
+        x0, x1 = ax.get_xlim()
+        pos = ax.get_position()
+        return pos.x0 + (xdata - x0) / (x1 - x0) * pos.width
+
+    # Same figure-y for group names under both panels (below the tick labels).
+    group_label_y = y0 - 0.050
+    group_kw = dict(ha="center", va="top", fontsize=8.6, color="#1a1a1a")
     for field, xmid in GROUP_MID.items():
-        ax_bot.text(
-            xmid,
-            -0.08,
-            field_labs[field],
-            ha="center",
-            va="top",
-            fontsize=8.6,
-            color="#1a1a1a",
-            transform=ax_bot.get_xaxis_transform(),
-            clip_on=False,
-        )
+        fig.text(_fig_x(ax_bot, xmid), group_label_y, field_labs[field], **group_kw)
     fig.text(0.018, y0 + h / 2.0, ylab_a, va="center", rotation="vertical", fontsize=9)
     handles = [
         Patch(facecolor="#666666", edgecolor="#666666", label=legend_all, alpha=0.9),
@@ -1992,7 +1997,14 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         labelspacing=0.30,
         handletextpad=0.45,
     )
-    panel_label(ax_top, "a", t_a, x=-0.14, y=1.22)
+    # Titles are placed in figure coordinates at one shared y, not in
+    # axes coordinates. y=1.22 on the short broken-axis ax_top is far
+    # below the same axes-fraction on the full-height ax_b.
+    # Clear the panel-b ≥15% callouts (top ≈ figure y 0.923).
+    title_y = y0 + h + 0.100
+    title_kw = dict(ha="left", va="bottom", fontsize=9, fontweight="bold",
+                    color="#1a1a1a")
+    fig.text(left_a - 0.048, title_y, f"a  {t_a}", **title_kw)
 
     tier_colors = {
         "<5": "#D9D9D9",
@@ -2042,20 +2054,18 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     ax_b.set_xticklabels([all_lab, excl_lab, all_lab, excl_lab, all_lab], fontsize=7.6)
     ax_b.tick_params(axis="x", length=0, pad=2)
     ax_b.tick_params(axis="y", labelsize=7.6)
-    for field, xmid in GROUP_MID.items():
-        ax_b.text(
-            xmid,
-            -0.09 * 100,
-            field_labs[field],
-            ha="center",
-            va="top",
-            fontsize=8.6,
-            color="#1a1a1a",
-            clip_on=False,
-        )
+    # Slightly tighter data xlim than panel a so the three group labels
+    # spread across the already-wider panel and do not nearly touch.
+    ax_b.set_xlim(-0.22, 3.22)
+    # Nudge the outer group names a little farther apart than the bar
+    # midpoints, which is enough breathing room in this narrow panel.
+    group_x_b = {"aging": GROUP_MID["aging"] - 0.04,
+                 "catalytic": GROUP_MID["catalytic"] - 0.08,
+                 "battery": GROUP_MID["battery"] + 0.10}
+    for field, xmid in group_x_b.items():
+        fig.text(_fig_x(ax_b, xmid), group_label_y, field_labs[field], **group_kw)
     ax_b.set_ylabel(ylab_b, fontsize=9)
     ax_b.set_ylim(0, 100)
-    ax_b.set_xlim(-0.40, 3.40)
     ax_b.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
     ax_b.set_axisbelow(True)
     thin_spines(ax_b)
@@ -2069,7 +2079,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         borderpad=0.2,
         labelspacing=0.35,
     )
-    panel_label(ax_b, "b", t_b, x=-0.28, y=1.22)
+    fig.text(left_b - 0.048, title_y, f"b  {t_b}", **title_kw)
 
     fig.savefig(out_path, dpi=600, facecolor="white")
     fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
