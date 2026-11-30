@@ -847,8 +847,10 @@ def _seal_stack_offsets(h1, h2, hs, f_lab, f_score):
     """
     # Gaps are modest fractions of the type size. Window-extent heights
     # already include some internal leading, so keep these small.
-    gap_lab = 0.02 * f_lab
-    gap_num = 0.10 * f_score
+    # Window-extent heights already include internal leading, so keep the
+    # two label lines packed and the numeral tucked just beneath.
+    gap_lab = -0.04 * f_lab
+    gap_num = 0.05 * f_score
     total = h1 + gap_lab + h2 + gap_num + hs
     y_top = 0.5 * total
     y1 = y_top - 0.5 * h1
@@ -893,18 +895,19 @@ def _uniform_seal_fonts(ax, disc_r, english: bool, fonts: dict) -> tuple[float, 
     fp_s = fonts["serif_b"]
     widest = "18.5"
 
-    # 10% horizontal padding on each side of the inner disc for '18.5'.
-    pad_h = 0.10
-    target_w_pt = (2.0 * inner_r_pt) * (1.0 - 2.0 * pad_h)
     # Corner check uses an 8% radial safety margin inside the cream disc.
     r_ok = inner_r_pt * (1.0 - 0.08)
 
+    # Lock the numeral at 50% of the disc diameter. That keeps the score at
+    # about its previous absolute point size and leaves vertical room so
+    # 2-YR CITEDNESS / 两年 篇均被引 can be set substantially larger.
+    num_target = (2.0 * inner_r_pt) * 0.50
     w_ref, _ = _text_wh_pt(ax, widest, 10.0, fp_s)
-    f_score = 10.0 * (target_w_pt / w_ref) if w_ref else 10.0
+    f_score = 10.0 * (num_target / w_ref) if w_ref else 10.0
 
-    # Label size: 'CITEDNESS' / '篇均被引' slightly narrower than the numeral
-    # so the heading sits cleanly above the score at one locked size.
-    label_target = target_w_pt * 0.92
+    # Start the heading large (90% of the disc diameter) and shrink only
+    # the label size until the centred stack fits. Never shrink per seal.
+    label_target = (2.0 * inner_r_pt) * 0.90
     w_lab, _ = _text_wh_pt(ax, line2, 10.0, fp2)
     f_lab = 10.0 * (label_target / w_lab) if w_lab else 8.0
 
@@ -920,7 +923,6 @@ def _uniform_seal_fonts(ax, disc_r, english: bool, fonts: dict) -> tuple[float, 
         if _seal_corners_fit(metrics(f_lab, f_score), r_ok):
             break
         f_lab *= 0.97
-        f_score *= 0.97
     else:
         raise RuntimeError("Could not fit uniform seal typography inside the inner circle")
 
@@ -933,14 +935,15 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
 
     All nine seals share one font size for the 2-YR CITEDNESS heading (or the
     Chinese equivalent) and one font size for the numeral, fitted so the
-    widest four-character value 18.5 sits inside the inner disc with 10%
-    horizontal padding. The two-line heading and the numeral are centred
-    as a tight stack around the disc centre; sizes never shrink per seal.
+    widest four-character value 18.5 sits inside the inner disc with
+    comfortable horizontal padding. The two-line heading is sized as
+    large as the disc allows; the numeral sits just beneath it. Sizes
+    never shrink per seal.
     """
     outer = _star_path(cx, cy, r, r * 0.72, n=16)
     inner = _star_path(cx, cy, r * 0.93, r * 0.70, n=16)
-    ring_r = r * 0.78
-    disc_r = r * 0.74
+    ring_r = r * 0.81
+    disc_r = r * 0.77
     ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.7, zorder=8, joinstyle="miter", clip_on=False))
     ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.5, zorder=9, joinstyle="miter", clip_on=False))
     ax.add_patch(Circle((cx, cy), ring_r, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.55, zorder=10, clip_on=False))
@@ -1765,13 +1768,13 @@ def _draw_cover_panel(
     # Larger seals so 2-YR CITEDNESS and the 1-decimal score stay legible
     # at ~16 cm width, with a generous gutter to the card and the next unit.
     card_w = 1.08
-    seal_r = 0.36
+    seal_r = 0.38
     seal_gap = 0.11  # card right edge -> outermost star tip
     unit_w = card_w + seal_gap + 2.0 * seal_r
     header_h = 0.30
     sub_space = 0.40
-    side = 0.16
-    inter_min = 0.13
+    side = 0.14
+    inter_min = 0.11
     xspan = n * unit_w + 2.0 * side + (n - 1) * inter_min
     yspan = xspan * ax_h / ax_w
     ax.set_xlim(0, xspan)
