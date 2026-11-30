@@ -260,19 +260,19 @@ def abbrev_journal(name: str) -> str:
 def plot_journals(cnts, all_m, nopds_m, out_path: Path, english: bool = False):
     setup_style()
     if english:
-        labels = ["Aging", "Catalytic", "Battery"]
+        labels = ["Aging", "Chemical", "Battery"]
         t_a, t_b = "Journal share", "Journal overlap"
         xlab_b = ""
         ylab_a = ""
         series_names = ["Jaccard (all)", "Cosine (all)", "Jaccard (excl. PDS)", "Cosine (excl. PDS)"]
-        pair_labs = ["Aging–Cat.", "Aging–Batt.", "Cat.–Batt."]
+        pair_labs = ["Aging–Chem.", "Aging–Batt.", "Chem.–Batt."]
         pds_short = "PDS"
         cbar_lab = "% of field"
     else:
         labels = [QUERIES[k]["short_zh"] for k in FIELD_ORDER]
         t_a, t_b = "期刊份额", "期刊集合重合"
         series_names = ["Jaccard（全部）", "余弦（全部）", "Jaccard（除 PDS）", "余弦（除 PDS）"]
-        pair_labs = ["老化–催化", "老化–电池", "催化–电池"]
+        pair_labs = ["老化–化学", "老化–电池", "化学–电池"]
         pds_short = "PDS"
         cbar_lab = "占该领域样本 %"
 

@@ -75,7 +75,7 @@ SESSION.headers.update({"User-Agent": UA, "Accept": "application/json"})
 #   cannot match "aging"), minus environmental-toxicity / neighbour-field
 #   papers. Top 400 by OpenAlex cited_by_count.
 #
-# Field 2 — Catalytic polymer degradation / chemical recycling
+# Field 2 — Chemical plastic recycling (internal key: "catalytic")
 #   Seeds = title-phrase matches already present in the OpenAlex collections
 #   above (incl. PDS, plus high-citation pages accidentally retrieved by an
 #   earlier over-broad boolean). Expanded by a one-step backward-citation
@@ -102,9 +102,9 @@ QUERIES = {
         "short_zh": "传统老化",
     },
     "catalytic": {
-        "label_zh": "高分子催化降解/化学回收",
-        "label_en": "Catalytic degradation / chemical recycling",
-        "short_zh": "催化回收",
+        "label_zh": "高分子化学回收/化学降解",
+        "label_en": "Chemical plastic recycling / depolymerization",
+        "short_zh": "化学回收",
     },
     "battery": {
         "label_zh": "聚合物电池老化",
@@ -538,7 +538,7 @@ def plot_summary(summary: dict, out_path: Path, english: bool = False) -> None:
 
     setup_style()
     if english:
-        labels = ["Aging", "Catalytic", "Battery"]
+        labels = ["Aging", "Chemical", "Battery"]
         t_pi, t_all, t_pap, t_cite = (
             "PI authors",
             "All authors",

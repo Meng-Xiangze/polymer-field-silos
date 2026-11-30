@@ -400,8 +400,8 @@ def write_overlap_csv(path: Path, metrics, compiled, kind: str):
 def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, method_stats, object_stats, out_path, english=False):
     setup_style()
     if english:
-        field_labels = ["Aging", "Catalytic", "Battery"]
-        short_pair = ["Aging–Cat.", "Aging–Batt.", "Cat.–Batt."]
+        field_labels = ["Aging", "Chemical", "Battery"]
+        short_pair = ["Aging–Chem.", "Aging–Batt.", "Chem.–Batt."]
         series_names = ["Method cosine", "Object cosine", "PI overlap", "Cross-citation"]
         ylab_a = "Similarity / overlap (%)"
         title_b, title_c = "Method prevalence", "Object / element prevalence"
@@ -409,7 +409,7 @@ def _draw_method_object_figure(summary_ao, method_metrics, object_metrics, metho
         letter_off_b, letter_off_c = -0.55, -0.55
     else:
         field_labels = [QUERIES[k]["short_zh"] for k in FIELD_ORDER]
-        short_pair = ["老化–催化", "老化–电池", "催化–电池"]
+        short_pair = ["老化–化学", "老化–电池", "化学–电池"]
         series_names = ["方法余弦", "对象余弦", "PI 重合率", "互引率"]
         ylab_a = "相似度 / 重合率（%）"
         title_b, title_c = "方法出现率", "研究对象 / 物化要素出现率"

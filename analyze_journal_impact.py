@@ -617,7 +617,7 @@ def update_summary_json(block: dict) -> None:
 # Figure 4
 # ---------------------------------------------------------------------------
 
-# Positions: Aging all/excl, Catalytic all/excl, Battery (no PDS in sample)
+# Positions: Aging all/excl, Chemical recycling ("catalytic") all/excl, Battery (no PDS in sample)
 POS = {
     "aging_all": 0.00,
     "aging_excl": 0.55,
@@ -700,7 +700,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         t_b = "Share by impact tier"
         ylab_a = "OpenAlex 2-year mean citedness"
         ylab_b = "% of papers"
-        field_labs = {"aging": "Aging", "catalytic": "Catalytic", "battery": "Battery"}
+        field_labs = {"aging": "Aging", "catalytic": "Chemical", "battery": "Battery"}
         all_lab, excl_lab = "all", "excl."
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "all papers", "excl. PDS"
