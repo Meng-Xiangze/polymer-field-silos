@@ -1,0 +1,477 @@
+{
+  "denominator": "papers with a non-empty reconstructed OpenAlex abstract; title+abstract searched",
+  "presence_rule": "an item is 'present' in a field if prevalence >= 5% or count >= 3 (on the abstract-available subset)",
+  "methods": [
+    {
+      "id": "ftir",
+      "label_zh": "FTIR",
+      "label_en": "FTIR / ATR-FTIR",
+      "category": "experimental",
+      "patterns": [
+        "\\bATR-?FTIR\\b",
+        "\\bFT-?IR\\b",
+        "\\bFTIR\\b",
+        "fourier[ -]?transform infrar"
+      ]
+    },
+    {
+      "id": "raman",
+      "label_zh": "Raman",
+      "label_en": "Raman spectroscopy",
+      "category": "experimental",
+      "patterns": [
+        "\\braman spectroscop",
+        "\\braman scatter",
+        "\\braman spectrum",
+        "\\bmicro-?raman\\b"
+      ]
+    },
+    {
+      "id": "xps",
+      "label_zh": "XPS",
+      "label_en": "XPS",
+      "category": "experimental",
+      "patterns": [
+        "\\bXPS\\b",
+        "x-ray photoelectron"
+      ]
+    },
+    {
+      "id": "nmr",
+      "label_zh": "NMR",
+      "label_en": "NMR",
+      "category": "experimental",
+      "patterns": [
+        "\\bNMR\\b",
+        "nuclear magnetic resonance",
+        "\\b[1-9]?H[ -]NMR\\b",
+        "\\b13C[ -]NMR\\b"
+      ]
+    },
+    {
+      "id": "xrd",
+      "label_zh": "XRD/SAXS",
+      "label_en": "XRD / WAXS / SAXS",
+      "category": "experimental",
+      "patterns": [
+        "\\bXRD\\b",
+        "\\bWAX[DS]\\b",
+        "\\bSAX[DS]\\b",
+        "x-ray diffraction",
+        "wide[ -]angle x-ray",
+        "small[ -]angle x-ray"
+      ]
+    },
+    {
+      "id": "microscopy",
+      "label_zh": "SEM/TEM/AFM",
+      "label_en": "SEM / TEM / AFM",
+      "category": "experimental",
+      "patterns": [
+        "\\bSEM\\b",
+        "\\bTEM\\b",
+        "\\bAFM\\b",
+        "\\bFE-?SEM\\b",
+        "\\bHRTEM\\b",
+        "\\bSTEM\\b",
+        "scanning electron microscop",
+        "transmission electron microscop",
+        "atomic force microscop"
+      ]
+    },
+    {
+      "id": "dsc",
+      "label_zh": "DSC",
+      "label_en": "DSC",
+      "category": "experimental",
+      "patterns": [
+        "\\bDSC\\b",
+        "differential scanning calorimetr"
+      ]
+    },
+    {
+      "id": "tga",
+      "label_zh": "TGA",
+      "label_en": "TGA / TG-DTG",
+      "category": "experimental",
+      "patterns": [
+        "\\bTGA\\b",
+        "\\bDTG\\b",
+        "\\bTG-DTG\\b",
+        "thermogravimetr"
+      ]
+    },
+    {
+      "id": "gpc",
+      "label_zh": "GPC/SEC",
+      "label_en": "GPC / SEC",
+      "category": "experimental",
+      "patterns": [
+        "\\bGPC\\b",
+        "\\bSEC\\b",
+        "gel permeation chromatograph",
+        "size[ -]exclusion chromatograph"
+      ]
+    },
+    {
+      "id": "dma",
+      "label_zh": "DMA/流变",
+      "label_en": "DMA / rheology",
+      "category": "experimental",
+      "patterns": [
+        "\\bDMA\\b",
+        "dynamic mechanical",
+        "\\brheolog",
+        "\\brheometr"
+      ]
+    },
+    {
+      "id": "ms",
+      "label_zh": "GC/LC-MS",
+      "label_en": "GC-MS / Py-GC-MS / LC-MS / HPLC",
+      "category": "experimental",
+      "patterns": [
+        "\\bPy-?GC-?MS\\b",
+        "\\bGC-?MS\\b",
+        "\\bLC-?MS\\b",
+        "\\bHPLC\\b",
+        "\\bUHPLC\\b",
+        "gas chromatograph",
+        "liquid chromatograph"
+      ]
+    },
+    {
+      "id": "uvvis",
+      "label_zh": "UV-Vis",
+      "label_en": "UV-Vis",
+      "category": "experimental",
+      "patterns": [
+        "\\bUV-?Vis\\b",
+        "\\bUV/Vis\\b",
+        "ultraviolet[ -]visible"
+      ]
+    },
+    {
+      "id": "epr",
+      "label_zh": "EPR/ESR",
+      "label_en": "EPR / ESR",
+      "category": "experimental",
+      "patterns": [
+        "\\bEPR\\b",
+        "\\bESR\\b",
+        "electron paramagnetic",
+        "electron spin resonance"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "label_zh": "力学测试",
+      "label_en": "Mechanical / tensile testing",
+      "category": "experimental",
+      "patterns": [
+        "tensile (?:test|strength|modulus|propert)",
+        "mechanical (?:test|propert|strength)",
+        "elongation at break",
+        "young['’]?s modulus",
+        "stress[ -]strain"
+      ]
+    },
+    {
+      "id": "electrochem",
+      "label_zh": "电化学",
+      "label_en": "Electrochemical (EIS / CV / cycling)",
+      "category": "experimental",
+      "patterns": [
+        "\\bEIS\\b",
+        "electrochemical impedance",
+        "cyclic voltammetr",
+        "galvanostatic",
+        "charge[–\\-]?discharge",
+        "\\bGITT\\b",
+        "\\bCV curves?\\b",
+        "\\belectrochemical\\b",
+        "ionic conduct",
+        "\\bcycling (?:performance|stability|life|test|behavior|behaviour)"
+      ]
+    },
+    {
+      "id": "dft",
+      "label_zh": "DFT/量子化学",
+      "label_en": "DFT / quantum chemistry",
+      "category": "computational",
+      "patterns": [
+        "\\bDFT\\b",
+        "\\bTD-?DFT\\b",
+        "\\bab initio\\b",
+        "density functional",
+        "quantum chem",
+        "\\bDFT-?D\\d\\b",
+        "\\bB3LYP\\b",
+        "\\bPBE0\\b"
+      ]
+    },
+    {
+      "id": "md",
+      "label_zh": "分子动力学",
+      "label_en": "Molecular dynamics (MD / ReaxFF)",
+      "category": "computational",
+      "patterns": [
+        "molecular dynamics",
+        "\\bReaxFF\\b",
+        "reactive MD",
+        "\\bAIMD\\b",
+        "\\bMD simulation",
+        "\\bMD stud"
+      ]
+    },
+    {
+      "id": "mc",
+      "label_zh": "Monte Carlo",
+      "label_en": "Monte Carlo / kMC",
+      "category": "computational",
+      "patterns": [
+        "monte carlo",
+        "\\bkMC\\b",
+        "kinetic monte carlo"
+      ]
+    },
+    {
+      "id": "ml",
+      "label_zh": "机器学习",
+      "label_en": "Machine learning / AI / neural nets",
+      "category": "computational",
+      "patterns": [
+        "machine learning",
+        "deep learning",
+        "neural network",
+        "\\bgraph neural",
+        "\\brandom forest",
+        "\\bsupport vector",
+        "\\bXGBoost\\b",
+        "\\bartificial intelligence"
+      ]
+    },
+    {
+      "id": "kinetic",
+      "label_zh": "动力学/连续介质模型",
+      "label_en": "Kinetic / continuum / FEM / phase-field / multiscale",
+      "category": "computational",
+      "patterns": [
+        "kinetic model",
+        "microkinetic",
+        "\\barrhenius\\b",
+        "finite[ -]element",
+        "\\bFEM\\b",
+        "phase[ -]field",
+        "multiscale model",
+        "continuum model"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "polyolefin",
+      "label_zh": "聚烯烃 (PE/PP)",
+      "label_en": "Polyolefins (PE / PP)",
+      "category": "backbone",
+      "patterns": [
+        "polyethylene",
+        "polypropylene",
+        "polyolefin",
+        "\\bHDPE\\b",
+        "\\bLDPE\\b",
+        "\\bLLDPE\\b",
+        "\\bUHMWPE\\b",
+        "\\bXLPE\\b",
+        "\\biPP\\b",
+        "\\bPP matrix"
+      ]
+    },
+    {
+      "id": "polyester",
+      "label_zh": "聚酯 (PET/PLA/PCL)",
+      "label_en": "Polyesters (PET / PLA / PCL)",
+      "category": "backbone",
+      "patterns": [
+        "polyethylene terephthalate",
+        "poly\\(ethylene terephthalate\\)",
+        "\\bPET\\b",
+        "polylactide",
+        "poly\\(lactic acid\\)",
+        "\\bPLA\\b",
+        "polycaprolactone",
+        "\\bPCL\\b",
+        "polyester"
+      ]
+    },
+    {
+      "id": "polyether",
+      "label_zh": "聚醚 (PEO/PEG)",
+      "label_en": "Polyethers (PEO / PEG)",
+      "category": "backbone",
+      "patterns": [
+        "poly\\(ethylene oxide\\)",
+        "polyethylene oxide",
+        "\\bPEO\\b",
+        "poly\\(ethylene glycol\\)",
+        "polyethylene glycol",
+        "\\bPEG\\b"
+      ]
+    },
+    {
+      "id": "pu_pa_pi",
+      "label_zh": "聚氨酯/酰胺/酰亚胺",
+      "label_en": "Polyurethanes / polyamides / polyimides",
+      "category": "backbone",
+      "patterns": [
+        "polyurethane",
+        "\\bPU\\b",
+        "polyamide",
+        "\\bnylon\\b",
+        "polyimide"
+      ]
+    },
+    {
+      "id": "fluoro",
+      "label_zh": "含氟聚合物 (PVDF/PTFE)",
+      "label_en": "Fluoropolymers (PVDF / PTFE)",
+      "category": "backbone",
+      "patterns": [
+        "\\bPVDF\\b",
+        "polyvinylidene",
+        "poly\\(vinylidene fluoride\\)",
+        "\\bPTFE\\b",
+        "polytetrafluoroethylene",
+        "fluoropolymer"
+      ]
+    },
+    {
+      "id": "ps",
+      "label_zh": "聚苯乙烯 (PS)",
+      "label_en": "Polystyrene (PS)",
+      "category": "backbone",
+      "patterns": [
+        "polystyrene",
+        "poly\\(styrene\\)",
+        "\\bHIPS\\b",
+        "\\bPS (?:film|waste|plastic|sample|matrix|foam|bead)"
+      ]
+    },
+    {
+      "id": "epoxy_acryl",
+      "label_zh": "环氧/丙烯酸/PMMA/PAN",
+      "label_en": "Epoxy / acrylates / PMMA / PAN",
+      "category": "backbone",
+      "patterns": [
+        "\\bepoxy\\b",
+        "\\bPMMA\\b",
+        "poly\\(methyl methacrylate\\)",
+        "polymethyl methacrylate",
+        "polyacrylonitrile",
+        "\\bPAN\\b",
+        "acrylate",
+        "\\bacrylic\\b"
+      ]
+    },
+    {
+      "id": "scission",
+      "label_zh": "链断裂 / 键断裂",
+      "label_en": "Chain scission / bond cleavage",
+      "category": "physicochem",
+      "patterns": [
+        "chain scission",
+        "bond cleav",
+        "c[–\\-]?c (?:bond )?(?:cleav|scission|break)",
+        "c[–\\-]?o (?:bond )?(?:cleav|scission|break)",
+        "chain cleavage",
+        "backbone scission"
+      ]
+    },
+    {
+      "id": "crosslink",
+      "label_zh": "交联 / 凝胶化",
+      "label_en": "Crosslinking / gelation",
+      "category": "physicochem",
+      "patterns": [
+        "cross-?link",
+        "\\bgelation\\b",
+        "\\bgel fraction",
+        "\\bgel content"
+      ]
+    },
+    {
+      "id": "radicals",
+      "label_zh": "自由基 / 过氧化 / 氧化",
+      "label_en": "Free radicals / peroxyl / ROS / oxidation",
+      "category": "physicochem",
+      "patterns": [
+        "free radical",
+        "\\bperoxyl\\b",
+        "hydroperoxide",
+        "\\bROS\\b",
+        "reactive oxygen",
+        "photo-?oxidat",
+        "thermo-?oxidat",
+        "thermal-oxidat",
+        "oxidative degradation",
+        "\\boxidation of",
+        "oxidative ageing",
+        "oxidative aging"
+      ]
+    },
+    {
+      "id": "hydrolysis",
+      "label_zh": "水解 / 解聚",
+      "label_en": "Hydrolysis / depolymerization",
+      "category": "physicochem",
+      "patterns": [
+        "\\bhydrolysis\\b",
+        "\\bhydrolytic\\b",
+        "depolymeri[sz]"
+      ]
+    },
+    {
+      "id": "structure",
+      "label_zh": "结晶/无定形/Tg/链运动/扩散",
+      "label_en": "Crystallinity / Tg / mobility / diffusion",
+      "category": "physicochem",
+      "patterns": [
+        "crystalline",
+        "crystallinity",
+        "amorphous",
+        "\\bT_?g\\b",
+        "glass transition",
+        "chain mobility",
+        "segmental motion",
+        "\\bdiffusion\\b",
+        "free volume"
+      ]
+    },
+    {
+      "id": "thermal_stab",
+      "label_zh": "热稳定性 / 热分解",
+      "label_en": "Thermal stability / decomposition",
+      "category": "physicochem",
+      "patterns": [
+        "thermal stabi",
+        "thermal decompos",
+        "thermal degrad",
+        "heat stabi"
+      ]
+    },
+    {
+      "id": "interface",
+      "label_zh": "界面 / 表面化学",
+      "label_en": "Interface / surface chemistry / SEI",
+      "category": "physicochem",
+      "patterns": [
+        "\\binterfacial\\b",
+        "\\binterface\\b",
+        "surface chem",
+        "surface oxid",
+        "\\bSEI\\b",
+        "solid electrolyte interphase"
+      ]
+    }
+  ]
+}

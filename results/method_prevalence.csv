@@ -1,0 +1,61 @@
+kind,item_id,label_zh,label_en,category,field,count,n_papers_in_denominator,prevalence,denominator
+method,ftir,FTIR,FTIR / ATR-FTIR,experimental,aging,47,170,0.276471,papers_with_nonempty_abstract
+method,ftir,FTIR,FTIR / ATR-FTIR,experimental,catalytic,3,172,0.017442,papers_with_nonempty_abstract
+method,ftir,FTIR,FTIR / ATR-FTIR,experimental,battery,2,184,0.010870,papers_with_nonempty_abstract
+method,raman,Raman,Raman spectroscopy,experimental,aging,6,170,0.035294,papers_with_nonempty_abstract
+method,raman,Raman,Raman spectroscopy,experimental,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,raman,Raman,Raman spectroscopy,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,xps,XPS,XPS,experimental,aging,5,170,0.029412,papers_with_nonempty_abstract
+method,xps,XPS,XPS,experimental,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,xps,XPS,XPS,experimental,battery,3,184,0.016304,papers_with_nonempty_abstract
+method,nmr,NMR,NMR,experimental,aging,12,170,0.070588,papers_with_nonempty_abstract
+method,nmr,NMR,NMR,experimental,catalytic,5,172,0.029070,papers_with_nonempty_abstract
+method,nmr,NMR,NMR,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,xrd,XRD/SAXS,XRD / WAXS / SAXS,experimental,aging,11,170,0.064706,papers_with_nonempty_abstract
+method,xrd,XRD/SAXS,XRD / WAXS / SAXS,experimental,catalytic,1,172,0.005814,papers_with_nonempty_abstract
+method,xrd,XRD/SAXS,XRD / WAXS / SAXS,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,microscopy,SEM/TEM/AFM,SEM / TEM / AFM,experimental,aging,32,170,0.188235,papers_with_nonempty_abstract
+method,microscopy,SEM/TEM/AFM,SEM / TEM / AFM,experimental,catalytic,1,172,0.005814,papers_with_nonempty_abstract
+method,microscopy,SEM/TEM/AFM,SEM / TEM / AFM,experimental,battery,3,184,0.016304,papers_with_nonempty_abstract
+method,dsc,DSC,DSC,experimental,aging,9,170,0.052941,papers_with_nonempty_abstract
+method,dsc,DSC,DSC,experimental,catalytic,4,172,0.023256,papers_with_nonempty_abstract
+method,dsc,DSC,DSC,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,tga,TGA,TGA / TG-DTG,experimental,aging,24,170,0.141176,papers_with_nonempty_abstract
+method,tga,TGA,TGA / TG-DTG,experimental,catalytic,4,172,0.023256,papers_with_nonempty_abstract
+method,tga,TGA,TGA / TG-DTG,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,gpc,GPC/SEC,GPC / SEC,experimental,aging,11,170,0.064706,papers_with_nonempty_abstract
+method,gpc,GPC/SEC,GPC / SEC,experimental,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,gpc,GPC/SEC,GPC / SEC,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,dma,DMA/流变,DMA / rheology,experimental,aging,14,170,0.082353,papers_with_nonempty_abstract
+method,dma,DMA/流变,DMA / rheology,experimental,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,dma,DMA/流变,DMA / rheology,experimental,battery,2,184,0.010870,papers_with_nonempty_abstract
+method,ms,GC/LC-MS,GC-MS / Py-GC-MS / LC-MS / HPLC,experimental,aging,10,170,0.058824,papers_with_nonempty_abstract
+method,ms,GC/LC-MS,GC-MS / Py-GC-MS / LC-MS / HPLC,experimental,catalytic,3,172,0.017442,papers_with_nonempty_abstract
+method,ms,GC/LC-MS,GC-MS / Py-GC-MS / LC-MS / HPLC,experimental,battery,1,184,0.005435,papers_with_nonempty_abstract
+method,uvvis,UV-Vis,UV-Vis,experimental,aging,2,170,0.011765,papers_with_nonempty_abstract
+method,uvvis,UV-Vis,UV-Vis,experimental,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,uvvis,UV-Vis,UV-Vis,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,epr,EPR/ESR,EPR / ESR,experimental,aging,4,170,0.023529,papers_with_nonempty_abstract
+method,epr,EPR/ESR,EPR / ESR,experimental,catalytic,2,172,0.011628,papers_with_nonempty_abstract
+method,epr,EPR/ESR,EPR / ESR,experimental,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,mechanical,力学测试,Mechanical / tensile testing,experimental,aging,62,170,0.364706,papers_with_nonempty_abstract
+method,mechanical,力学测试,Mechanical / tensile testing,experimental,catalytic,14,172,0.081395,papers_with_nonempty_abstract
+method,mechanical,力学测试,Mechanical / tensile testing,experimental,battery,48,184,0.260870,papers_with_nonempty_abstract
+method,electrochem,电化学,Electrochemical (EIS / CV / cycling),experimental,aging,3,170,0.017647,papers_with_nonempty_abstract
+method,electrochem,电化学,Electrochemical (EIS / CV / cycling),experimental,catalytic,2,172,0.011628,papers_with_nonempty_abstract
+method,electrochem,电化学,Electrochemical (EIS / CV / cycling),experimental,battery,155,184,0.842391,papers_with_nonempty_abstract
+method,dft,DFT/量子化学,DFT / quantum chemistry,computational,aging,7,170,0.041176,papers_with_nonempty_abstract
+method,dft,DFT/量子化学,DFT / quantum chemistry,computational,catalytic,8,172,0.046512,papers_with_nonempty_abstract
+method,dft,DFT/量子化学,DFT / quantum chemistry,computational,battery,4,184,0.021739,papers_with_nonempty_abstract
+method,md,分子动力学,Molecular dynamics (MD / ReaxFF),computational,aging,12,170,0.070588,papers_with_nonempty_abstract
+method,md,分子动力学,Molecular dynamics (MD / ReaxFF),computational,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,md,分子动力学,Molecular dynamics (MD / ReaxFF),computational,battery,1,184,0.005435,papers_with_nonempty_abstract
+method,mc,Monte Carlo,Monte Carlo / kMC,computational,aging,1,170,0.005882,papers_with_nonempty_abstract
+method,mc,Monte Carlo,Monte Carlo / kMC,computational,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,mc,Monte Carlo,Monte Carlo / kMC,computational,battery,0,184,0.000000,papers_with_nonempty_abstract
+method,ml,机器学习,Machine learning / AI / neural nets,computational,aging,2,170,0.011765,papers_with_nonempty_abstract
+method,ml,机器学习,Machine learning / AI / neural nets,computational,catalytic,0,172,0.000000,papers_with_nonempty_abstract
+method,ml,机器学习,Machine learning / AI / neural nets,computational,battery,1,184,0.005435,papers_with_nonempty_abstract
+method,kinetic,动力学/连续介质模型,Kinetic / continuum / FEM / phase-field / multiscale,computational,aging,6,170,0.035294,papers_with_nonempty_abstract
+method,kinetic,动力学/连续介质模型,Kinetic / continuum / FEM / phase-field / multiscale,computational,catalytic,2,172,0.011628,papers_with_nonempty_abstract
+method,kinetic,动力学/连续介质模型,Kinetic / continuum / FEM / phase-field / multiscale,computational,battery,2,184,0.010870,papers_with_nonempty_abstract
