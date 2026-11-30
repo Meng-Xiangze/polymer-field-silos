@@ -1,0 +1,1543 @@
+{
+  "generated_at": "2026-11-30T13:50:38+0800",
+  "source": "OpenAlex Works API https://api.openalex.org/works",
+  "years": [
+    2020,
+    2026
+  ],
+  "target_n_per_field": 400,
+  "n_openalex_records_loaded": 8193,
+  "query_definitions": {
+    "aging": {
+      "label_zh": "传统高分子老化与降解",
+      "label_en": "Traditional polymer aging & degradation",
+      "short_zh": "传统老化",
+      "method": "Union of (i) all 2020–2026 article/review records in Polymer Degradation and Stability (ISSN 0141-3910) via OpenAlex list filter; (ii) OpenAlex title.search phrase unions aging_or1 (complete) and aging_or2 (first 1000 of 2136, budget-capped). Post-filter: title must contain a polymer-material term AND an aging term with word boundaries; exclude environmental-toxicity, catalytic-recycling and battery-component titles. Rank by cited_by_count, top 400.",
+      "openalex_title_phrase_unions": {
+        "aging_or1": "\"thermo-oxidative\" OR \"thermal-oxidative\" OR \"thermooxidative\" OR \"polymer aging\" OR \"polymer ageing\"",
+        "aging_or2": "\"accelerated weathering\" OR \"photo-oxidative\" OR \"photo-oxidation\" OR \"oxidative degradation\" OR \"UV aging\""
+      },
+      "sanity_check_journal": "Polymer Degradation and Stability (ISSN 0141-3910)"
+    },
+    "catalytic": {
+      "label_zh": "高分子催化降解/化学回收",
+      "label_en": "Catalytic degradation / chemical recycling",
+      "short_zh": "催化回收",
+      "method": "Title-phrase seeds found inside the cached OpenAlex collections (including PDS and high-citation pages), expanded by a one-step backward citation snowball (hydrate works cited by ≥2 seeds via OpenAlex list-by-id). Keep 2020–2026 articles/reviews whose title contains a chemical-recycling / catalytic-depolymerization / upcycling / hydrogenolysis / glycolysis phrase AND a polymer/plastic term. Rank by cited_by_count, cap at 400."
+    },
+    "battery": {
+      "label_zh": "聚合物电池老化",
+      "label_en": "Polymer battery aging / degradation",
+      "short_zh": "电池老化",
+      "method": "OpenAlex title_and_abstract sample of polymer electrolyte/binder/separator literature (800 works, 2020–2026) plus Europe PMC title-phrase DOI harvest hydrated to OpenAlex. Keep papers whose TITLE contains a polymer-component phrase AND a battery-context phrase; exclude fuel-cell/electrolyzer papers. Rank by cited_by_count, cap at 400."
+    }
+  },
+  "assignment": {
+    "raw_counts": {
+      "aging": 747,
+      "catalytic": 309,
+      "battery": 264
+    },
+    "raw_pairwise_paper_overlap": {
+      "aging|catalytic": 0,
+      "aging|battery": 0,
+      "catalytic|battery": 0
+    },
+    "raw_3way_paper_overlap": 0,
+    "assigned_before_trim": {
+      "aging": 747,
+      "catalytic": 309,
+      "battery": 264
+    },
+    "trimmed": {
+      "aging": 400,
+      "catalytic": 309,
+      "battery": 264
+    }
+  },
+  "counts": {
+    "aging": {
+      "n_papers": 400,
+      "n_authors": 1807,
+      "n_last": 329,
+      "n_corresponding": 427,
+      "n_pi": 432,
+      "year_min": 2020,
+      "year_max": 2026,
+      "median_citations": 25.5,
+      "top_journals": [
+        {
+          "journal": "Polymer Degradation and Stability",
+          "n": 137
+        },
+        {
+          "journal": "Polymers",
+          "n": 22
+        },
+        {
+          "journal": "Materials",
+          "n": 12
+        },
+        {
+          "journal": "Construction and Building Materials",
+          "n": 9
+        },
+        {
+          "journal": "Polymer Testing",
+          "n": 8
+        },
+        {
+          "journal": "Journal of Applied Polymer Science",
+          "n": 8
+        },
+        {
+          "journal": "Polymer",
+          "n": 8
+        },
+        {
+          "journal": "Environmental Science & Technology",
+          "n": 5
+        }
+      ]
+    },
+    "catalytic": {
+      "n_papers": 309,
+      "n_authors": 1690,
+      "n_last": 250,
+      "n_corresponding": 386,
+      "n_pi": 392,
+      "year_min": 2020,
+      "year_max": 2026,
+      "median_citations": 67.0,
+      "top_journals": [
+        {
+          "journal": "Polymer Degradation and Stability",
+          "n": 85
+        },
+        {
+          "journal": "ACS Sustainable Chemistry & Engineering",
+          "n": 19
+        },
+        {
+          "journal": "Green Chemistry",
+          "n": 16
+        },
+        {
+          "journal": "Journal of the American Chemical Society",
+          "n": 13
+        },
+        {
+          "journal": "Chemical Engineering Journal",
+          "n": 13
+        },
+        {
+          "journal": "ChemSusChem",
+          "n": 13
+        },
+        {
+          "journal": "Nature Communications",
+          "n": 11
+        },
+        {
+          "journal": "Angewandte Chemie International Edition",
+          "n": 6
+        }
+      ]
+    },
+    "battery": {
+      "n_papers": 264,
+      "n_authors": 1882,
+      "n_last": 203,
+      "n_corresponding": 408,
+      "n_pi": 412,
+      "year_min": 2020,
+      "year_max": 2026,
+      "median_citations": 101.5,
+      "top_journals": [
+        {
+          "journal": "Energy storage materials",
+          "n": 24
+        },
+        {
+          "journal": "Advanced Functional Materials",
+          "n": 23
+        },
+        {
+          "journal": "Advanced Materials",
+          "n": 20
+        },
+        {
+          "journal": "Angewandte Chemie International Edition",
+          "n": 19
+        },
+        {
+          "journal": "Advanced Energy Materials",
+          "n": 18
+        },
+        {
+          "journal": "ACS Applied Materials & Interfaces",
+          "n": 14
+        },
+        {
+          "journal": "Chemical Engineering Journal",
+          "n": 12
+        },
+        {
+          "journal": "Nano Energy",
+          "n": 10
+        }
+      ]
+    }
+  },
+  "paper_overlap_after_assignment": {
+    "aging|catalytic": 0,
+    "aging|battery": 0,
+    "catalytic|battery": 0
+  },
+  "paper_overlap_3way_after_assignment": 0,
+  "pairwise_all_authors": {
+    "aging|catalytic": {
+      "n_a": 1807,
+      "n_b": 1690,
+      "intersection": 29,
+      "union": 3468,
+      "pct_of_smaller": 1.7159763313609468,
+      "jaccard": 0.008362168396770472
+    },
+    "aging|battery": {
+      "n_a": 1807,
+      "n_b": 1882,
+      "intersection": 15,
+      "union": 3674,
+      "pct_of_smaller": 0.8301051466519093,
+      "jaccard": 0.004082743603701687
+    },
+    "catalytic|aging": {
+      "n_a": 1690,
+      "n_b": 1807,
+      "intersection": 29,
+      "union": 3468,
+      "pct_of_smaller": 1.7159763313609468,
+      "jaccard": 0.008362168396770472
+    },
+    "catalytic|battery": {
+      "n_a": 1690,
+      "n_b": 1882,
+      "intersection": 9,
+      "union": 3563,
+      "pct_of_smaller": 0.5325443786982249,
+      "jaccard": 0.0025259612685938817
+    },
+    "battery|aging": {
+      "n_a": 1882,
+      "n_b": 1807,
+      "intersection": 15,
+      "union": 3674,
+      "pct_of_smaller": 0.8301051466519093,
+      "jaccard": 0.004082743603701687
+    },
+    "battery|catalytic": {
+      "n_a": 1882,
+      "n_b": 1690,
+      "intersection": 9,
+      "union": 3563,
+      "pct_of_smaller": 0.5325443786982249,
+      "jaccard": 0.0025259612685938817
+    }
+  },
+  "pairwise_last_authors": {
+    "aging|catalytic": {
+      "n_a": 329,
+      "n_b": 250,
+      "intersection": 3,
+      "union": 576,
+      "pct_of_smaller": 1.2,
+      "jaccard": 0.005208333333333333
+    },
+    "aging|battery": {
+      "n_a": 329,
+      "n_b": 203,
+      "intersection": 2,
+      "union": 530,
+      "pct_of_smaller": 0.9852216748768473,
+      "jaccard": 0.0037735849056603774
+    },
+    "catalytic|aging": {
+      "n_a": 250,
+      "n_b": 329,
+      "intersection": 3,
+      "union": 576,
+      "pct_of_smaller": 1.2,
+      "jaccard": 0.005208333333333333
+    },
+    "catalytic|battery": {
+      "n_a": 250,
+      "n_b": 203,
+      "intersection": 2,
+      "union": 451,
+      "pct_of_smaller": 0.9852216748768473,
+      "jaccard": 0.004434589800443459
+    },
+    "battery|aging": {
+      "n_a": 203,
+      "n_b": 329,
+      "intersection": 2,
+      "union": 530,
+      "pct_of_smaller": 0.9852216748768473,
+      "jaccard": 0.0037735849056603774
+    },
+    "battery|catalytic": {
+      "n_a": 203,
+      "n_b": 250,
+      "intersection": 2,
+      "union": 451,
+      "pct_of_smaller": 0.9852216748768473,
+      "jaccard": 0.004434589800443459
+    }
+  },
+  "pairwise_corresponding_authors": {
+    "aging|catalytic": {
+      "n_a": 427,
+      "n_b": 386,
+      "intersection": 6,
+      "union": 807,
+      "pct_of_smaller": 1.5544041450777202,
+      "jaccard": 0.007434944237918215
+    },
+    "aging|battery": {
+      "n_a": 427,
+      "n_b": 408,
+      "intersection": 4,
+      "union": 831,
+      "pct_of_smaller": 0.9803921568627451,
+      "jaccard": 0.0048134777376654635
+    },
+    "catalytic|aging": {
+      "n_a": 386,
+      "n_b": 427,
+      "intersection": 6,
+      "union": 807,
+      "pct_of_smaller": 1.5544041450777202,
+      "jaccard": 0.007434944237918215
+    },
+    "catalytic|battery": {
+      "n_a": 386,
+      "n_b": 408,
+      "intersection": 3,
+      "union": 791,
+      "pct_of_smaller": 0.7772020725388601,
+      "jaccard": 0.0037926675094816687
+    },
+    "battery|aging": {
+      "n_a": 408,
+      "n_b": 427,
+      "intersection": 4,
+      "union": 831,
+      "pct_of_smaller": 0.9803921568627451,
+      "jaccard": 0.0048134777376654635
+    },
+    "battery|catalytic": {
+      "n_a": 408,
+      "n_b": 386,
+      "intersection": 3,
+      "union": 791,
+      "pct_of_smaller": 0.7772020725388601,
+      "jaccard": 0.0037926675094816687
+    }
+  },
+  "pairwise_pi": {
+    "aging|catalytic": {
+      "n_a": 432,
+      "n_b": 392,
+      "intersection": 6,
+      "union": 818,
+      "pct_of_smaller": 1.530612244897959,
+      "jaccard": 0.007334963325183374
+    },
+    "aging|battery": {
+      "n_a": 432,
+      "n_b": 412,
+      "intersection": 4,
+      "union": 840,
+      "pct_of_smaller": 0.970873786407767,
+      "jaccard": 0.004761904761904762
+    },
+    "catalytic|aging": {
+      "n_a": 392,
+      "n_b": 432,
+      "intersection": 6,
+      "union": 818,
+      "pct_of_smaller": 1.530612244897959,
+      "jaccard": 0.007334963325183374
+    },
+    "catalytic|battery": {
+      "n_a": 392,
+      "n_b": 412,
+      "intersection": 3,
+      "union": 801,
+      "pct_of_smaller": 0.7653061224489796,
+      "jaccard": 0.003745318352059925
+    },
+    "battery|aging": {
+      "n_a": 412,
+      "n_b": 432,
+      "intersection": 4,
+      "union": 840,
+      "pct_of_smaller": 0.970873786407767,
+      "jaccard": 0.004761904761904762
+    },
+    "battery|catalytic": {
+      "n_a": 412,
+      "n_b": 392,
+      "intersection": 3,
+      "union": 801,
+      "pct_of_smaller": 0.7653061224489796,
+      "jaccard": 0.003745318352059925
+    }
+  },
+  "three_way": {
+    "all": 1,
+    "last": 1,
+    "corresponding": 0,
+    "pi": 0
+  },
+  "cross_citation": {
+    "aging": {
+      "aging": {
+        "papers_citing_at_least_one": 157,
+        "n_papers": 400,
+        "n_papers_with_any_refs": 400,
+        "paper_frac": 0.3925,
+        "paper_frac_among_with_refs": 0.3925,
+        "matching_reference_count": 363,
+        "total_references": 20922,
+        "ref_frac": 0.017350157728706624
+      },
+      "catalytic": {
+        "papers_citing_at_least_one": 17,
+        "n_papers": 400,
+        "n_papers_with_any_refs": 400,
+        "paper_frac": 0.0425,
+        "paper_frac_among_with_refs": 0.0425,
+        "matching_reference_count": 67,
+        "total_references": 20922,
+        "ref_frac": 0.0032023707102571456
+      },
+      "battery": {
+        "papers_citing_at_least_one": 1,
+        "n_papers": 400,
+        "n_papers_with_any_refs": 400,
+        "paper_frac": 0.0025,
+        "paper_frac_among_with_refs": 0.0025,
+        "matching_reference_count": 2,
+        "total_references": 20922,
+        "ref_frac": 9.559315553006405e-05
+      }
+    },
+    "catalytic": {
+      "aging": {
+        "papers_citing_at_least_one": 30,
+        "n_papers": 309,
+        "n_papers_with_any_refs": 308,
+        "paper_frac": 0.0970873786407767,
+        "paper_frac_among_with_refs": 0.09740259740259741,
+        "matching_reference_count": 50,
+        "total_references": 24362,
+        "ref_frac": 0.002052376652163205
+      },
+      "catalytic": {
+        "papers_citing_at_least_one": 248,
+        "n_papers": 309,
+        "n_papers_with_any_refs": 308,
+        "paper_frac": 0.8025889967637541,
+        "paper_frac_among_with_refs": 0.8051948051948052,
+        "matching_reference_count": 1674,
+        "total_references": 24362,
+        "ref_frac": 0.0687135703144241
+      },
+      "battery": {
+        "papers_citing_at_least_one": 11,
+        "n_papers": 309,
+        "n_papers_with_any_refs": 308,
+        "paper_frac": 0.03559870550161812,
+        "paper_frac_among_with_refs": 0.03571428571428571,
+        "matching_reference_count": 11,
+        "total_references": 24362,
+        "ref_frac": 0.0004515228634759051
+      }
+    },
+    "battery": {
+      "aging": {
+        "papers_citing_at_least_one": 0,
+        "n_papers": 264,
+        "n_papers_with_any_refs": 264,
+        "paper_frac": 0.0,
+        "paper_frac_among_with_refs": 0.0,
+        "matching_reference_count": 0,
+        "total_references": 19736,
+        "ref_frac": 0.0
+      },
+      "catalytic": {
+        "papers_citing_at_least_one": 1,
+        "n_papers": 264,
+        "n_papers_with_any_refs": 264,
+        "paper_frac": 0.003787878787878788,
+        "paper_frac_among_with_refs": 0.003787878787878788,
+        "matching_reference_count": 1,
+        "total_references": 19736,
+        "ref_frac": 5.066882853668423e-05
+      },
+      "battery": {
+        "papers_citing_at_least_one": 197,
+        "n_papers": 264,
+        "n_papers_with_any_refs": 264,
+        "paper_frac": 0.7462121212121212,
+        "paper_frac_among_with_refs": 0.7462121212121212,
+        "matching_reference_count": 803,
+        "total_references": 19736,
+        "ref_frac": 0.04068706931495744
+      }
+    }
+  },
+  "caveats": [
+    "Precision-oriented sample, not a complete census of each field.",
+    "OpenAlex keyless *search* budget on the shared IP was exhausted mid-collection; field 2 therefore uses a seed + co-citation snowball rather than a complete phrase-search pull. Snowball slightly favours papers already cited by the seeds.",
+    "aging_or2 was capped at the first 1,000 of 2,136 hits for the same budget reason; flagship-journal coverage plus aging_or1 are complete.",
+    "Traditional-aging titles were filtered with word-bounded 'aging/ageing' so 'packaging', 'imaging' and 'Managing' cannot match.",
+    "The battery sample is the polymer-electrolyte/binder/separator battery community (titles rarely use the word 'aging' itself; stability, interface and cycling-life papers by the same groups are included).",
+    "Author overlap uses OpenAlex author IDs. PI = is_corresponding if present on a paper, else last author (author_position=last).",
+    "Cross-citation rates are computed only against papers in our three samples, not the entire literature. Absolute percentages are downward-biased; pairwise contrasts are the meaningful quantity. paper_frac_among_with_refs is also reported because OpenAlex reference coverage is incomplete for some journals."
+  ],
+  "chart": "/workspace/polymer-overlap/overlap_summary.png",
+  "abstract_coverage": {
+    "aging": {
+      "n_papers": 400,
+      "n_with_abstract": 170,
+      "frac_with_abstract": 0.425
+    },
+    "catalytic": {
+      "n_papers": 309,
+      "n_with_abstract": 172,
+      "frac_with_abstract": 0.5566343042071198
+    },
+    "battery": {
+      "n_papers": 264,
+      "n_with_abstract": 184,
+      "frac_with_abstract": 0.696969696969697
+    }
+  },
+  "method_overlap": {
+    "denominator": "papers with non-empty abstract; title+abstract",
+    "presence_rule": "prevalence >= 5% or count >= 3",
+    "pairwise": {
+      "aging|catalytic": {
+        "cosine": 0.7764102491389687,
+        "weighted_jaccard": 0.1691779120788145,
+        "n_shared_present": 7,
+        "n_union_present": 17,
+        "set_jaccard": 0.4117647058823529,
+        "shared_ids": [
+          "dft",
+          "dsc",
+          "ftir",
+          "mechanical",
+          "ms",
+          "nmr",
+          "tga"
+        ]
+      },
+      "aging|battery": {
+        "cosine": 0.2461856013474828,
+        "weighted_jaccard": 0.1544530381023824,
+        "n_shared_present": 5,
+        "n_union_present": 17,
+        "set_jaccard": 0.29411764705882354,
+        "shared_ids": [
+          "dft",
+          "electrochem",
+          "mechanical",
+          "microscopy",
+          "xps"
+        ]
+      },
+      "catalytic|battery": {
+        "cosine": 0.33947170314576014,
+        "weighted_jaccard": 0.10996143354341077,
+        "n_shared_present": 2,
+        "n_union_present": 10,
+        "set_jaccard": 0.2,
+        "shared_ids": [
+          "dft",
+          "mechanical"
+        ]
+      }
+    },
+    "three_way": {
+      "n_shared_present": 2,
+      "shared_ids": [
+        "dft",
+        "mechanical"
+      ],
+      "n_shared_by_at_least_two": 10,
+      "shared_by_at_least_two_ids": [
+        "dft",
+        "dsc",
+        "electrochem",
+        "ftir",
+        "mechanical",
+        "microscopy",
+        "ms",
+        "nmr",
+        "tga",
+        "xps"
+      ],
+      "present_counts": {
+        "aging": 17,
+        "catalytic": 7,
+        "battery": 5
+      }
+    },
+    "prevalence": {
+      "aging": {
+        "ftir": {
+          "count": 47,
+          "n": 170,
+          "prevalence": 0.27647058823529413
+        },
+        "raman": {
+          "count": 6,
+          "n": 170,
+          "prevalence": 0.03529411764705882
+        },
+        "xps": {
+          "count": 5,
+          "n": 170,
+          "prevalence": 0.029411764705882353
+        },
+        "nmr": {
+          "count": 12,
+          "n": 170,
+          "prevalence": 0.07058823529411765
+        },
+        "xrd": {
+          "count": 11,
+          "n": 170,
+          "prevalence": 0.06470588235294118
+        },
+        "microscopy": {
+          "count": 32,
+          "n": 170,
+          "prevalence": 0.18823529411764706
+        },
+        "dsc": {
+          "count": 9,
+          "n": 170,
+          "prevalence": 0.052941176470588235
+        },
+        "tga": {
+          "count": 24,
+          "n": 170,
+          "prevalence": 0.1411764705882353
+        },
+        "gpc": {
+          "count": 11,
+          "n": 170,
+          "prevalence": 0.06470588235294118
+        },
+        "dma": {
+          "count": 14,
+          "n": 170,
+          "prevalence": 0.08235294117647059
+        },
+        "ms": {
+          "count": 10,
+          "n": 170,
+          "prevalence": 0.058823529411764705
+        },
+        "uvvis": {
+          "count": 2,
+          "n": 170,
+          "prevalence": 0.011764705882352941
+        },
+        "epr": {
+          "count": 4,
+          "n": 170,
+          "prevalence": 0.023529411764705882
+        },
+        "mechanical": {
+          "count": 62,
+          "n": 170,
+          "prevalence": 0.36470588235294116
+        },
+        "electrochem": {
+          "count": 3,
+          "n": 170,
+          "prevalence": 0.01764705882352941
+        },
+        "dft": {
+          "count": 7,
+          "n": 170,
+          "prevalence": 0.041176470588235294
+        },
+        "md": {
+          "count": 12,
+          "n": 170,
+          "prevalence": 0.07058823529411765
+        },
+        "mc": {
+          "count": 1,
+          "n": 170,
+          "prevalence": 0.0058823529411764705
+        },
+        "ml": {
+          "count": 2,
+          "n": 170,
+          "prevalence": 0.011764705882352941
+        },
+        "kinetic": {
+          "count": 6,
+          "n": 170,
+          "prevalence": 0.03529411764705882
+        }
+      },
+      "catalytic": {
+        "ftir": {
+          "count": 3,
+          "n": 172,
+          "prevalence": 0.01744186046511628
+        },
+        "raman": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "xps": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "nmr": {
+          "count": 5,
+          "n": 172,
+          "prevalence": 0.029069767441860465
+        },
+        "xrd": {
+          "count": 1,
+          "n": 172,
+          "prevalence": 0.005813953488372093
+        },
+        "microscopy": {
+          "count": 1,
+          "n": 172,
+          "prevalence": 0.005813953488372093
+        },
+        "dsc": {
+          "count": 4,
+          "n": 172,
+          "prevalence": 0.023255813953488372
+        },
+        "tga": {
+          "count": 4,
+          "n": 172,
+          "prevalence": 0.023255813953488372
+        },
+        "gpc": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "dma": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "ms": {
+          "count": 3,
+          "n": 172,
+          "prevalence": 0.01744186046511628
+        },
+        "uvvis": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "epr": {
+          "count": 2,
+          "n": 172,
+          "prevalence": 0.011627906976744186
+        },
+        "mechanical": {
+          "count": 14,
+          "n": 172,
+          "prevalence": 0.08139534883720931
+        },
+        "electrochem": {
+          "count": 2,
+          "n": 172,
+          "prevalence": 0.011627906976744186
+        },
+        "dft": {
+          "count": 8,
+          "n": 172,
+          "prevalence": 0.046511627906976744
+        },
+        "md": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "mc": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "ml": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "kinetic": {
+          "count": 2,
+          "n": 172,
+          "prevalence": 0.011627906976744186
+        }
+      },
+      "battery": {
+        "ftir": {
+          "count": 2,
+          "n": 184,
+          "prevalence": 0.010869565217391304
+        },
+        "raman": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "xps": {
+          "count": 3,
+          "n": 184,
+          "prevalence": 0.016304347826086956
+        },
+        "nmr": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "xrd": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "microscopy": {
+          "count": 3,
+          "n": 184,
+          "prevalence": 0.016304347826086956
+        },
+        "dsc": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "tga": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "gpc": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "dma": {
+          "count": 2,
+          "n": 184,
+          "prevalence": 0.010869565217391304
+        },
+        "ms": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "uvvis": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "epr": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "mechanical": {
+          "count": 48,
+          "n": 184,
+          "prevalence": 0.2608695652173913
+        },
+        "electrochem": {
+          "count": 155,
+          "n": 184,
+          "prevalence": 0.842391304347826
+        },
+        "dft": {
+          "count": 4,
+          "n": 184,
+          "prevalence": 0.021739130434782608
+        },
+        "md": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "mc": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "ml": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "kinetic": {
+          "count": 2,
+          "n": 184,
+          "prevalence": 0.010869565217391304
+        }
+      }
+    }
+  },
+  "object_element_overlap": {
+    "denominator": "papers with non-empty abstract; title+abstract",
+    "presence_rule": "prevalence >= 5% or count >= 3",
+    "pairwise": {
+      "aging|catalytic": {
+        "cosine": 0.38491887372669487,
+        "weighted_jaccard": 0.2930349394839004,
+        "n_shared_present": 10,
+        "n_union_present": 12,
+        "set_jaccard": 0.8333333333333334,
+        "shared_ids": [
+          "crosslink",
+          "epoxy_acryl",
+          "hydrolysis",
+          "polyester",
+          "polyolefin",
+          "ps",
+          "pu_pa_pi",
+          "radicals",
+          "scission",
+          "structure"
+        ]
+      },
+      "aging|battery": {
+        "cosine": 0.27412755008101286,
+        "weighted_jaccard": 0.2519583333333334,
+        "n_shared_present": 8,
+        "n_union_present": 14,
+        "set_jaccard": 0.5714285714285714,
+        "shared_ids": [
+          "crosslink",
+          "epoxy_acryl",
+          "interface",
+          "polyolefin",
+          "pu_pa_pi",
+          "radicals",
+          "structure",
+          "thermal_stab"
+        ]
+      },
+      "catalytic|battery": {
+        "cosine": 0.15204005407311189,
+        "weighted_jaccard": 0.10638131382291953,
+        "n_shared_present": 6,
+        "n_union_present": 14,
+        "set_jaccard": 0.42857142857142855,
+        "shared_ids": [
+          "crosslink",
+          "epoxy_acryl",
+          "polyolefin",
+          "pu_pa_pi",
+          "radicals",
+          "structure"
+        ]
+      }
+    },
+    "three_way": {
+      "n_shared_present": 6,
+      "shared_ids": [
+        "crosslink",
+        "epoxy_acryl",
+        "polyolefin",
+        "pu_pa_pi",
+        "radicals",
+        "structure"
+      ],
+      "n_shared_by_at_least_two": 12,
+      "shared_by_at_least_two_ids": [
+        "crosslink",
+        "epoxy_acryl",
+        "hydrolysis",
+        "interface",
+        "polyester",
+        "polyolefin",
+        "ps",
+        "pu_pa_pi",
+        "radicals",
+        "scission",
+        "structure",
+        "thermal_stab"
+      ],
+      "present_counts": {
+        "aging": 12,
+        "catalytic": 10,
+        "battery": 10
+      }
+    },
+    "prevalence": {
+      "aging": {
+        "polyolefin": {
+          "count": 48,
+          "n": 170,
+          "prevalence": 0.2823529411764706
+        },
+        "polyester": {
+          "count": 14,
+          "n": 170,
+          "prevalence": 0.08235294117647059
+        },
+        "polyether": {
+          "count": 2,
+          "n": 170,
+          "prevalence": 0.011764705882352941
+        },
+        "pu_pa_pi": {
+          "count": 21,
+          "n": 170,
+          "prevalence": 0.12352941176470589
+        },
+        "fluoro": {
+          "count": 0,
+          "n": 170,
+          "prevalence": 0.0
+        },
+        "ps": {
+          "count": 14,
+          "n": 170,
+          "prevalence": 0.08235294117647059
+        },
+        "epoxy_acryl": {
+          "count": 25,
+          "n": 170,
+          "prevalence": 0.14705882352941177
+        },
+        "scission": {
+          "count": 11,
+          "n": 170,
+          "prevalence": 0.06470588235294118
+        },
+        "crosslink": {
+          "count": 34,
+          "n": 170,
+          "prevalence": 0.2
+        },
+        "radicals": {
+          "count": 124,
+          "n": 170,
+          "prevalence": 0.7294117647058823
+        },
+        "hydrolysis": {
+          "count": 6,
+          "n": 170,
+          "prevalence": 0.03529411764705882
+        },
+        "structure": {
+          "count": 28,
+          "n": 170,
+          "prevalence": 0.16470588235294117
+        },
+        "thermal_stab": {
+          "count": 17,
+          "n": 170,
+          "prevalence": 0.1
+        },
+        "interface": {
+          "count": 8,
+          "n": 170,
+          "prevalence": 0.047058823529411764
+        }
+      },
+      "catalytic": {
+        "polyolefin": {
+          "count": 76,
+          "n": 172,
+          "prevalence": 0.4418604651162791
+        },
+        "polyester": {
+          "count": 71,
+          "n": 172,
+          "prevalence": 0.4127906976744186
+        },
+        "polyether": {
+          "count": 1,
+          "n": 172,
+          "prevalence": 0.005813953488372093
+        },
+        "pu_pa_pi": {
+          "count": 18,
+          "n": 172,
+          "prevalence": 0.10465116279069768
+        },
+        "fluoro": {
+          "count": 0,
+          "n": 172,
+          "prevalence": 0.0
+        },
+        "ps": {
+          "count": 19,
+          "n": 172,
+          "prevalence": 0.11046511627906977
+        },
+        "epoxy_acryl": {
+          "count": 14,
+          "n": 172,
+          "prevalence": 0.08139534883720931
+        },
+        "scission": {
+          "count": 11,
+          "n": 172,
+          "prevalence": 0.06395348837209303
+        },
+        "crosslink": {
+          "count": 6,
+          "n": 172,
+          "prevalence": 0.03488372093023256
+        },
+        "radicals": {
+          "count": 7,
+          "n": 172,
+          "prevalence": 0.040697674418604654
+        },
+        "hydrolysis": {
+          "count": 76,
+          "n": 172,
+          "prevalence": 0.4418604651162791
+        },
+        "structure": {
+          "count": 7,
+          "n": 172,
+          "prevalence": 0.040697674418604654
+        },
+        "thermal_stab": {
+          "count": 2,
+          "n": 172,
+          "prevalence": 0.011627906976744186
+        },
+        "interface": {
+          "count": 2,
+          "n": 172,
+          "prevalence": 0.011627906976744186
+        }
+      },
+      "battery": {
+        "polyolefin": {
+          "count": 19,
+          "n": 184,
+          "prevalence": 0.10326086956521739
+        },
+        "polyester": {
+          "count": 0,
+          "n": 184,
+          "prevalence": 0.0
+        },
+        "polyether": {
+          "count": 48,
+          "n": 184,
+          "prevalence": 0.2608695652173913
+        },
+        "pu_pa_pi": {
+          "count": 3,
+          "n": 184,
+          "prevalence": 0.016304347826086956
+        },
+        "fluoro": {
+          "count": 23,
+          "n": 184,
+          "prevalence": 0.125
+        },
+        "ps": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "epoxy_acryl": {
+          "count": 34,
+          "n": 184,
+          "prevalence": 0.18478260869565216
+        },
+        "scission": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "crosslink": {
+          "count": 35,
+          "n": 184,
+          "prevalence": 0.19021739130434784
+        },
+        "radicals": {
+          "count": 4,
+          "n": 184,
+          "prevalence": 0.021739130434782608
+        },
+        "hydrolysis": {
+          "count": 1,
+          "n": 184,
+          "prevalence": 0.005434782608695652
+        },
+        "structure": {
+          "count": 22,
+          "n": 184,
+          "prevalence": 0.11956521739130435
+        },
+        "thermal_stab": {
+          "count": 24,
+          "n": 184,
+          "prevalence": 0.13043478260869565
+        },
+        "interface": {
+          "count": 111,
+          "n": 184,
+          "prevalence": 0.6032608695652174
+        }
+      }
+    }
+  },
+  "sensitivity_all_papers_including_title_only": {
+    "method_cosine": {
+      "aging|catalytic": 0.7913254854674306,
+      "aging|battery": 0.25397934482173334,
+      "catalytic|battery": 0.3336334620481539
+    },
+    "object_cosine": {
+      "aging|catalytic": 0.419303093194189,
+      "aging|battery": 0.2531098217087289,
+      "catalytic|battery": 0.1412627643666961
+    }
+  },
+  "journal_overlap": {
+    "pds_name": "Polymer Degradation and Stability",
+    "pds_counts": {
+      "aging": 137,
+      "catalytic": 85,
+      "battery": 0
+    },
+    "pds_pct_of_sample": {
+      "aging": 34.25,
+      "catalytic": 27.508090614886733,
+      "battery": 0.0
+    },
+    "caveat": "Polymer Degradation and Stability (ISSN 0141-3910) was an explicit seed source for the traditional-aging collection (full 2020–2026 list pull). The same journal also naturally appears in the catalytic sample because it publishes chemical-recycling work. Report both 'all journals' and 'excluding PDS' overlap. Battery was not seeded from PDS.",
+    "all": {
+      "n_unique": {
+        "aging": 117,
+        "catalytic": 97,
+        "battery": 62
+      },
+      "n_papers": {
+        "aging": 400,
+        "catalytic": 309,
+        "battery": 264
+      },
+      "pairwise": {
+        "aging|catalytic": {
+          "n_a": 117,
+          "n_b": 97,
+          "intersection": 33,
+          "union": 181,
+          "jaccard": 0.18232044198895028,
+          "cosine": 0.905670221549375,
+          "weighted_jaccard": 0.2684989429175476,
+          "n_shared_listed": 33
+        },
+        "aging|battery": {
+          "n_a": 117,
+          "n_b": 62,
+          "intersection": 11,
+          "union": 168,
+          "jaccard": 0.06547619047619048,
+          "cosine": 0.023296567401976546,
+          "weighted_jaccard": 0.027757231284307245,
+          "n_shared_listed": 11
+        },
+        "catalytic|battery": {
+          "n_a": 97,
+          "n_b": 62,
+          "intersection": 19,
+          "union": 140,
+          "jaccard": 0.1357142857142857,
+          "cosine": 0.09657533445144445,
+          "weighted_jaccard": 0.08717989724726626,
+          "n_shared_listed": 19
+        }
+      },
+      "three_way_n": 7,
+      "three_way_journals": [
+        "Chemical Engineering Journal",
+        "Polymers",
+        "ACS Sustainable Chemistry & Engineering",
+        "Journal of the American Chemical Society",
+        "Macromolecules",
+        "Chemical Society Reviews",
+        "RSC Advances"
+      ]
+    },
+    "excluding_PDS": {
+      "n_unique": {
+        "aging": 116,
+        "catalytic": 96,
+        "battery": 62
+      },
+      "n_papers": {
+        "aging": 263,
+        "catalytic": 224,
+        "battery": 264
+      },
+      "pairwise": {
+        "aging|catalytic": {
+          "n_a": 116,
+          "n_b": 96,
+          "intersection": 32,
+          "union": 180,
+          "jaccard": 0.17777777777777778,
+          "cosine": 0.2774473052843825,
+          "weighted_jaccard": 0.12112965535615733,
+          "n_shared_listed": 32
+        },
+        "aging|battery": {
+          "n_a": 116,
+          "n_b": 62,
+          "intersection": 11,
+          "union": 167,
+          "jaccard": 0.0658682634730539,
+          "cosine": 0.08787136758043565,
+          "weighted_jaccard": 0.03537130927527587,
+          "n_shared_listed": 11
+        },
+        "catalytic|battery": {
+          "n_a": 96,
+          "n_b": 62,
+          "intersection": 19,
+          "union": 139,
+          "jaccard": 0.1366906474820144,
+          "cosine": 0.22954256912238655,
+          "weighted_jaccard": 0.1003274784161953,
+          "n_shared_listed": 19
+        }
+      },
+      "three_way_n": 7,
+      "three_way_journals": [
+        "Chemical Engineering Journal",
+        "Polymers",
+        "ACS Sustainable Chemistry & Engineering",
+        "Journal of the American Chemical Society",
+        "Macromolecules",
+        "Chemical Society Reviews",
+        "RSC Advances"
+      ]
+    },
+    "top_journals": [
+      {
+        "field": "aging",
+        "rank": 1,
+        "journal": "Polymer Degradation and Stability",
+        "count": 137,
+        "pct": 34.25,
+        "is_pds": true
+      },
+      {
+        "field": "aging",
+        "rank": 2,
+        "journal": "Polymers",
+        "count": 22,
+        "pct": 5.5,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 3,
+        "journal": "Materials",
+        "count": 12,
+        "pct": 3.0,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 4,
+        "journal": "Construction and Building Materials",
+        "count": 9,
+        "pct": 2.25,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 5,
+        "journal": "Polymer Testing",
+        "count": 8,
+        "pct": 2.0,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 6,
+        "journal": "Journal of Applied Polymer Science",
+        "count": 8,
+        "pct": 2.0,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 7,
+        "journal": "Polymer",
+        "count": 8,
+        "pct": 2.0,
+        "is_pds": false
+      },
+      {
+        "field": "aging",
+        "rank": 8,
+        "journal": "Environmental Science & Technology",
+        "count": 5,
+        "pct": 1.25,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 1,
+        "journal": "Polymer Degradation and Stability",
+        "count": 85,
+        "pct": 27.508090614886733,
+        "is_pds": true
+      },
+      {
+        "field": "catalytic",
+        "rank": 2,
+        "journal": "ACS Sustainable Chemistry & Engineering",
+        "count": 19,
+        "pct": 6.148867313915858,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 3,
+        "journal": "Green Chemistry",
+        "count": 16,
+        "pct": 5.17799352750809,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 4,
+        "journal": "Journal of the American Chemical Society",
+        "count": 13,
+        "pct": 4.207119741100324,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 5,
+        "journal": "Chemical Engineering Journal",
+        "count": 13,
+        "pct": 4.207119741100324,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 6,
+        "journal": "ChemSusChem",
+        "count": 13,
+        "pct": 4.207119741100324,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 7,
+        "journal": "Nature Communications",
+        "count": 11,
+        "pct": 3.559870550161812,
+        "is_pds": false
+      },
+      {
+        "field": "catalytic",
+        "rank": 8,
+        "journal": "Angewandte Chemie International Edition",
+        "count": 6,
+        "pct": 1.941747572815534,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 1,
+        "journal": "Energy storage materials",
+        "count": 24,
+        "pct": 9.090909090909092,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 2,
+        "journal": "Advanced Functional Materials",
+        "count": 23,
+        "pct": 8.712121212121213,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 3,
+        "journal": "Advanced Materials",
+        "count": 20,
+        "pct": 7.575757575757576,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 4,
+        "journal": "Angewandte Chemie International Edition",
+        "count": 19,
+        "pct": 7.196969696969697,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 5,
+        "journal": "Advanced Energy Materials",
+        "count": 18,
+        "pct": 6.818181818181818,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 6,
+        "journal": "ACS Applied Materials & Interfaces",
+        "count": 14,
+        "pct": 5.303030303030303,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 7,
+        "journal": "Chemical Engineering Journal",
+        "count": 12,
+        "pct": 4.545454545454546,
+        "is_pds": false
+      },
+      {
+        "field": "battery",
+        "rank": 8,
+        "journal": "Nano Energy",
+        "count": 10,
+        "pct": 3.787878787878788,
+        "is_pds": false
+      }
+    ]
+  }
+}
