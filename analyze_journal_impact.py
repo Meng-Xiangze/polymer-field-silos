@@ -796,6 +796,28 @@ def _text_wh_pt(ax, text: str, fontsize: float, fp) -> tuple[float, float]:
     return bb.width * 72.0 / ax.figure.dpi, bb.height * 72.0 / ax.figure.dpi
 
 
+def _pt_to_data(ax) -> float:
+    """Typographic points -> data units along the x-axis of *ax*."""
+    ax_w_in = ax.get_position().width * ax.figure.get_size_inches()[0]
+    xspan = abs(ax.get_xlim()[1] - ax.get_xlim()[0])
+    return (xspan / ax_w_in) / 72.0 if ax_w_in else 0.0
+
+
+def _fit_fontsize(ax, texts, fp, fs: float, max_w_pt: float, min_fs: float = 6.5) -> float:
+    """Shrink *fs* until every string in *texts* is at most *max_w_pt* wide."""
+    if isinstance(texts, str):
+        texts = [texts]
+    texts = [s for s in texts if s]
+    if not texts or max_w_pt <= 0:
+        return fs
+    for _ in range(60):
+        widest = max(_text_wh_pt(ax, s, fs, fp)[0] for s in texts)
+        if widest <= max_w_pt or fs <= min_fs:
+            return fs
+        fs *= max(0.90, max_w_pt / widest)
+    return fs
+
+
 def _assert_texts_inside_circle(ax, cx, cy, r_data, artists, pad_frac: float = 0.08) -> None:
     """Raise if any text artist's bounding-box corner leaves the inner disc."""
     ax.figure.canvas.draw()
@@ -824,14 +846,14 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
     """
     outer = _star_path(cx, cy, r, r * 0.72, n=16)
     inner = _star_path(cx, cy, r * 0.93, r * 0.70, n=16)
-    # Inner disc is large relative to the star so the three text lines have
-    # a comfortable safe radius (old design used 0.54 r and overflowed).
-    ring_r = r * 0.74
-    disc_r = r * 0.70
-    ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.6, zorder=8, joinstyle="miter", clip_on=False))
-    ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.4, zorder=9, joinstyle="miter", clip_on=False))
-    ax.add_patch(Circle((cx, cy), ring_r, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.45, zorder=10, clip_on=False))
-    ax.add_patch(Circle((cx, cy), disc_r, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.45, zorder=10, clip_on=False))
+    # Larger cream disc relative to the star so the three text lines can
+    # be set in comfortable type while remaining inside the dark ring.
+    ring_r = r * 0.78
+    disc_r = r * 0.74
+    ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.7, zorder=8, joinstyle="miter", clip_on=False))
+    ax.add_patch(PathPatch(inner, facecolor="#E8C56B", edgecolor="#8A5A14", lw=0.5, zorder=9, joinstyle="miter", clip_on=False))
+    ax.add_patch(Circle((cx, cy), ring_r, facecolor="#F7EFD4", edgecolor="#8A5A14", lw=0.55, zorder=10, clip_on=False))
+    ax.add_patch(Circle((cx, cy), disc_r, facecolor="#F7EFD4", edgecolor="#5C3B12", lw=0.55, zorder=10, clip_on=False))
 
     ax.figure.canvas.draw()
     if english:
@@ -845,13 +867,12 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
     fp_s = fonts["serif_b"]
     score = f"{round(float(value), 1):.1f}"
 
-    # Safe typographic radius: 16% in from the dark inner ring, plus the
-    # ring stroke, so no glyph approaches the edge.
+    # Safe typographic radius used for layout. The final geometric check
+    # still requires every bounding-box corner to stay inside the cream
+    # disc with an 8% radius margin, so the fit loop uses that same circle.
     inner_r_pt = _data_len_to_pt(ax, disc_r)
-    safe_r_pt = inner_r_pt * 0.82
-    safe_w_pt = 2.0 * safe_r_pt
-    # First-guess sizes scale with the disc, then shrink to fit.
-    f1, f2, fs = safe_r_pt * 0.30, safe_r_pt * 0.26, safe_r_pt * 0.50
+    pad_frac = 0.08
+    safe_r_pt = inner_r_pt * (1.0 - pad_frac)
     pt_to_data = disc_r / inner_r_pt if inner_r_pt else 0.0
 
     def metrics(a, b, c):
@@ -860,27 +881,45 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
         ws, hs = _text_wh_pt(ax, score, c, fp_s)
         return w1, h1, w2, h2, ws, hs
 
-    gap_lab_pt = 0.8
-    gap_score_pt = 1.6
-    pad_pt = safe_r_pt * 0.10
-    for _ in range(50):
+    def stack(w1, h1, w2, h2, ws, hs, a, b, c):
+        gap_lab_pt = max(0.8, 0.10 * b)
+        gap_score_pt = max(1.4, 0.12 * c)
+        pad_pt = max(1.2, safe_r_pt * 0.08)
+        y_top = safe_r_pt
+        y_bot = -safe_r_pt
+        y1_off = y_top - (pad_pt + 0.5 * h1)
+        y2_off = y1_off - (0.5 * h1 + gap_lab_pt + 0.5 * h2)
+        ys_off = y_bot + (pad_pt + 0.5 * hs)
+        items = ((w1, h1, y1_off), (w2, h2, y2_off), (ws, hs, ys_off))
+        return pad_pt, gap_lab_pt, gap_score_pt, y1_off, y2_off, ys_off, items
+
+    def fits(items) -> bool:
+        # Every bbox corner must lie inside the padded disc, in points.
+        r_ok = safe_r_pt
+        for w, h, y_off in items:
+            for dx, dy in ((-0.5 * w, -0.5 * h), (-0.5 * w, 0.5 * h), (0.5 * w, -0.5 * h), (0.5 * w, 0.5 * h)):
+                if (dx ** 2 + (y_off + dy) ** 2) ** 0.5 > r_ok:
+                    return False
+        return True
+
+    # First-guess sizes scale with the disc, then shrink to fit the circle.
+    f1, f2, fs = safe_r_pt * 0.32, safe_r_pt * 0.28, safe_r_pt * 0.62
+    for _ in range(60):
         w1, h1, w2, h2, ws, hs = metrics(f1, f2, fs)
-        total_h = pad_pt + h1 + gap_lab_pt + h2 + gap_score_pt + hs + pad_pt
-        if max(w1, w2, ws) <= safe_w_pt and total_h <= 2.0 * safe_r_pt:
+        pad_pt, gap_lab_pt, gap_score_pt, y1_off, y2_off, ys_off, items = stack(
+            w1, h1, w2, h2, ws, hs, f1, f2, fs
+        )
+        if fits(items):
             break
-        f1 *= 0.94
-        f2 *= 0.94
-        fs *= 0.94
+        f1 *= 0.95
+        f2 *= 0.95
+        fs *= 0.95
     else:
         raise RuntimeError(f"Could not fit seal text for value {score} inside the inner circle")
 
-    # Stack from the top of the safe disc downward, score sitting on the
-    # lower pad, with a clear gap between the label block and the number.
-    y_top = cy + safe_r_pt * pt_to_data
-    y_bot = cy - safe_r_pt * pt_to_data
-    y1 = y_top - (pad_pt + 0.5 * h1) * pt_to_data
-    y2 = y1 - (0.5 * h1 + gap_lab_pt + 0.5 * h2) * pt_to_data
-    ys = y_bot + (pad_pt + 0.5 * hs) * pt_to_data
+    y1 = cy + y1_off * pt_to_data
+    y2 = cy + y2_off * pt_to_data
+    ys = cy + ys_off * pt_to_data
 
     t1 = ax.text(cx, y1, line1, ha="center", va="center", fontsize=f1,
                  fontproperties=fp1, color="#2A1A08", zorder=11, clip_on=False)
@@ -972,16 +1011,33 @@ def _elsevier_tree_path(cx, cy, r) -> MplPath:
     return MplPath(verts, codes)
 
 
-def _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts) -> None:
+def _mark_fs(scale: float, base_at_ref: float, ref: float = 0.16) -> float:
+    """Publisher-mark type size, scaled with the mark geometry."""
+    return base_at_ref * (scale / ref)
+
+
+def _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     """Orange tree disc + ELSEVIER wordmark, centred on (cx, cy).
 
     The wordmark is left-aligned from a guaranteed gutter to the right of
-    the disc, so the two never overlap.
+    the disc, so the two never overlap. The assembled mark is fitted to
+    *max_width* when given.
     """
     r = scale * 0.50
     gap = scale * 0.28
-    text_w = scale * 2.30  # conservative width of "ELSEVIER" at 5.6 pt
+    fs = _mark_fs(scale, 9.6)
+    ptd = _pt_to_data(ax)
+    if max_width is not None and ptd:
+        fs = _fit_fontsize(ax, "ELSEVIER", fonts["mark"], fs, (max_width - 2.0 * r - gap) / ptd, min_fs=6.0)
+    text_w = _text_wh_pt(ax, "ELSEVIER", fs, fonts["mark"])[0] * ptd
     total = 2.0 * r + gap + text_w
+    if max_width is not None and total > max_width and total > 0:
+        shrink = max_width / total
+        r *= shrink
+        gap *= shrink
+        text_w *= shrink
+        fs *= shrink
+        total = max_width
     left = cx - total / 2.0
     tree_cx = left + r
     text_x = tree_cx + r + gap
@@ -999,7 +1055,7 @@ def _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts) -> None:
         "ELSEVIER",
         ha="left",
         va="center",
-        fontsize=5.6,
+        fontsize=fs,
         fontproperties=fonts["mark"],
         color=fg,
         zorder=7,
@@ -1018,20 +1074,39 @@ def _heater_shield_path(cx, cy, s) -> MplPath:
     return _xform_path(cmds, cx, cy, s)
 
 
-def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts) -> None:
+def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     """Heraldic shield + RSC wordmark + Royal Society of Chemistry line.
 
     All type sits in a column to the right of the crest, with a clear
     gutter, so the long name never runs under the shield.
     """
     s = scale * 0.52
-    gap = scale * 0.26
-    text_w = scale * 2.55
+    gap = scale * 0.22
     crest_half = s * 1.08 * 0.46
+    ptd = _pt_to_data(ax)
+    fs_rsc = _mark_fs(scale, 9.0)
+    fs_sub = _mark_fs(scale, 5.6)
+    sub_lines = ("ROYAL SOCIETY", "OF CHEMISTRY")
+    if max_width is not None and ptd:
+        text_budget_pt = (max_width - 2.0 * crest_half - gap) / ptd
+        fs_rsc = _fit_fontsize(ax, "RSC", fonts["serif_b"], fs_rsc, text_budget_pt, min_fs=6.0)
+        fs_sub = _fit_fontsize(ax, sub_lines, fonts["mark"], fs_sub, text_budget_pt, min_fs=4.8)
+    w_rsc = _text_wh_pt(ax, "RSC", fs_rsc, fonts["serif_b"])[0] * ptd
+    w_sub = max(_text_wh_pt(ax, s, fs_sub, fonts["mark"])[0] for s in sub_lines) * ptd
+    text_w = max(w_rsc, w_sub)
     total = 2.0 * crest_half + gap + text_w
+    if max_width is not None and total > max_width and total > 0:
+        shrink = max_width / total
+        s *= shrink
+        gap *= shrink
+        crest_half *= shrink
+        fs_rsc *= shrink
+        fs_sub *= shrink
+        text_w *= shrink
+        total = max_width
     left = cx - total / 2.0
     sh_cx = left + crest_half
-    sh_cy = cy + scale * 0.00
+    sh_cy = cy
     text_x = sh_cx + crest_half + gap
 
     ax.add_patch(PathPatch(
@@ -1061,23 +1136,29 @@ def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts) -> None:
         zorder=8,
         clip_on=False,
     ))
-    for dx, h in ((-0.28, 0.26), (0.00, 0.36), (0.28, 0.26)):
+    for dx, hgt in ((-0.28, 0.26), (0.00, 0.36), (0.28, 0.26)):
         xs = [sh_cx + s * (dx - 0.10), sh_cx + s * dx, sh_cx + s * (dx + 0.10)]
-        ys = [crown_y + band_h * 0.7, crown_y + s * h, crown_y + band_h * 0.7]
+        ys = [crown_y + band_h * 0.7, crown_y + s * hgt, crown_y + band_h * 0.7]
         ax.add_patch(Polygon(list(zip(xs, ys)), facecolor="#E0C983", edgecolor="none", zorder=8, clip_on=False))
     # Gold hexagon on the shield (chemical sciences cue).
     hex_r = s * 0.28
     angs = np.linspace(0, 2 * np.pi, 7) + np.pi / 6.0
     hx = sh_cx + hex_r * np.cos(angs)
     hy = sh_cy - s * 0.04 + hex_r * np.sin(angs)
-    ax.plot(hx, hy, color="#E0C983", lw=0.7, zorder=8, solid_capstyle="round", clip_on=False)
+    ax.plot(hx, hy, color="#E0C983", lw=0.8, zorder=8, solid_capstyle="round", clip_on=False)
+    # Stack RSC above the two-line name with a clear vertical gutter.
+    h_rsc = _text_wh_pt(ax, "RSC", fs_rsc, fonts["serif_b"])[1] * ptd
+    h_sub = _text_wh_pt(ax, "ROYAL SOCIETY", fs_sub, fonts["mark"])[1] * ptd
+    block = h_rsc + 0.035 + 2.0 * h_sub * 1.12
+    y_rsc = cy + block / 2.0 - 0.5 * h_rsc
+    y_sub = cy - block / 2.0 + h_sub * 1.12
     ax.text(
         text_x,
-        cy + scale * 0.22,
+        y_rsc,
         "RSC",
         ha="left",
         va="center",
-        fontsize=6.4,
+        fontsize=fs_rsc,
         fontproperties=fonts["serif_b"],
         color=fg,
         zorder=7,
@@ -1085,25 +1166,38 @@ def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts) -> None:
     )
     ax.text(
         text_x,
-        cy - scale * 0.16,
+        y_sub,
         "ROYAL SOCIETY\nOF CHEMISTRY",
         ha="left",
         va="center",
-        fontsize=3.15,
+        fontsize=fs_sub,
         fontproperties=fonts["mark"],
         color=fg,
         zorder=7,
         clip_on=False,
-        linespacing=1.15,
+        linespacing=1.12,
     )
 
 
-def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts) -> None:
+def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     """Bold WILEY-VCH masthead with a W monogram badge and a clear gutter."""
     b = scale * 0.78
-    gap = scale * 0.28
-    text_w = scale * 2.15
+    gap = scale * 0.24
+    ptd = _pt_to_data(ax)
+    fs_w = _mark_fs(scale, 11.6)
+    fs_name = _mark_fs(scale, 9.2)
+    if max_width is not None and ptd:
+        fs_name = _fit_fontsize(ax, "WILEY-VCH", fonts["mark_cond"], fs_name, (max_width - b - gap) / ptd, min_fs=6.0)
+    text_w = _text_wh_pt(ax, "WILEY-VCH", fs_name, fonts["mark_cond"])[0] * ptd
     total = b + gap + text_w
+    if max_width is not None and total > max_width and total > 0:
+        shrink = max_width / total
+        b *= shrink
+        gap *= shrink
+        text_w *= shrink
+        fs_w *= shrink
+        fs_name *= shrink
+        total = max_width
     left = cx - total / 2.0
     badge_cx = left + b / 2.0
     text_x = badge_cx + b / 2.0 + gap
@@ -1123,7 +1217,7 @@ def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts) -> None:
         "W",
         ha="center",
         va="center",
-        fontsize=7.2,
+        fontsize=fs_w,
         fontproperties=fonts["mark_blk"],
         color="#FFFFFF",
         zorder=7,
@@ -1131,23 +1225,22 @@ def _draw_wiley_mark(ax, cx, cy, scale, fg, fonts) -> None:
     )
     ax.text(
         text_x,
-        cy + scale * 0.12,
+        cy + 0.18 * b,
         "WILEY-VCH",
         ha="left",
         va="center",
-        fontsize=5.8,
+        fontsize=fs_name,
         fontproperties=fonts["mark_cond"],
         color=fg,
         zorder=7,
         clip_on=False,
     )
-    # Rule under the wordmark, starting at the same left edge.
-    rule_w = scale * 1.70
+    # Rule under the wordmark, matching the measured word width.
     ax.plot(
-        [text_x, text_x + rule_w],
-        [cy - scale * 0.22, cy - scale * 0.22],
+        [text_x, text_x + text_w],
+        [cy - 0.28 * b, cy - 0.28 * b],
         color=fg,
-        lw=0.45,
+        lw=0.70,
         solid_capstyle="butt",
         zorder=7,
         clip_on=False,
@@ -1158,7 +1251,7 @@ NAS_NAVY = "#0A2540"
 NAS_GOLD = "#D4B16A"
 
 
-def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
+def _draw_nas_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     """Original typographic NAS disc + NATIONAL ACADEMY OF SCIENCES masthead.
 
     A navy disc with a gold ring and an NAS monogram, plus a stacked
@@ -1166,9 +1259,25 @@ def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
     not a tracing of the official Academy seal or the PNAS logo.
     """
     r = scale * 0.52
-    gap = scale * 0.26
-    text_w = scale * 2.70
+    gap = scale * 0.22
+    ptd = _pt_to_data(ax)
+    fs_nas = _mark_fs(scale, 7.6)
+    fs_name = _mark_fs(scale, 6.2)
+    name_lines = ("NATIONAL ACADEMY", "OF SCIENCES")
+    if max_width is not None and ptd:
+        fs_name = _fit_fontsize(ax, name_lines, fonts["mark"], fs_name, (max_width - 2.0 * r - gap) / ptd, min_fs=4.8)
+        # Keep the monogram inside the disc.
+        fs_nas = _fit_fontsize(ax, "NAS", fonts["serif_b"], fs_nas, (2.0 * r * 0.70) / ptd, min_fs=4.5)
+    text_w = max(_text_wh_pt(ax, s, fs_name, fonts["mark"])[0] for s in name_lines) * ptd
     total = 2.0 * r + gap + text_w
+    if max_width is not None and total > max_width and total > 0:
+        shrink = max_width / total
+        r *= shrink
+        gap *= shrink
+        text_w *= shrink
+        fs_nas *= shrink
+        fs_name *= shrink
+        total = max_width
     left = cx - total / 2.0
     disc_cx = left + r
     text_x = disc_cx + r + gap
@@ -1178,7 +1287,7 @@ def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
         r * 0.84,
         facecolor=NAS_NAVY,
         edgecolor=NAS_GOLD,
-        lw=0.55,
+        lw=0.65,
         zorder=7,
         clip_on=False,
     ))
@@ -1188,7 +1297,7 @@ def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
         "NAS",
         ha="center",
         va="center",
-        fontsize=max(3.8, 5.2 * (scale / 0.118)),
+        fontsize=fs_nas,
         fontproperties=fonts["serif_b"],
         color="#F4E6C3",
         zorder=8,
@@ -1200,24 +1309,25 @@ def _draw_nas_mark(ax, cx, cy, scale, fg, fonts) -> None:
         "NATIONAL ACADEMY\nOF SCIENCES",
         ha="left",
         va="center",
-        fontsize=max(3.2, 3.5 * (scale / 0.118)),
+        fontsize=fs_name,
         fontproperties=fonts["mark"],
         color=fg,
         zorder=7,
         clip_on=False,
-        linespacing=1.15,
+        linespacing=1.12,
     )
 
 
-def _draw_publisher_mark(ax, publisher: str, cx, cy, scale, fg, fonts) -> None:
+def _draw_publisher_mark(ax, publisher: str, cx, cy, scale, fg, fonts, max_width=None) -> None:
+    kw = dict(ax=ax, cx=cx, cy=cy, scale=scale, fg=fg, fonts=fonts, max_width=max_width)
     if publisher == "elsevier":
-        _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts)
+        _draw_elsevier_mark(**kw)
     elif publisher == "rsc":
-        _draw_rsc_mark(ax, cx, cy, scale, fg, fonts)
+        _draw_rsc_mark(**kw)
     elif publisher == "wiley":
-        _draw_wiley_mark(ax, cx, cy, scale, fg, fonts)
+        _draw_wiley_mark(**kw)
     elif publisher == "nas":
-        _draw_nas_mark(ax, cx, cy, scale, fg, fonts)
+        _draw_nas_mark(**kw)
     else:
         raise ValueError(f"Unknown publisher mark: {publisher}")
 
@@ -1235,7 +1345,7 @@ COVER_SPECS = [
         "lines_zh": ("聚合物降解", "与稳定性"),
         "kicker_en": "PDS",
         "kicker_zh": "PDS",
-        "sub_en": "Aging, 49.75th–84th percentile\n(midpoint 66.9th)",
+        "sub_en": "Aging, 49.75th–84th\npercentile (midpoint 66.9th)",
         "sub_zh": "老化，第 49.75–84 百分位\n（中点第 66.9 百分位）",
         "bg": "#2A4556",
         "fg": "#F4F1EA",
@@ -1411,28 +1521,77 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     # the gold frame, the journal title, and the starburst seal (the seal
     # sits entirely outside the card).
     mark_cx = x0 + w / 2.0
-    mark_cy = y0 + h * 0.82
-    fs = float(spec.get("font_scale", 1.0))
-    _draw_publisher_mark(ax, spec["publisher"], mark_cx, mark_cy, scale=0.118 * fs, fg=fg, fonts=fonts)
+    mark_cy = y0 + h * 0.835
+    # Convert typographic points to data units so title leading stays
+    # proportional when the card is enlarged.
+    pt_to_data = _pt_to_data(ax)
+    # Keep all lettering inside the gold frame with a modest inner gutter.
+    inner_w = w - 2.0 * inset - 0.055 * w
+    max_w_pt = inner_w / pt_to_data if pt_to_data else 0.0
+    # Mark scale is a fraction of card width, large enough for wordmarks
+    # to read at ~16 cm figure width, then fitted to the inner frame.
+    mark_scale = 0.155 * (w / 1.00)
+    _draw_publisher_mark(
+        ax, spec["publisher"], mark_cx, mark_cy,
+        scale=mark_scale, fg=fg, fonts=fonts, max_width=inner_w,
+    )
 
     lines = spec["lines_en"] if english else spec["lines_zh"]
     n_lines = len(lines)
     title_fp = fonts["serif_b"] if english else fonts["cjk_b"]
+    # Absolute point sizes chosen so journal titles read at about 12-16 pt
+    # when the figure is placed 15.8 cm wide on an A4 page.
     if n_lines == 1 and len(lines[0]) <= 8:
-        title_size = (12.4 if english else 9.6) * fs
+        title_size = 20.0 if english else 16.0
     elif n_lines == 1:
-        title_size = (7.8 if english else 8.2) * fs
+        title_size = 15.0 if english else 13.5
     elif n_lines >= 4:
-        title_size = (6.7 if english else 7.2) * fs
+        title_size = 13.2 if english else 12.6
     else:
-        title_size = (7.4 if english else 8.0) * fs
-    # Title block occupies the lower 60% of the card, below the publisher mark.
-    title_y = y0 + h * 0.40
+        title_size = 14.6 if english else 13.8
+
+    kicker = spec["kicker_en"] if english else spec["kicker_zh"]
+    n_k = (kicker.count("\n") + 1) if kicker else 0
+    if kicker:
+        if n_k >= 3:
+            kicker_size = 8.6
+        elif n_k == 1:
+            kicker_size = 10.4
+        else:
+            kicker_size = 9.0
+        kicker_size = _fit_fontsize(
+            ax, kicker.split("\n"), fonts["serif_sb"], kicker_size, max_w_pt, min_fs=6.5,
+        )
+    else:
+        kicker_size = 0.0
+
+    title_size = _fit_fontsize(ax, lines, title_fp, title_size, max_w_pt, min_fs=8.0)
+
+    # Vertical bands: mark (top), title (middle), optional kicker (bottom),
+    # each separated by a clear gutter in data units.
+    mark_half = mark_scale * 0.62
+    y_mark_bot = mark_cy - mark_half
+    kicker_block_h = (kicker_size * (1.12 * max(n_k, 1) + 0.15) * pt_to_data) if kicker else 0.0
+    y_kicker = y0 + h * 0.125 + 0.5 * kicker_block_h
+    y_title_top = y_mark_bot - 0.045 * h
+    y_title_bot = (y_kicker + 0.5 * kicker_block_h + 0.050 * h) if kicker else (y0 + 0.10 * h)
+    title_mid = 0.5 * (y_title_top + y_title_bot)
+    # Shrink the title only if the stacked lines would collide with the
+    # publisher mark or the kicker.
+    leading = 1.16
+    for _ in range(24):
+        block_h = title_size * leading * n_lines * pt_to_data
+        if block_h <= max(0.01, y_title_top - y_title_bot):
+            break
+        title_size *= 0.96
+    else:
+        block_h = title_size * leading * n_lines * pt_to_data
+    step = title_size * leading * pt_to_data
 
     if n_lines == 1:
         ax.text(
             x0 + w / 2.0,
-            title_y,
+            title_mid,
             lines[0],
             ha="center",
             va="center",
@@ -1440,11 +1599,11 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
             fontsize=title_size,
             fontproperties=title_fp,
             zorder=6,
+            clip_on=False,
         )
     else:
-        step = 0.088 if n_lines >= 4 else 0.105
         span = step * (n_lines - 1)
-        top = title_y + span / 2.0
+        top = title_mid + span / 2.0
         for i, line in enumerate(lines):
             ax.text(
                 x0 + w / 2.0,
@@ -1456,22 +1615,22 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
                 fontsize=title_size,
                 fontproperties=title_fp,
                 zorder=6,
+                clip_on=False,
             )
 
-    kicker = spec["kicker_en"] if english else spec["kicker_zh"]
     if kicker:
-        n_k = kicker.count("\n") + 1
         ax.text(
             x0 + w / 2.0,
-            y0 + h * (0.16 if n_k == 1 else 0.17),
+            y_kicker,
             kicker,
             ha="center",
             va="center",
             color=accent,
-            fontsize=(5.6 if n_k == 1 else (3.9 if n_k >= 3 else 4.3)) * fs,
+            fontsize=kicker_size,
             fontproperties=fonts["serif_sb"],
             zorder=6,
             linespacing=1.12,
+            clip_on=False,
         )
 
 
@@ -1549,14 +1708,16 @@ def _draw_cover_panel(
     ax_w, ax_h = bbox.width * fig_w, bbox.height * fig_h
 
     n = len(specs)
-    card_w, card_h = 1.00, 1.18
-    seal_r = 0.205
-    seal_gap = 0.145  # card right edge -> outermost star tip
+    # Larger seals so 2-YR CITEDNESS and the 1-decimal score stay legible
+    # at ~16 cm width, with a generous gutter to the card and the next unit.
+    card_w = 1.08
+    seal_r = 0.36
+    seal_gap = 0.11  # card right edge -> outermost star tip
     unit_w = card_w + seal_gap + 2.0 * seal_r
-    header_h = 0.26
-    sub_space = 0.32
-    side = 0.10
-    inter_min = 0.18
+    header_h = 0.30
+    sub_space = 0.40
+    side = 0.16
+    inter_min = 0.13
     xspan = n * unit_w + 2.0 * side + (n - 1) * inter_min
     yspan = xspan * ax_h / ax_w
     ax.set_xlim(0, xspan)
@@ -1565,45 +1726,55 @@ def _draw_cover_panel(
 
     y0 = sub_space
     max_h = (yspan - header_h) - y0
+    # Prefer a tall portrait card so multi-line titles can be set large.
+    card_h = min(1.62, max(1.15, max_h))
     if card_h > max_h:
-        card_h = max(0.85, max_h)
+        card_h = max(1.05, max_h)
 
     remaining = xspan - n * unit_w
     inter = (remaining - 2.0 * side) / (n - 1) if n > 1 else 0.0
+    if inter + 1e-9 < inter_min:
+        raise RuntimeError(f"Cover-row gutter too tight: inter={inter:.3f} < {inter_min:.3f}")
 
     ax.text(
         0.0,
-        yspan - 0.02,
+        yspan - 0.015,
         rf"$\mathbf{{{letter}}}$  " + title,
         ha="left",
         va="top",
-        fontsize=9.6,
+        fontsize=13.0,
         fontproperties=fonts["sans_b"],
         color="#1a1a1a",
         zorder=7,
         clip_on=False,
     )
 
-    font_scale = card_w / 0.74
     for i, spec in enumerate(specs):
-        spec = {**spec, "font_scale": font_scale}
         x0 = side + i * (unit_w + inter)
         _draw_cover(ax, x0, y0, card_w, card_h, spec, english, fonts)
         cx = x0 + card_w + seal_gap + seal_r
         cy = y0 + card_h / 2.0
         _draw_seal(ax, cx, cy, seal_r, spec["value"], english, fonts)
         sub = spec["sub_en"] if english else spec["sub_zh"]
+        sub_fp = fonts["sans_b"] if sub_bold else fonts["sans"]
+        sub_fs = 11.2 if sub_bold else 10.8
+        # Keep community labels on the canvas: half-width cannot pass
+        # x=0 or x=xspan, nor collide with a neighbouring seal.
+        sub_cx = x0 + card_w / 2.0
+        ptd = _pt_to_data(ax)
+        max_half = min(sub_cx - 0.03, xspan - 0.03 - sub_cx)
+        sub_fs = _fit_fontsize(ax, sub.split("\n"), sub_fp, sub_fs, (2.0 * max_half) / ptd if ptd else 0.0, min_fs=8.0)
         ax.text(
-            x0 + card_w / 2.0,
-            y0 - 0.055,
+            sub_cx,
+            y0 - 0.065,
             sub,
             ha="center",
             va="top",
-            fontsize=7.4 if sub_bold else 6.9,
-            fontproperties=fonts["sans_b"] if sub_bold else fonts["sans"],
+            fontsize=sub_fs,
+            fontproperties=sub_fp,
             color="#1a1a1a",
             zorder=6,
-            linespacing=1.15,
+            linespacing=1.18,
             clip_on=False,
         )
 
@@ -1855,10 +2026,12 @@ def plot_journal_anchors(out_path: Path, english: bool = True) -> None:
         t_b = "最接近各共同体均值、且样本内不止一篇的期刊"
         t_c = "剔除 PDS 后的精确共同体中位数期刊"
 
-    fig = plt.figure(figsize=(7.4, 7.55), dpi=600)
+    # Fixed canvas (no tight crop) so the PNG is a true 600 dpi raster of the
+    # stated figure size, and typography can be targeted to a 15.8 cm page width.
+    fig = plt.figure(figsize=(7.0, 7.95), dpi=600)
     fig.patch.set_facecolor("white")
-    left, width = 0.035, 0.93
-    bottom0, top_margin, gap = 0.016, 0.012, 0.024
+    left, width = 0.028, 0.944
+    bottom0, top_margin, gap = 0.018, 0.014, 0.026
     total_h = 1.0 - bottom0 - top_margin - 2.0 * gap
     row_h = total_h / 3.0
     ax_c = fig.add_axes([left, bottom0, width, row_h])
@@ -1869,9 +2042,14 @@ def plot_journal_anchors(out_path: Path, english: bool = True) -> None:
     _draw_cover_panel(ax_b, fig, english, MEAN_COVER_SPECS, "b", t_b, sub_bold=True)
     _draw_cover_panel(ax_c, fig, english, EXCL_PDS_COVER_SPECS, "c", t_c, sub_bold=True)
 
-    fig.savefig(out_path, dpi=600, facecolor="white")
-    fig.savefig(out_path.with_suffix(".pdf"), facecolor="white", metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(out_path.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
+    # rcParams sets savefig.bbox="tight"; passing bbox_inches=None would
+    # inherit that and crop the canvas. Force a full-figure 600 dpi raster.
+    with plt.rc_context({"savefig.bbox": None, "savefig.pad_inches": 0.0}):
+        fig.savefig(out_path, dpi=600, facecolor="white")
+        fig.savefig(out_path.with_suffix(".pdf"), facecolor="white",
+                    metadata={"CreationDate": None, "ModDate": None})
+        fig.savefig(out_path.with_suffix(".svg"), facecolor="white",
+                    metadata={"Date": None})
     plt.close(fig)
     print(f"Wrote chart: {out_path}", flush=True)
 
