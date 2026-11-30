@@ -53,7 +53,7 @@ from matplotlib import font_manager
 from scipy.stats import mannwhitneyu
 
 import analyze_overlap as ao
-from journal_style import FIELD_COLORS, OKABE, panel_label, setup_style, thin_spines
+from journal_style import FIELD_COLORS, OKABE, community_label_map, panel_label, setup_style, thin_spines
 
 ROOT = ao.ROOT
 OUT = ao.OUT
@@ -1401,8 +1401,8 @@ COVER_SPECS = [
         "lines_zh": ("聚合物降解", "与稳定性"),
         "kicker_en": "PDS",
         "kicker_zh": "PDS",
-        "sub_en": "Aging, 49.75th–84th\n(midpoint 66.9th)",
-        "sub_zh": "老化，第 49.75–84\n百分位（中点 66.9）",
+        "sub_en": "Polymer aging\n49.75th–84th\n(midpoint 66.9th)",
+        "sub_zh": "聚合物老化\n第 49.75–84 百分位\n（中点 66.9）",
         "bg": "#2A4556",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1416,7 +1416,7 @@ COVER_SPECS = [
         "lines_zh": ("绿色化学",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Chemical recycling,\n66.9th percentile",
+        "sub_en": "Chemical recycling\n66.9th percentile",
         "sub_zh": "化学回收\n第 66.9 百分位",
         "bg": "#1E3F34",
         "fg": "#F4F1EA",
@@ -1431,8 +1431,8 @@ COVER_SPECS = [
         "lines_zh": ("先进功能材料",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Battery,\n66.9th percentile",
-        "sub_zh": "电池\n第 66.9 百分位",
+        "sub_en": "Battery aging\n66.9th percentile",
+        "sub_zh": "电池老化\n第 66.9 百分位",
         "bg": "#0E0E12",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1455,8 +1455,8 @@ MEAN_COVER_SPECS = [
         "lines_zh": ("分析与应用", "热解学报"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Aging (mean 7.7)",
-        "sub_zh": "老化（均值 7.7）",
+        "sub_en": "Polymer aging\n(mean 7.7)",
+        "sub_zh": "聚合物老化\n（均值 7.7）",
         "bg": "#3A2418",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1485,8 +1485,8 @@ MEAN_COVER_SPECS = [
         "lines_zh": ("能源化学",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Battery (mean 15.7)",
-        "sub_zh": "电池（均值 15.7）",
+        "sub_en": "Battery aging\n(mean 15.7)",
+        "sub_zh": "电池老化\n（均值 15.7）",
         "bg": "#1A2433",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1505,8 +1505,8 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("欧洲聚合物", "杂志"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Aging\n(excl. PDS, 6.9)",
-        "sub_zh": "老化（除 PDS\n中位数 6.9）",
+        "sub_en": "Polymer aging\n(excl. PDS, 6.9)",
+        "sub_zh": "聚合物老化\n（除 PDS，\n中位数 6.9）",
         "bg": "#1F3A3A",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1520,8 +1520,8 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("美国科学院院报",),
         "kicker_en": "PROCEEDINGS OF THE\nNATIONAL ACADEMY\nOF SCIENCES",
         "kicker_zh": "PNAS",
-        "sub_en": "Chemical recycling\n(excl. PDS, 10.6)",
-        "sub_zh": "化学回收（除 PDS\n中位数 10.6）",
+        "sub_en": "Chemical recycling\n(excl. PDS,\n10.6)",
+        "sub_zh": "化学回收\n（除 PDS，\n中位数 10.6）",
         "bg": "#0C1C33",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1535,8 +1535,8 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("应用化学", "国际版"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Battery\n(median 16.6)",
-        "sub_zh": "电池（中位数 16.6）",
+        "sub_en": "Battery aging\n(median 16.6)",
+        "sub_zh": "电池老化\n（中位数 16.6）",
         "bg": "#1A1010",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1868,7 +1868,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         legend_median, legend_mean = "Median", "Mean"
         ylab_a = "OpenAlex 2-year mean citedness"
         ylab_b = "% of papers"
-        field_labs = {"aging": "Aging", "catalytic": "Chemical", "battery": "Battery"}
+        field_labs = community_label_map(True)
         all_lab, excl_lab = "all", "excl."
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "all papers", "excl. PDS"
@@ -1880,7 +1880,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         legend_median, legend_mean = "中位数", "均值"
         ylab_a = "OpenAlex 两年篇均被引"
         ylab_b = "论文占比 %"
-        field_labs = {k: QUERIES[k]["short_zh"] for k in FIELD_ORDER}
+        field_labs = community_label_map(False)
         all_lab, excl_lab = "全部", "除 PDS"
         tier_labs = ["<5", "5–10", "10–15", "≥15"]
         legend_all, legend_excl = "全部论文", "除 PDS"
@@ -1894,7 +1894,7 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     # Panel a is a broken y-axis (ax_bot + ax_top); panel b is one full-height
     # axis. Both panels share the same figure y0 and the same top (y0 + h) so
     # the x-axis baselines and the title baseline can be locked together.
-    y0, h = 0.145, 0.72
+    y0, h = 0.175, 0.69
     gap = 0.018
     h_top = 0.145
     h_bot = h - h_top - gap
@@ -1963,9 +1963,9 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         pos = ax.get_position()
         return pos.x0 + (xdata - x0) / (x1 - x0) * pos.width
 
-    # Same figure-y for group names under both panels (below the tick labels).
-    group_label_y = y0 - 0.050
-    group_kw = dict(ha="center", va="top", fontsize=8.6, color="#1a1a1a")
+    # Same figure-y for two-line group names under both panels (below tick labels).
+    group_label_y = y0 - 0.055
+    group_kw = dict(ha="center", va="top", fontsize=8.0, color="#1a1a1a", linespacing=0.95)
     for field, xmid in GROUP_MID.items():
         fig.text(_fig_x(ax_bot, xmid), group_label_y, field_labs[field], **group_kw)
     fig.text(0.018, y0 + h / 2.0, ylab_a, va="center", rotation="vertical", fontsize=9)
@@ -2103,11 +2103,11 @@ def plot_journal_anchors(out_path: Path, english: bool = True) -> None:
     """Fig. 5: three-row stylized journal-cover showcase at evaluative anchors."""
     setup_style()
     if english:
-        t_a = "Same within-field percentile (66.875th, mid-rank of PDS in aging)"
+        t_a = "Same within-field percentile (66.875th, mid-rank of PDS in polymer aging)"
         t_b = "Closest multi-paper journal to each community mean"
         t_c = "Exact community medians excluding PDS"
     else:
-        t_a = "与老化样本中 PDS 相同百分位的期刊（第 66.875 百分位）"
+        t_a = "与聚合物老化样本中 PDS 相同百分位的期刊（第 66.875 百分位）"
         t_b = "最接近各共同体均值、且样本内不止一篇的期刊"
         t_c = "剔除 PDS 后的精确共同体中位数期刊"
 
