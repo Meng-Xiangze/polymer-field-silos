@@ -136,19 +136,19 @@ BOUNDARY_MANUAL = {
 # ---------------------------------------------------------------------------
 CASES = [
     {"case": 1, "polymer": "Polystyrene (PS)",
-     "pathway": "Radical photo-oxidation: tertiary C–H abstraction, hydroperoxidation and chain scission to oxygenated (carbonyl/carboxyl) fragments",
+     "pathway": "Shared steps: radical oxidation and oxidative chain scission to oxygenated (carbonyl/carboxyl) fragments; initiation differs (UV weathering vs. acid-catalysed singlet-oxygen generation under visible light)",
      "works": ["W3161872094", "W4220739075"]},
     {"case": 2, "polymer": "Polystyrene (PS)",
-     "pathway": "FeCl3/light-driven aerobic oxidation via H-atom abstraction to benzoic acid (same catalyst and product)",
+     "pathway": "FeCl3/light-driven aerobic oxidation to benzoic acid; both papers frame the work as chemical upcycling (title-terminology and classification-boundary case)",
      "works": ["W4388015698", "W4220720197"]},
     {"case": 3, "polymer": "Epoxy–amine networks (DGEBA-type)",
-     "pathway": "Oxidative attack at amine cross-links (C–N cleavage) and ether units of the cured network",
+     "pathway": "Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links; full pathways differ (early thermal oxidation vs. catalytic oxidative recycling)",
      "works": ["W3012250639", "W4395076755"]},
     {"case": 4, "polymer": "Poly(ethylene terephthalate) (PET)",
-     "pathway": "Ester-bond hydrolysis of PET (chain scission to terephthalic acid/ethylene glycol end groups)",
+     "pathway": "Shared step: ester-bond hydrolysis of PET; conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis)",
      "works": ["W4380147706", "W3044251805"]},
     {"case": 5, "polymer": "Poly(ethylene oxide)/poly(ethylene glycol)",
-     "pathway": "Oxidative degradation of the –CH2–CH2–O– backbone (thermal/aerobic vs. anodic oxidation)",
+     "pathway": "Related polyether oxidation chemistry: bulk H2O2 oxidation of PEG vs. interfacial oxidation products (XPS) in a study of Li-dendrite-driven cell failure",
      "works": ["W3092190428", "W4315436864"]},
 ]
 

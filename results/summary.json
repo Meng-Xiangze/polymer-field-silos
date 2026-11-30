@@ -4140,7 +4140,7 @@
       {
         "case": 1,
         "polymer": "Polystyrene (PS)",
-        "shared_pathway": "Radical photo-oxidation: tertiary C–H abstraction, hydroperoxidation and chain scission to oxygenated (carbonyl/carboxyl) fragments",
+        "shared_pathway": "Shared steps: radical oxidation and oxidative chain scission to oxygenated (carbonyl/carboxyl) fragments; initiation differs (UV weathering vs. acid-catalysed singlet-oxygen generation under visible light)",
         "openalex_id": "W3161872094",
         "community": "aging",
         "first_author": "Nora Meides",
@@ -4163,7 +4163,7 @@
       {
         "case": 1,
         "polymer": "Polystyrene (PS)",
-        "shared_pathway": "Radical photo-oxidation: tertiary C–H abstraction, hydroperoxidation and chain scission to oxygenated (carbonyl/carboxyl) fragments",
+        "shared_pathway": "Shared steps: radical oxidation and oxidative chain scission to oxygenated (carbonyl/carboxyl) fragments; initiation differs (UV weathering vs. acid-catalysed singlet-oxygen generation under visible light)",
         "openalex_id": "W4220739075",
         "community": "catalytic",
         "first_author": "Zhiliang Huang",
@@ -4186,7 +4186,7 @@
       {
         "case": 2,
         "polymer": "Polystyrene (PS)",
-        "shared_pathway": "FeCl3/light-driven aerobic oxidation via H-atom abstraction to benzoic acid (same catalyst and product)",
+        "shared_pathway": "FeCl3/light-driven aerobic oxidation to benzoic acid; both papers frame the work as chemical upcycling (title-terminology and classification-boundary case)",
         "openalex_id": "W4388015698",
         "community": "aging",
         "first_author": "Guoxiang Zhang",
@@ -4209,7 +4209,7 @@
       {
         "case": 2,
         "polymer": "Polystyrene (PS)",
-        "shared_pathway": "FeCl3/light-driven aerobic oxidation via H-atom abstraction to benzoic acid (same catalyst and product)",
+        "shared_pathway": "FeCl3/light-driven aerobic oxidation to benzoic acid; both papers frame the work as chemical upcycling (title-terminology and classification-boundary case)",
         "openalex_id": "W4220720197",
         "community": "catalytic",
         "first_author": "Sewon Oh",
@@ -4232,7 +4232,7 @@
       {
         "case": 3,
         "polymer": "Epoxy–amine networks (DGEBA-type)",
-        "shared_pathway": "Oxidative attack at amine cross-links (C–N cleavage) and ether units of the cured network",
+        "shared_pathway": "Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links; full pathways differ (early thermal oxidation vs. catalytic oxidative recycling)",
         "openalex_id": "W3012250639",
         "community": "aging",
         "first_author": "Suzanne Morsch",
@@ -4255,7 +4255,7 @@
       {
         "case": 3,
         "polymer": "Epoxy–amine networks (DGEBA-type)",
-        "shared_pathway": "Oxidative attack at amine cross-links (C–N cleavage) and ether units of the cured network",
+        "shared_pathway": "Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links; full pathways differ (early thermal oxidation vs. catalytic oxidative recycling)",
         "openalex_id": "W4395076755",
         "community": "catalytic",
         "first_author": "Lulu Liu",
@@ -4278,7 +4278,7 @@
       {
         "case": 4,
         "polymer": "Poly(ethylene terephthalate) (PET)",
-        "shared_pathway": "Ester-bond hydrolysis of PET (chain scission to terephthalic acid/ethylene glycol end groups)",
+        "shared_pathway": "Shared step: ester-bond hydrolysis of PET; conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis)",
         "openalex_id": "W4380147706",
         "community": "aging",
         "first_author": "Maël Arhant",
@@ -4301,7 +4301,7 @@
       {
         "case": 4,
         "polymer": "Poly(ethylene terephthalate) (PET)",
-        "shared_pathway": "Ester-bond hydrolysis of PET (chain scission to terephthalic acid/ethylene glycol end groups)",
+        "shared_pathway": "Shared step: ester-bond hydrolysis of PET; conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis)",
         "openalex_id": "W3044251805",
         "community": "catalytic",
         "first_author": "Sibel Üǧdüler",
@@ -4324,7 +4324,7 @@
       {
         "case": 5,
         "polymer": "Poly(ethylene oxide)/poly(ethylene glycol)",
-        "shared_pathway": "Oxidative degradation of the –CH2–CH2–O– backbone (thermal/aerobic vs. anodic oxidation)",
+        "shared_pathway": "Related polyether oxidation chemistry: bulk H2O2 oxidation of PEG vs. interfacial oxidation products (XPS) in a study of Li-dendrite-driven cell failure",
         "openalex_id": "W3092190428",
         "community": "aging",
         "first_author": "Molly E. Payne",
@@ -4347,7 +4347,7 @@
       {
         "case": 5,
         "polymer": "Poly(ethylene oxide)/poly(ethylene glycol)",
-        "shared_pathway": "Oxidative degradation of the –CH2–CH2–O– backbone (thermal/aerobic vs. anodic oxidation)",
+        "shared_pathway": "Related polyether oxidation chemistry: bulk H2O2 oxidation of PEG vs. interfacial oxidation products (XPS) in a study of Li-dendrite-driven cell failure",
         "openalex_id": "W4315436864",
         "community": "battery",
         "first_author": "Yuriy Yusim",
