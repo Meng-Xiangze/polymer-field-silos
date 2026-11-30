@@ -837,17 +837,108 @@ def _assert_texts_inside_circle(ax, cx, cy, r_data, artists, pad_frac: float = 0
                 )
 
 
-def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
-    """Starburst seal whose lettering stays inside the inner circle with a margin.
+def _seal_stack_offsets(h1, h2, hs, f_lab, f_score):
+    """Tight, vertically centred offsets (pt) for the 2-line label + numeral.
 
-    The cream disc is a generous fraction of the star radius. Font sizes for
-    "2-YR CITEDNESS" (or the Chinese equivalent) and the numeric score are
-    fitted to that disc: every glyph stays inside the dark inner ring.
+    Returns y-offsets of the three line centres relative to the disc centre,
+    and the typographic gaps used. The stack is packed tightly so the two
+    label lines read as one heading and the numeral sits just beneath,
+    with no empty band in the middle of the disc.
+    """
+    # Gaps are modest fractions of the type size. Window-extent heights
+    # already include some internal leading, so keep these small.
+    gap_lab = 0.02 * f_lab
+    gap_num = 0.10 * f_score
+    total = h1 + gap_lab + h2 + gap_num + hs
+    y_top = 0.5 * total
+    y1 = y_top - 0.5 * h1
+    y2 = y1 - 0.5 * h1 - gap_lab - 0.5 * h2
+    ys = y2 - 0.5 * h2 - gap_num - 0.5 * hs
+    return y1, y2, ys, gap_lab, gap_num
+
+
+def _seal_corners_fit(items, r_ok: float) -> bool:
+    for w, h, y_off in items:
+        for dx, dy in (
+            (-0.5 * w, -0.5 * h),
+            (-0.5 * w, 0.5 * h),
+            (0.5 * w, -0.5 * h),
+            (0.5 * w, 0.5 * h),
+        ):
+            if (dx ** 2 + (y_off + dy) ** 2) ** 0.5 > r_ok:
+                return False
+    return True
+
+
+# Uniform seal typography, keyed by language and the disc radius in points
+# (all nine seals on a figure share one key, so none shrink independently).
+_SEAL_TYPE_CACHE: dict[tuple, tuple[float, float]] = {}
+
+
+def _uniform_seal_fonts(ax, disc_r, english: bool, fonts: dict) -> tuple[float, float]:
+    """One label size and one numeral size, fitted to the widest score '18.5'."""
+    inner_r_pt = _data_len_to_pt(ax, disc_r)
+    key = (english, round(inner_r_pt, 4))
+    if key in _SEAL_TYPE_CACHE:
+        return _SEAL_TYPE_CACHE[key]
+
+    if english:
+        line1, line2 = "2-YR", "CITEDNESS"
+        fp1 = fonts["mark_cond"]
+        fp2 = fonts["mark_cond"]
+    else:
+        line1, line2 = "两年", "篇均被引"
+        fp1 = fonts["sans_b"]
+        fp2 = fonts["sans_b"]
+    fp_s = fonts["serif_b"]
+    widest = "18.5"
+
+    # 10% horizontal padding on each side of the inner disc for '18.5'.
+    pad_h = 0.10
+    target_w_pt = (2.0 * inner_r_pt) * (1.0 - 2.0 * pad_h)
+    # Corner check uses an 8% radial safety margin inside the cream disc.
+    r_ok = inner_r_pt * (1.0 - 0.08)
+
+    w_ref, _ = _text_wh_pt(ax, widest, 10.0, fp_s)
+    f_score = 10.0 * (target_w_pt / w_ref) if w_ref else 10.0
+
+    # Label size: 'CITEDNESS' / '篇均被引' slightly narrower than the numeral
+    # so the heading sits cleanly above the score at one locked size.
+    label_target = target_w_pt * 0.92
+    w_lab, _ = _text_wh_pt(ax, line2, 10.0, fp2)
+    f_lab = 10.0 * (label_target / w_lab) if w_lab else 8.0
+
+    def metrics(fl, fs):
+        w1, h1 = _text_wh_pt(ax, line1, fl, fp1)
+        w2, h2 = _text_wh_pt(ax, line2, fl, fp2)
+        ws, hs = _text_wh_pt(ax, widest, fs, fp_s)
+        y1, y2, ys, _, _ = _seal_stack_offsets(h1, h2, hs, fl, fs)
+        items = ((w1, h1, y1), (w2, h2, y2), (ws, hs, ys))
+        return items
+
+    for _ in range(80):
+        if _seal_corners_fit(metrics(f_lab, f_score), r_ok):
+            break
+        f_lab *= 0.97
+        f_score *= 0.97
+    else:
+        raise RuntimeError("Could not fit uniform seal typography inside the inner circle")
+
+    _SEAL_TYPE_CACHE[key] = (f_lab, f_score)
+    return f_lab, f_score
+
+
+def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
+    """Starburst seal with typography locked across every journal in the figure.
+
+    All nine seals share one font size for the 2-YR CITEDNESS heading (or the
+    Chinese equivalent) and one font size for the numeral, fitted so the
+    widest four-character value 18.5 sits inside the inner disc with 10%
+    horizontal padding. The two-line heading and the numeral are centred
+    as a tight stack around the disc centre; sizes never shrink per seal.
     """
     outer = _star_path(cx, cy, r, r * 0.72, n=16)
     inner = _star_path(cx, cy, r * 0.93, r * 0.70, n=16)
-    # Larger cream disc relative to the star so the three text lines can
-    # be set in comfortable type while remaining inside the dark ring.
     ring_r = r * 0.78
     disc_r = r * 0.74
     ax.add_patch(PathPatch(outer, facecolor="#5C3B12", edgecolor="#2A1A08", lw=0.7, zorder=8, joinstyle="miter", clip_on=False))
@@ -867,69 +958,31 @@ def _draw_seal(ax, cx, cy, r, value: float, english: bool, fonts: dict) -> None:
     fp_s = fonts["serif_b"]
     score = f"{round(float(value), 1):.1f}"
 
-    # Safe typographic radius used for layout. The final geometric check
-    # still requires every bounding-box corner to stay inside the cream
-    # disc with an 8% radius margin, so the fit loop uses that same circle.
+    f_lab, f_score = _uniform_seal_fonts(ax, disc_r, english, fonts)
+
     inner_r_pt = _data_len_to_pt(ax, disc_r)
-    pad_frac = 0.08
-    safe_r_pt = inner_r_pt * (1.0 - pad_frac)
     pt_to_data = disc_r / inner_r_pt if inner_r_pt else 0.0
 
-    def metrics(a, b, c):
-        w1, h1 = _text_wh_pt(ax, line1, a, fp1)
-        w2, h2 = _text_wh_pt(ax, line2, b, fp2)
-        ws, hs = _text_wh_pt(ax, score, c, fp_s)
-        return w1, h1, w2, h2, ws, hs
-
-    def stack(w1, h1, w2, h2, ws, hs, a, b, c):
-        gap_lab_pt = max(0.8, 0.10 * b)
-        gap_score_pt = max(1.4, 0.12 * c)
-        pad_pt = max(1.2, safe_r_pt * 0.08)
-        y_top = safe_r_pt
-        y_bot = -safe_r_pt
-        y1_off = y_top - (pad_pt + 0.5 * h1)
-        y2_off = y1_off - (0.5 * h1 + gap_lab_pt + 0.5 * h2)
-        ys_off = y_bot + (pad_pt + 0.5 * hs)
-        items = ((w1, h1, y1_off), (w2, h2, y2_off), (ws, hs, ys_off))
-        return pad_pt, gap_lab_pt, gap_score_pt, y1_off, y2_off, ys_off, items
-
-    def fits(items) -> bool:
-        # Every bbox corner must lie inside the padded disc, in points.
-        r_ok = safe_r_pt
-        for w, h, y_off in items:
-            for dx, dy in ((-0.5 * w, -0.5 * h), (-0.5 * w, 0.5 * h), (0.5 * w, -0.5 * h), (0.5 * w, 0.5 * h)):
-                if (dx ** 2 + (y_off + dy) ** 2) ** 0.5 > r_ok:
-                    return False
-        return True
-
-    # First-guess sizes scale with the disc, then shrink to fit the circle.
-    f1, f2, fs = safe_r_pt * 0.32, safe_r_pt * 0.28, safe_r_pt * 0.62
-    for _ in range(60):
-        w1, h1, w2, h2, ws, hs = metrics(f1, f2, fs)
-        pad_pt, gap_lab_pt, gap_score_pt, y1_off, y2_off, ys_off, items = stack(
-            w1, h1, w2, h2, ws, hs, f1, f2, fs
-        )
-        if fits(items):
-            break
-        f1 *= 0.95
-        f2 *= 0.95
-        fs *= 0.95
-    else:
-        raise RuntimeError(f"Could not fit seal text for value {score} inside the inner circle")
+    w1, h1 = _text_wh_pt(ax, line1, f_lab, fp1)
+    w2, h2 = _text_wh_pt(ax, line2, f_lab, fp2)
+    # Place every numeral on the same baseline as the reference '18.5'
+    # so 3- and 4-character scores line up across the row.
+    _, hs_ref = _text_wh_pt(ax, "18.5", f_score, fp_s)
+    ws, hs = _text_wh_pt(ax, score, f_score, fp_s)
+    y1_off, y2_off, ys_off, _, _ = _seal_stack_offsets(h1, h2, hs_ref, f_lab, f_score)
 
     y1 = cy + y1_off * pt_to_data
     y2 = cy + y2_off * pt_to_data
     ys = cy + ys_off * pt_to_data
 
-    t1 = ax.text(cx, y1, line1, ha="center", va="center", fontsize=f1,
+    t1 = ax.text(cx, y1, line1, ha="center", va="center", fontsize=f_lab,
                  fontproperties=fp1, color="#2A1A08", zorder=11, clip_on=False)
-    t2 = ax.text(cx, y2, line2, ha="center", va="center", fontsize=f2,
+    t2 = ax.text(cx, y2, line2, ha="center", va="center", fontsize=f_lab,
                  fontproperties=fp2, color="#2A1A08", zorder=11, clip_on=False)
-    t3 = ax.text(cx, ys, score, ha="center", va="center", fontsize=fs,
+    t3 = ax.text(cx, ys, score, ha="center", va="center", fontsize=f_score,
                  fontproperties=fp_s, color="#1A1206", zorder=11, clip_on=False)
-    # Strict geometric check: every bounding-box corner stays inside the
-    # cream disc, with an 8% radius margin from the dark inner ring.
     _assert_texts_inside_circle(ax, cx, cy, disc_r, [t1, t2, t3], pad_frac=0.08)
+
 
 
 def _xform_path(coords, cx, cy, s) -> MplPath:
@@ -1023,9 +1076,9 @@ def _draw_elsevier_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     the disc, so the two never overlap. The assembled mark is fitted to
     *max_width* when given.
     """
-    r = scale * 0.50
-    gap = scale * 0.28
-    fs = _mark_fs(scale, 9.6)
+    r = scale * 0.42
+    gap = scale * 0.24
+    fs = _mark_fs(scale, 7.6)
     ptd = _pt_to_data(ax)
     if max_width is not None and ptd:
         fs = _fit_fontsize(ax, "ELSEVIER", fonts["mark"], fs, (max_width - 2.0 * r - gap) / ptd, min_fs=6.0)
@@ -1084,8 +1137,8 @@ def _draw_rsc_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     gap = scale * 0.22
     crest_half = s * 1.08 * 0.46
     ptd = _pt_to_data(ax)
-    fs_rsc = _mark_fs(scale, 9.0)
-    fs_sub = _mark_fs(scale, 5.6)
+    fs_rsc = _mark_fs(scale, 8.2)
+    fs_sub = _mark_fs(scale, 7.3)
     sub_lines = ("ROYAL SOCIETY", "OF CHEMISTRY")
     if max_width is not None and ptd:
         text_budget_pt = (max_width - 2.0 * crest_half - gap) / ptd
@@ -1262,7 +1315,7 @@ def _draw_nas_mark(ax, cx, cy, scale, fg, fonts, max_width=None) -> None:
     gap = scale * 0.22
     ptd = _pt_to_data(ax)
     fs_nas = _mark_fs(scale, 7.6)
-    fs_name = _mark_fs(scale, 6.2)
+    fs_name = _mark_fs(scale, 7.3)
     name_lines = ("NATIONAL ACADEMY", "OF SCIENCES")
     if max_width is not None and ptd:
         fs_name = _fit_fontsize(ax, name_lines, fonts["mark"], fs_name, (max_width - 2.0 * r - gap) / ptd, min_fs=4.8)
@@ -1345,8 +1398,8 @@ COVER_SPECS = [
         "lines_zh": ("聚合物降解", "与稳定性"),
         "kicker_en": "PDS",
         "kicker_zh": "PDS",
-        "sub_en": "Aging, 49.75th–84th\npercentile (midpoint 66.9th)",
-        "sub_zh": "老化，第 49.75–84 百分位\n（中点第 66.9 百分位）",
+        "sub_en": "Aging, 49.75th–84th\n(midpoint 66.9th)",
+        "sub_zh": "老化，第 49.75–84\n百分位（中点 66.9）",
         "bg": "#2A4556",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1361,7 +1414,7 @@ COVER_SPECS = [
         "kicker_en": "",
         "kicker_zh": "",
         "sub_en": "Chemical recycling,\n66.9th percentile",
-        "sub_zh": "化学回收，第 66.9 百分位",
+        "sub_zh": "化学回收\n第 66.9 百分位",
         "bg": "#1E3F34",
         "fg": "#F4F1EA",
         "accent": "#D9C48B",
@@ -1376,7 +1429,7 @@ COVER_SPECS = [
         "kicker_en": "",
         "kicker_zh": "",
         "sub_en": "Battery,\n66.9th percentile",
-        "sub_zh": "电池，第 66.9 百分位",
+        "sub_zh": "电池\n第 66.9 百分位",
         "bg": "#0E0E12",
         "fg": "#F4F1EA",
         "accent": "#E0C983",
@@ -1414,8 +1467,8 @@ MEAN_COVER_SPECS = [
         "lines_zh": ("绿色化学",),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Chemical (mean 11.1)",
-        "sub_zh": "化学回收（均值 11.1）",
+        "sub_en": "Chemical recycling\n(mean 11.1)",
+        "sub_zh": "化学回收\n（均值 11.1）",
         "bg": "#1E3F34",
         "fg": "#F4F1EA",
         "accent": "#D9C48B",
@@ -1449,7 +1502,7 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("欧洲聚合物", "杂志"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Aging (excl. PDS\nmedian 6.9)",
+        "sub_en": "Aging\n(excl. PDS, 6.9)",
         "sub_zh": "老化（除 PDS\n中位数 6.9）",
         "bg": "#1F3A3A",
         "fg": "#F4F1EA",
@@ -1464,7 +1517,7 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("美国科学院院报",),
         "kicker_en": "PROCEEDINGS OF THE\nNATIONAL ACADEMY\nOF SCIENCES",
         "kicker_zh": "PNAS",
-        "sub_en": "Chemical (excl. PDS\nmedian 10.6)",
+        "sub_en": "Chemical recycling\n(excl. PDS, 10.6)",
         "sub_zh": "化学回收（除 PDS\n中位数 10.6）",
         "bg": "#0C1C33",
         "fg": "#F4F1EA",
@@ -1479,7 +1532,7 @@ EXCL_PDS_COVER_SPECS = [
         "lines_zh": ("应用化学", "国际版"),
         "kicker_en": "",
         "kicker_zh": "",
-        "sub_en": "Battery (median 16.6)",
+        "sub_en": "Battery\n(median 16.6)",
         "sub_zh": "电池（中位数 16.6）",
         "bg": "#1A1010",
         "fg": "#F4F1EA",
@@ -1503,7 +1556,7 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
             zorder=2,
         )
     )
-    inset = 0.032
+    inset = 0.026
     ax.add_patch(
         FancyBboxPatch(
             (x0 + inset, y0 + inset),
@@ -1525,12 +1578,13 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     # Convert typographic points to data units so title leading stays
     # proportional when the card is enlarged.
     pt_to_data = _pt_to_data(ax)
-    # Keep all lettering inside the gold frame with a modest inner gutter.
-    inner_w = w - 2.0 * inset - 0.055 * w
+    # Generous gutter between the gold frame and every line of type, so
+    # titles never kiss the inner border. Publisher marks are scaled to
+    # stay clearly subordinate to the journal title.
+    inner_gutter = 0.048 * w
+    inner_w = (w - 2.0 * inset) - 2.0 * inner_gutter
     max_w_pt = inner_w / pt_to_data if pt_to_data else 0.0
-    # Mark scale is a fraction of card width, large enough for wordmarks
-    # to read at ~16 cm figure width, then fitted to the inner frame.
-    mark_scale = 0.155 * (w / 1.00)
+    mark_scale = 0.138 * (w / 1.00)
     _draw_publisher_mark(
         ax, spec["publisher"], mark_cx, mark_cy,
         scale=mark_scale, fg=fg, fonts=fonts, max_width=inner_w,
@@ -1546,7 +1600,7 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     elif n_lines == 1:
         title_size = 15.0 if english else 13.5
     elif n_lines >= 4:
-        title_size = 13.2 if english else 12.6
+        title_size = 14.0 if english else 13.2
     else:
         title_size = 14.6 if english else 13.8
 
@@ -1578,7 +1632,7 @@ def _draw_cover(ax, x0, y0, w, h, spec, english: bool, fonts: dict) -> None:
     title_mid = 0.5 * (y_title_top + y_title_bot)
     # Shrink the title only if the stacked lines would collide with the
     # publisher mark or the kicker.
-    leading = 1.16
+    leading = 1.08 if n_lines >= 4 else 1.14
     for _ in range(24):
         block_h = title_size * leading * n_lines * pt_to_data
         if block_h <= max(0.01, y_title_top - y_title_bot):
@@ -1756,14 +1810,21 @@ def _draw_cover_panel(
         cy = y0 + card_h / 2.0
         _draw_seal(ax, cx, cy, seal_r, spec["value"], english, fonts)
         sub = spec["sub_en"] if english else spec["sub_zh"]
-        sub_fp = fonts["sans_b"] if sub_bold else fonts["sans"]
-        sub_fs = 11.2 if sub_bold else 10.8
-        # Keep community labels on the canvas: half-width cannot pass
-        # x=0 or x=xspan, nor collide with a neighbouring seal.
+        # One size and one weight for all nine captions across rows a–c.
+        # Long labels are wrapped in the cover specs, never shrunk per cell.
+        sub_fp = fonts["sans"]
+        sub_fs = 10.4
         sub_cx = x0 + card_w / 2.0
         ptd = _pt_to_data(ax)
-        max_half = min(sub_cx - 0.03, xspan - 0.03 - sub_cx)
-        sub_fs = _fit_fontsize(ax, sub.split("\n"), sub_fp, sub_fs, (2.0 * max_half) / ptd if ptd else 0.0, min_fs=8.0)
+        max_half = card_w / 2.0 + seal_gap - 0.008
+        max_w_pt = (2.0 * max_half) / ptd if ptd else 0.0
+        if max_w_pt:
+            widest = max(_text_wh_pt(ax, line, sub_fs, sub_fp)[0] for line in sub.split("\n") if line)
+            if widest > max_w_pt + 0.15:
+                raise RuntimeError(
+                    f"Caption {sub!r} overflows at uniform {sub_fs} pt "
+                    f"({widest:.1f} pt > {max_w_pt:.1f} pt)"
+                )
         ax.text(
             sub_cx,
             y0 - 0.065,
