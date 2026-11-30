@@ -1,0 +1,37 @@
+field,rank,journal,count,pct,is_pds
+aging,1,Polymer Degradation and Stability,137,34.2500,True
+aging,2,Polymers,22,5.5000,False
+aging,3,Materials,12,3.0000,False
+aging,4,Construction and Building Materials,9,2.2500,False
+aging,5,Polymer Testing,8,2.0000,False
+aging,6,Journal of Applied Polymer Science,8,2.0000,False
+aging,7,Polymer,8,2.0000,False
+aging,8,Environmental Science & Technology,5,1.2500,False
+aging,9,Progress in Organic Coatings,5,1.2500,False
+aging,10,ACS Sustainable Chemistry & Engineering,5,1.2500,False
+aging,11,Chemical Engineering Journal,5,1.2500,False
+aging,12,Journal of Polymer Research,5,1.2500,False
+catalytic,1,Polymer Degradation and Stability,85,27.5081,True
+catalytic,2,ACS Sustainable Chemistry & Engineering,19,6.1489,False
+catalytic,3,Green Chemistry,16,5.1780,False
+catalytic,4,Journal of the American Chemical Society,13,4.2071,False
+catalytic,5,Chemical Engineering Journal,13,4.2071,False
+catalytic,6,ChemSusChem,13,4.2071,False
+catalytic,7,Nature Communications,11,3.5599,False
+catalytic,8,Angewandte Chemie International Edition,6,1.9417,False
+catalytic,9,Science,5,1.6181,False
+catalytic,10,Nature,4,1.2945,False
+catalytic,11,Macromolecules,4,1.2945,False
+catalytic,12,Polymers,4,1.2945,False
+battery,1,Energy storage materials,24,9.0909,False
+battery,2,Advanced Functional Materials,23,8.7121,False
+battery,3,Advanced Materials,20,7.5758,False
+battery,4,Angewandte Chemie International Edition,19,7.1970,False
+battery,5,Advanced Energy Materials,18,6.8182,False
+battery,6,ACS Applied Materials & Interfaces,14,5.3030,False
+battery,7,Chemical Engineering Journal,12,4.5455,False
+battery,8,Nano Energy,10,3.7879,False
+battery,9,Small,9,3.4091,False
+battery,10,Nature Communications,7,2.6515,False
+battery,11,Journal of Energy Chemistry,7,2.6515,False
+battery,12,Journal of Power Sources,6,2.2727,False
