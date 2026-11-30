@@ -15,12 +15,12 @@ Traditional polymer aging & degradation, catalytic polymer degradation / chemica
 - **论文样本完全不相交**（400 / 309 / 264 篇），见 `overlap_summary.png` 图 c。
 - **PI（通讯作者，缺省则末位作者）两两重合仅约 1%**（6 / 4 / 3 人；三领域共同 PI = 0）。全部作者两两重合亦低于 2%；三领域共同作者经人工核对后仍为 **1 人**（四川大学王玉忠）。
 - **互引是有方向的**：催化 → 老化 9.7%，老化 → 催化 4.2%；电池几乎不引另外两领域（0.0% / 0.4%）。对角线是样本内自引覆盖率。
-- **方法向量**：老化–催化余弦 **0.78**（同一套 FTIR / 力学 / 显微 / TGA 工具箱），但电池以电化学为主（84%），与另外两领域的方法余弦降至 0.25–0.34。
-- **研究对象**：三领域共享 6 类要素（聚烯烃、交联、自由基/氧化、结晶/Tg/扩散等）；老化以氧化（73%）为主，催化以聚烯烃/聚酯 + 水解解聚（各约 44%）为主，电池以界面/SEI（60%）和 PEO/PEG（26%）为主。
+- **方法向量**（仅在重构摘要上做关键词匹配，不检索标题，以免与标题筛选的样本构建循环论证）：老化–催化余弦 **0.777**（同一套 FTIR / 力学 / 显微 / TGA 工具箱），但电池以电化学为主（83.7%），与另外两领域的方法余弦降至 0.248–0.342。
+- **研究对象**：三领域共享 6 类要素（聚烯烃、交联、自由基/氧化、结晶/Tg/扩散等）；老化以氧化/自由基（63.5%）为主，催化以聚烯烃（42.4%）/聚酯（40.1%）+ 水解解聚（40.7%）为主，电池以界面/SEI（59.8%）和 PEO/PEG（26.1%）为主。
 - **期刊**：老化与催化的期刊分布余弦在计入 *Polymer Degradation and Stability*（PDS）时高达 **0.91**，**剔除 PDS 后降至 0.28**。PDS 是老化样本的显式种子来源（见方法），必须单独报告。
 - **统一年份期刊影响**（OpenAlex `2yr_mean_citedness`：2025 年对 2023–2024 年论文的引用 / 这两年发文量；覆盖 972/973 = 99.9%）：老化、催化、电池的论文级中位数为 **8.71 / 8.71 / 16.64**；≥15 的论文占比为 **1.0% / 19.8% / 58.7%**。三组两两 Mann–Whitney U 均 *p* < 10⁻¹³。剔除 PDS 后，老化中位数降至 6.89，催化升至 10.61，电池不变。这不是 Clarivate JIF，也不是 Elsevier CiteScore。
 
-Papers in the three samples are **completely disjoint**. PI overlap is **~1%**. Method-profile cosine is **high for aging vs. catalytic (0.78)** and lower once batteries (electrochemistry-dominated) enter. Journal-distribution cosine between aging and catalytic is **0.91 including PDS, 0.28 excluding PDS**. On a unified 2025-window 2-year mean citedness, the share of papers in journals ≥15 is **1.0% (aging) vs 19.8% (catalytic) vs 58.7% (battery)**.
+Papers in the three samples are **completely disjoint**. PI overlap is **~1%**. Method-profile cosine (keyword matching on abstracts only) is **high for aging vs. catalytic (0.777)** and lower once batteries (electrochemistry-dominated) enter. Journal-distribution cosine between aging and catalytic is **0.91 including PDS, 0.28 excluding PDS**. On a unified 2025-window 2-year mean citedness, the share of papers in journals ≥15 is **1.0% (aging) vs 19.8% (catalytic) vs 58.7% (battery)**.
 
 ---
 
@@ -42,9 +42,9 @@ Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twi
 
 ![method_object_overlap](method_object_overlap_en.svg)
 
-**图 2.** 题名+摘要中的方法与研究对象出现率，及其与 PI/互引交叉的对比。(a) 成对方法余弦、对象余弦、PI 重合率（占较小集合）、互引率（双向平均）；(b) 实验/计算方法出现率（%）；(c) 聚合物家族与物化要素出现率（%）。分母为**有非空摘要**的论文（老化 170/400 = 42.5%，催化 172/309 = 55.7%，电池 184/264 = 69.7%）。条目在某领域“出现”的规则：该领域摘要子集中出现率 ≥ 5% 或篇数 ≥ 3。正则词典见 `results/taxonomies.json`。OpenAlex 的 topics/concepts/keywords 未包含在原始缓存中，故未使用。
+**图 2.** 摘要中的方法与研究对象出现率，及其与 PI/互引交叉的对比。(a) 成对方法余弦、对象余弦、PI 重合率（占较小集合）、互引率（双向平均）；(b) 实验/计算方法出现率（%）；(c) 聚合物家族与物化要素出现率（%）。关键词匹配**只针对重构摘要、不检索标题**（避免与标题筛选的样本构建循环论证）。分母为**有非空摘要**的论文（老化 170/400 = 42.5%，催化 172/309 = 55.7%，电池 184/264 = 69.7%）。条目在某领域“出现”的规则：该领域摘要子集中出现率 ≥ 5% 或篇数 ≥ 3。正则词典见 `results/taxonomies.json`。OpenAlex 的 topics/concepts/keywords 未包含在原始缓存中，故未使用。
 
-**Figure 2.** Method and research-object prevalence from title+abstract, contrasted with PI and citation overlap. (a) Pairwise method cosine, object cosine, PI overlap (% of the smaller set), and mean two-way citation rate; (b) experimental/computational method prevalence (%); (c) polymer-family and physicochemical-element prevalence (%). Denominator = papers with a non-empty reconstructed OpenAlex abstract (aging 170/400 = 42.5%, catalytic 172/309 = 55.7%, battery 184/264 = 69.7%). An item is “present” in a field if prevalence ≥ 5% or count ≥ 3 on that abstract-available subset. Regex dictionaries: `results/taxonomies.json`. OpenAlex topics/concepts/keywords were not stored in the original API pull and are not used.
+**Figure 2.** Method and research-object prevalence from abstracts only, contrasted with PI and citation overlap. (a) Pairwise method cosine, object cosine, PI overlap (% of the smaller set), and mean two-way citation rate; (b) experimental/computational method prevalence (%); (c) polymer-family and physicochemical-element prevalence (%). Keyword matching is performed on reconstructed abstracts only (titles are excluded to avoid circularity with title-based corpus selection). Denominator = papers with a non-empty reconstructed OpenAlex abstract (aging 170/400 = 42.5%, catalytic 172/309 = 55.7%, battery 184/264 = 69.7%). An item is “present” in a field if prevalence ≥ 5% or count ≥ 3 on that abstract-available subset. Regex dictionaries: `results/taxonomies.json`. OpenAlex topics/concepts/keywords were not stored in the original API pull and are not used.
 
 ### 图 3　期刊分布与重合 / Journal distribution and overlap
 
@@ -58,9 +58,9 @@ Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twi
 
 ![journal_impact](journal_impact_en.svg)
 
-**图 4.** 论文级期刊两年影响的分布与分层。(a) OpenAlex `2yr_mean_citedness`（**统一窗口**：2025 年引用 ÷ 该刊 2023–2024 年发文；每刊同一口径）的小提琴 + 箱线 + 抖动点；实心 = 全部论文，斜线空心 = 剔除 PDS。括号为两两 Mann–Whitney U（全部论文；\*\*\* *p* < 0.001）。小提琴只画 Tukey 核心，极端高影响点单独画出，以免单篇 *Chemical Reviews*（56.74）拉出虚假长尾。(b) 按 <5、5–10、10–15、≥15 分层的论文占比（%）；条上数字为 ≥15 的份额。覆盖率：老化 400/400、催化 308/309、电池 264/264。催化缺 1 篇（*Chem Circularity*，2025–2026 新刊，2023–2024 无发文，分母为空，按缺失处理，不当作 0）。PDS 本身的 OpenAlex 两年值为 8.71。Clarivate JIF 与 Elsevier CiteScore 未获得完整官方公开文件，故不以它们为全样本指标；SCImago 2025「Citations / Doc. (2years)」作为敏感性对照（覆盖 970/973），中位数为 8.20 / 8.48 / 16.74，分层结论一致。
+**图 4.** 论文级期刊两年影响的分布与分层。(a) OpenAlex `2yr_mean_citedness`（**统一窗口**：2025 年引用 ÷ 该刊 2023–2024 年发文；每刊同一口径）的小提琴 + 箱线 + 抖动点，采用**断轴**：主区 0–32 线性，顶部 36–72 仅容纳极值点（全部 972 个有指标的数据点均保留）。实心 = 全部论文，斜线空心 = 剔除 PDS。灰色/红色淡虚线分别标出 PDS（8.71）与高影响档门槛（≥15）。括号为两两 Mann–Whitney U（全部论文；\*\*\* *p* < 0.001）。(b) 按 <5、5–10、10–15、≥15 分层的论文占比（%）；五根柱顶外侧数字为 ≥15 份额：**1.0% / 1.5% / 19.8% / 27.4% / 58.7%**（老化全部、老化除 PDS、催化全部、催化除 PDS、电池）。覆盖率：老化 400/400、催化 308/309、电池 264/264。催化缺 1 篇（*Chem Circularity*，2025–2026 新刊，2023–2024 无发文，分母为空，按缺失处理，不当作 0）。PDS 本身的 OpenAlex 两年值为 8.71。Clarivate JIF 与 Elsevier CiteScore 未获得完整官方公开文件，故不以它们为全样本指标；SCImago 2025「Citations / Doc. (2years)」作为敏感性对照（覆盖 970/973），中位数为 8.20 / 8.48 / 16.74，分层结论一致。
 
-**Figure 4.** Paper-level journal 2-year impact. (a) OpenAlex `2yr_mean_citedness` (**unified window**: 2025 citations ÷ the source’s 2023–2024 works) as violin + box + jitter. Filled = all papers; hatched = excluding PDS. Brackets: pairwise Mann–Whitney *U* on all papers (\*\*\* *p* < 0.001). Violins use the Tukey core so one *Chemical Reviews* paper (56.74) does not draw a spurious tail. (b) Share of papers (%) in impact tiers <5, 5–10, 10–15, ≥15; numbers on bars are the ≥15 share. Coverage: aging 400/400, catalytic 308/309, battery 264/264. The one missing catalytic paper is *Chem Circularity* (a 2025–2026 journal with no 2023–2024 works, so the official denominator is empty; treated as missing, not as 0). PDS itself is 8.71 on this metric. Clarivate JIF and Elsevier CiteScore were not obtained as a complete official public file and are not used as the full-sample metric. SCImago 2025 “Citations / Doc. (2years)” is reported as a sensitivity check (970/973 papers; medians 8.20 / 8.48 / 16.74) and supports the same tier contrast.
+**Figure 4.** Paper-level journal 2-year impact. (a) OpenAlex `2yr_mean_citedness` (**unified window**: 2025 citations ÷ the source’s 2023–2024 works) as violin + box + jitter, with a **broken y-axis**: a linear main panel at 0–32 plus a 36–72 outlier panel that keeps every one of the 972 scored points. Filled = all papers; hatched = excluding PDS. Faint reference lines mark PDS (8.71) and the high-impact threshold (≥15). Brackets: pairwise Mann–Whitney *U* on all papers (\*\*\* *p* < 0.001). (b) Share of papers (%) in impact tiers <5, 5–10, 10–15, ≥15; the five numbers outside the bar tops are the ≥15 shares: **1.0% / 1.5% / 19.8% / 27.4% / 58.7%** (aging all, aging excl. PDS, catalytic all, catalytic excl. PDS, battery). Coverage: aging 400/400, catalytic 308/309, battery 264/264. The one missing catalytic paper is *Chem Circularity* (a 2025–2026 journal with no 2023–2024 works, so the official denominator is empty; treated as missing, not as 0). PDS itself is 8.71 on this metric. Clarivate JIF and Elsevier CiteScore were not obtained as a complete official public file and are not used as the full-sample metric. SCImago 2025 “Citations / Doc. (2years)” is reported as a sensitivity check (970/973 papers; medians 8.20 / 8.48 / 16.74) and supports the same tier contrast.
 
 ---
 
@@ -93,13 +93,13 @@ Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twi
 
 ### 方法与对象相似度 / Method and object similarity
 
-分母：有摘要的论文。余弦与加权 Jaccard（Ruzicka）作用在出现率向量上。
+分母：有非空重构摘要的论文；关键词匹配只针对摘要、不检索标题（避免与标题筛选的样本构建循环论证）。余弦与加权 Jaccard（Ruzicka）作用在出现率向量上。
 
 | 成对 Pair | 方法余弦 Method cos. | 方法加权 J | 对象余弦 Object cos. | 对象加权 J | 对象集合 J | PI 重合 |
 |---|---:|---:|---:|---:|---:|---:|
-| 老化–催化 | **0.776** | 0.169 | 0.385 | 0.293 | 0.833 | 1.53% |
-| 老化–电池 | 0.246 | 0.154 | 0.274 | 0.252 | 0.571 | 0.97% |
-| 催化–电池 | 0.339 | 0.110 | 0.152 | 0.106 | 0.429 | 0.77% |
+| 老化–催化 | **0.777** | 0.167 | 0.424 | 0.311 | 0.833 | 1.53% |
+| 老化–电池 | 0.248 | 0.156 | 0.287 | 0.249 | 0.571 | 0.97% |
+| 催化–电池 | 0.342 | 0.107 | 0.152 | 0.108 | 0.429 | 0.77% |
 
 三领域共同“出现”的方法（2）：DFT/量子化学、力学测试。至少两领域共享的方法（10）：再加 FTIR、DSC、SEM/TEM/AFM、GC/LC-MS、NMR、TGA、XPS、电化学。
 
@@ -155,7 +155,7 @@ SCImago Journal & Country Rank 2025「Citations / Doc. (2years)」敏感性（�
 
 共享的无密钥 OpenAlex *search* 预算在采集中多次耗尽，因此催化样本采用种子+雪球而非完整词组检索；老化的 `aging_or2` 被截断。期刊 list 与 list-by-id 仍可用。雪球会略偏向已被种子引用的文献。
 
-方法/对象检测只用**标题 + 重构摘要**（`abstract_inverted_index`）。完整正则见 `results/taxonomies.json`（避免裸用 PE/PP/PS/MD/CV/AI/TG 等易误伤模式）。
+方法/对象检测**只对重构摘要**（`abstract_inverted_index`）做关键词匹配，**不检索标题**，以免与标题筛选的样本构建循环论证。完整正则见 `results/taxonomies.json`（避免裸用 PE/PP/PS/MD/CV/AI/TG 等易误伤模式）。
 
 **期刊影响 / Journal impact.** 对样本中全部 220 种 ISSN-L（覆盖 973/973 篇）按 OpenAlex Sources 的 ISSN 列表过滤拉取 `summary_stats.2yr_mean_citedness`、`h_index` 与 `counts_by_year`（list filter，非 search），缓存于 `results/openalex_sources.json`。2026 年该指标的窗口是 2025 年引用 ÷ 2023–2024 年发文，每年 1 月 1 日滚动，因此全部期刊同一口径。若某刊 2023–2024 年发文为 0，则该值在数学上无定义（本样本仅 *Chem Circularity*），按缺失处理。SCImago 2025 排名表用于 SJR 与 Citations/Doc. (2years)；因 scimagojr.com 的 `out=xls` 接口在本环境被 Cloudflare 拦截，完整官方格式文件取自 University of KwaZulu-Natal 研究库镜像（2026-05-19），并以 scimagojr.com 当时公布的三种哨兵期刊交叉核对：*Ca-A Cancer Journal for Clinicians* 第 1 名 SJR 104.065、cites/doc 285.55；*Nature Reviews Molecular Cell Biology* 第 2 名 SJR 35.568、45.22；*Nature* 第 20 名 SJR 19.713、18.62，数值完全一致。镜像中 ISSN 前导零被去掉，匹配前已按 8 位补回。匹配结果见 `results/scimago_2025_matched.csv`（217/220 刊，970/973 篇）。
 
@@ -187,6 +187,14 @@ python3 -m venv .venv
 
 ---
 
+## 许可 / License
+
+本仓库以 [MIT License](LICENSE) 发布。Copyright (c) 2026 Xiangze Meng.
+
+This repository is released under the [MIT License](LICENSE). Copyright (c) 2026 Xiangze Meng.
+
+---
+
 ## 引用 / Citation
 
 Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. *arXiv*. https://doi.org/10.48550/arXiv.2205.01833
@@ -200,7 +208,7 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | 路径 Path | 说明 |
 |---|---|
 | `overlap_summary.png` `.pdf` `_en.*` | 图 1 作者 Venn + 有向互引 |
-| `method_object_overlap.png` `.pdf` `_en.*` | 图 2 方法/对象 |
+| `method_object_overlap.png` `.pdf` `.svg` `_en.*` | 图 2 方法/对象 |
 | `journal_overlap.png` `.pdf` `.svg` `_en.*` | 图 3 期刊份额与重合 |
 | `journal_impact.png` `.pdf` `.svg` `_en.*` | 图 4 统一年份期刊影响 |
 | `analyze_overlap.py` | 样本构建、作者/互引、图 1 |
@@ -222,5 +230,6 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | `results/journal_overlap.csv` / `journal_top.csv` | 期刊交叉与 Top 期刊 |
 | `results/sample_titles_*.txt` | 标题抽查 |
 | `results/verification_3way_author.md` | 三领域作者人工核对 |
+| `LICENSE` | MIT License（Copyright (c) 2026 Xiangze Meng） |
 | `requirements.txt` | Python 依赖 |
 | `data/` | 原始 API 缓存（git 忽略，约 124 MB） |
