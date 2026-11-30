@@ -1,4 +1,5 @@
 matplotlib>=3.8
-matplotlib-venn>=1.1
+matplotlib-venn>=0.11
 numpy>=1.26
-requests>=2.31
+requests>=2.32
+scipy>=1.11
