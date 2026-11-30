@@ -136,6 +136,10 @@ Mann–Whitney *U*（双侧，全部论文）：老化 vs 催化 *U* = 41,266，
 
 SCImago Journal & Country Rank 2025「Citations / Doc. (2years)」敏感性（覆盖 970/973 = 99.7%；**不是** Elsevier CiteScore，也**不是** Clarivate JIF）：全部论文中位数 8.20 / 8.48 / 16.74，≥15 占比 1.0% / 19.6% / 59.1%。3 种期刊无 SCImago 匹配（*Chem Circularity*、*SusMat*、德文版 *Angewandte Chemie*，各 1 篇催化论文）。Clarivate JIF 与 Elsevier CiteScore 没有完整官方公开文件，未填入任何估计值。
 
+**稳健性 / Robustness（同刊论文共享同一期刊指标，非独立）。** `analyze_journal_impact.py` 另做两项检验，输出到 `results/journal_impact_robustness.csv` 与 `results/summary.json`（`journal_impact.robustness`）：(1) **期刊级去重** Mann–Whitney *U*（每个领域内每种期刊只计一次）及 Vargha–Delaney *A*；(2) **期刊聚类 bootstrap**（种子 42，*B* = 10,000，在领域内对期刊有放回抽样，按该刊在该领域的论文数加权），给出论文加权中位数/均值的 95% 百分位 CI、两两差值及双侧 bootstrap *p*（最小可分辨 ≈ 2.0×10⁻⁴）。OpenAlex、全部期刊：期刊级 *p* = 5.56×10⁻⁴（老化 vs 催化）、5.06×10⁻⁸（老化 vs 电池）、3.11×10⁻²（催化 vs 电池）；聚类 bootstrap 均值差的 95% CI 均不含 0，但老化 vs 催化的**中位数**差在计入 PDS 时为 0（两组中位数都落在 PDS 的 8.71），剔除 PDS 后为 −3.72（95% CI −7.24 至 −0.60）。
+
+Two robustness checks address the non-independence of papers that inherit one journal value: journal-level (deduplicated) Mann–Whitney *U* with Vargha–Delaney *A*, and a journal-clustered bootstrap (seed 42, *B* = 10,000, journals resampled with replacement within each field and weighted by their paper counts) giving 95% percentile CIs for paper-weighted medians/means, pairwise differences and two-sided bootstrap *p*-values. Outputs: `results/journal_impact_robustness.csv` and `summary.json → journal_impact.robustness`. All aging–battery and catalytic–battery contrasts remain significant (journal-level *p* < 0.032; bootstrap *p* < 0.043); the aging–catalytic *median* difference is 0 when PDS is included (both medians sit at PDS = 8.71) and −3.72 (95% CI −7.24 to −0.60) without PDS, while the mean differences exclude 0 in every specification.
+
 ---
 
 ## 方法 / Methods
@@ -223,6 +227,7 @@ SCImago. (2025). *SJR — SCImago Journal & Country Rank*. Retrieved from https:
 | `results/scimago_2025_matched.csv` | SCImago 2025 匹配子集（217 刊） |
 | `results/journal_impact_by_journal.csv` | 刊级两年影响与 SCImago 对照 |
 | `results/journal_impact_summary.csv` | 领域级中位数/IQR/分层与 Mann–Whitney |
+| `results/journal_impact_robustness.csv` | 期刊级去重 Mann–Whitney 与期刊聚类 bootstrap（seed 42, B = 10,000）/ journal-level and clustered-bootstrap robustness |
 | `results/works_{aging,catalytic,battery}.csv` | 三组样本 |
 | `results/author_ids.json` | 作者 ID 集合 |
 | `results/author_overlap_*.csv` / `cross_citation.csv` | 作者交叉与互引表 |

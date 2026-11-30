@@ -1,5 +1,5 @@
 kind,pair,cosine,weighted_jaccard,set_jaccard,n_shared_present,n_union_present,shared_ids,shared_labels_zh
-method,aging|catalytic,0.776410,0.169178,0.411765,7,17,dft;dsc;ftir;mechanical;ms;nmr;tga,DFT/量子化学;DSC;FTIR;力学测试;GC/LC-MS;NMR;TGA
-method,aging|battery,0.246186,0.154453,0.294118,5,17,dft;electrochem;mechanical;microscopy;xps,DFT/量子化学;电化学;力学测试;SEM/TEM/AFM;XPS
-method,catalytic|battery,0.339472,0.109961,0.200000,2,10,dft;mechanical,DFT/量子化学;力学测试
+method,aging|catalytic,0.777152,0.167448,0.411765,7,17,dft;dsc;ftir;mechanical;ms;nmr;tga,DFT/量子化学;DSC;FTIR;力学测试;GC/LC-MS;NMR;TGA
+method,aging|battery,0.247508,0.155909,0.294118,5,17,dft;electrochem;mechanical;microscopy;xps,DFT/量子化学;电化学;力学测试;SEM/TEM/AFM;XPS
+method,catalytic|battery,0.341623,0.106691,0.200000,2,10,dft;mechanical,DFT/量子化学;力学测试
 method,aging|catalytic|battery,,,,2,,dft;mechanical,DFT/量子化学;力学测试

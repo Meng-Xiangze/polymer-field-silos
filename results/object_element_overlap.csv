@@ -1,5 +1,5 @@
 kind,pair,cosine,weighted_jaccard,set_jaccard,n_shared_present,n_union_present,shared_ids,shared_labels_zh
-object,aging|catalytic,0.384919,0.293035,0.833333,10,12,crosslink;epoxy_acryl;hydrolysis;polyester;polyolefin;ps;pu_pa_pi;radicals;scission;structure,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;水解 / 解聚;聚酯 (PET/PLA/PCL);聚烯烃 (PE/PP);聚苯乙烯 (PS);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;链断裂 / 键断裂;结晶/无定形/Tg/链运动/扩散
-object,aging|battery,0.274128,0.251958,0.571429,8,14,crosslink;epoxy_acryl;interface;polyolefin;pu_pa_pi;radicals;structure;thermal_stab,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;界面 / 表面化学;聚烯烃 (PE/PP);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;结晶/无定形/Tg/链运动/扩散;热稳定性 / 热分解
-object,catalytic|battery,0.152040,0.106381,0.428571,6,14,crosslink;epoxy_acryl;polyolefin;pu_pa_pi;radicals;structure,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;聚烯烃 (PE/PP);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;结晶/无定形/Tg/链运动/扩散
+object,aging|catalytic,0.423932,0.310531,0.833333,10,12,crosslink;epoxy_acryl;hydrolysis;polyester;polyolefin;ps;pu_pa_pi;radicals;scission;structure,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;水解 / 解聚;聚酯 (PET/PLA/PCL);聚烯烃 (PE/PP);聚苯乙烯 (PS);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;链断裂 / 键断裂;结晶/无定形/Tg/链运动/扩散
+object,aging|battery,0.286520,0.249040,0.571429,8,14,crosslink;epoxy_acryl;interface;polyolefin;pu_pa_pi;radicals;structure;thermal_stab,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;界面 / 表面化学;聚烯烃 (PE/PP);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;结晶/无定形/Tg/链运动/扩散;热稳定性 / 热分解
+object,catalytic|battery,0.151788,0.108126,0.428571,6,14,crosslink;epoxy_acryl;polyolefin;pu_pa_pi;radicals;structure,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;聚烯烃 (PE/PP);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;结晶/无定形/Tg/链运动/扩散
 object,aging|catalytic|battery,,,,6,,crosslink;epoxy_acryl;polyolefin;pu_pa_pi;radicals;structure,交联 / 凝胶化;环氧/丙烯酸/PMMA/PAN;聚烯烃 (PE/PP);聚氨酯/酰胺/酰亚胺;自由基 / 过氧化 / 氧化;结晶/无定形/Tg/链运动/扩散
