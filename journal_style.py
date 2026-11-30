@@ -54,7 +54,7 @@ def setup_style() -> str:
             "legend.frameon": False,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
-            "savefig.dpi": 300,
+            "savefig.dpi": 600,
             "svg.hashsalt": "polymer-field-silos",  # deterministic SVG ids
             "svg.fonttype": "path",
             "savefig.bbox": "tight",

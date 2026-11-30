@@ -29,9 +29,9 @@ Papers in the three samples are **completely disjoint**. PI overlap is **~1%**. 
 
 ## 图 / Figures
 
-主图为英文出版级矢量图（`*_en.svg`）；同目录保留中文对照版。图中不含总标题、脚注或数字 KPI 栏；方法细节见本说明。
+主图为英文出版级矢量图（`*_en.svg`）；同目录保留中文对照版。图中不含总标题、脚注或数字 KPI 栏；方法细节见本说明。PNG 以 **600 dpi** 导出（Springer Nature 组合图标准），SVG/PDF 中的栅格元素同样按 600 dpi 嵌入。
 
-Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twins are also retained. Figures have no overall title, footnote, or numeric callout column.
+Main figures are publication-grade English vector SVGs (`*_en.svg`); Chinese twins are also retained. Figures have no overall title, footnote, or numeric callout column. PNG exports are written at **600 dpi** (Springer Nature combination-art standard; ≥ 590 dpi effective at 16 cm print width), and any raster elements inside the SVG/PDF files are embedded at the same 600 dpi.
 
 ### 图 1　作者交叉与互引 / Author overlap and directed citation
 
