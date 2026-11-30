@@ -822,20 +822,13 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
                 zorder=2,
             )
             if lab == "≥15" and hgt >= 0.5:
-                if hgt >= 10:
-                    ax_b.text(
-                        x, bottom + hgt / 2.0, f"{hgt:.0f}%",
-                        ha="center", va="center", fontsize=6.2, color="white",
-                        fontweight="bold", zorder=3,
-                    )
-                else:
-                    # Tiny high-impact sliver: place above the vermilion cap in matching color.
-                    ax_b.text(
-                        x, 101.6, f"{hgt:.1f}%",
-                        ha="center", va="bottom", fontsize=5.8,
-                        color=tier_colors["≥15"], fontweight="bold",
-                        clip_on=False, zorder=3,
-                    )
+                # Place all >=15 shares uniformly above the vermilion cap in matching color.
+                ax_b.text(
+                    x, 101.6, f"{hgt:.1f}%",
+                    ha="center", va="bottom", fontsize=5.8,
+                    color=tier_colors["≥15"], fontweight="bold",
+                    clip_on=False, zorder=3,
+                )
             bottom += hgt
 
     ax_b.set_xticks(
