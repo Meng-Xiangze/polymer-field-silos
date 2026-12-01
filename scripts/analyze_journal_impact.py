@@ -119,7 +119,7 @@ def load_papers() -> list[dict]:
     for f in FIELD_ORDER:
         path = SNAP / f"works_{f}.jsonl"
         if not path.exists():
-            raise FileNotFoundError(f"Missing snapshot: {path}")
+            raise FileNotFoundError(f"Missing snapshot: {path}. Download the frozen snapshot from Zenodo (https://doi.org/10.5281/zenodo.24708400) and decompress it into data/snapshot/.")
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -276,12 +276,31 @@ def load_scimago() -> dict[str, dict]:
                     w.writeheader()
                     w.writerows(rows)
                 break
+    if not SCIMAGO_MATCHED.exists():
+        raise SystemExit(SCIMAGO_MISSING_MSG)
     out: dict[str, dict] = {}
-    if SCIMAGO_MATCHED.exists():
-        with SCIMAGO_MATCHED.open(newline="", encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                out[row["issn_l"]] = row
+    with SCIMAGO_MATCHED.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            out[row["issn_l"]] = row
     return out
+
+
+SCIMAGO_MISSING_MSG = (
+    "\nSCImago 2025 data not found.\n"
+    "SCImago Journal & Country Rank data are not redistributed with this repository.\n"
+    "  1. Open https://www.scimagojr.com/journalrank.php, set Year = 2025, keep all other\n"
+    "     filters at their defaults (all subject areas, all categories, all regions, all types)\n"
+    "     and click 'Download data' to save the semicolon-separated export.\n"
+    "  2. Save it unchanged as data/scimagojr_2025.csv.\n"
+    "  3. Re-run the script. results/scimago_2025_matched.csv is then built automatically\n"
+    "     (matching on ISSN-L, see README, section 'SCImago data').\n"
+    "Steps that use only OpenAlex data (Figures 1-3) do not need this file.\n"
+)
+
+
+def scimago_available() -> bool:
+    cand = ROOT / "data" / "scimagojr_2025.csv"
+    return SCIMAGO_MATCHED.exists() or (cand.exists() and cand.stat().st_size > 100_000)
 
 
 def describe(vals: np.ndarray) -> dict:
@@ -509,13 +528,20 @@ def build_summary(papers: list[dict]) -> dict:
 
 
 def write_journal_csv(rows: list[dict]) -> None:
-    path = OUT / "journal_impact_by_journal.csv"
+    """Per-journal values. OpenAlex columns go to journal_impact_by_journal.csv (tracked).
+    SCImago columns go to journal_scimago_by_journal.csv, which stays local (.gitignore),
+    because SCImago data are not redistributed."""
     fields = list(rows[0].keys())
-    with path.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
-    print(f"Wrote {path}", flush=True)
+    sci = [f for f in fields if f.startswith("scimago_")]
+    keys = ["journal", "issn_l", "openalex_source_id"]
+    for name, cols in (("journal_impact_by_journal.csv", [f for f in fields if f not in sci]),
+                       ("journal_scimago_by_journal.csv", keys + sci)):
+        path = OUT / name
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"Wrote {path}", flush=True)
 
 
 def write_summary_csv(summary: dict) -> None:

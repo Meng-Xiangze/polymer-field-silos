@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Fully offline reproduction of all statistics and figures from snapshot/works_*.jsonl.
+"""Fully offline reproduction of all statistics and figures from the frozen snapshot.
 
-Zero OpenAlex API calls or API keys required. Reads the 973-paper frozen snapshot
-(400 aging, 309 catalytic, 264 battery) containing authorships, referenced_works,
-and abstract_inverted_index, and regenerates all CSVs, JSON summaries, and
-publication-grade figures 1–5 (English + Chinese, PNG + PDF + SVG), plus the
-v3 sensitivity tables written by analyze_sensitivity.py.
+No OpenAlex API calls or API keys are needed. Reads data/snapshot/works_{aging,catalytic,battery}.jsonl,
+the seeded random samples of the symmetric v2 design (1,000 Polymer aging, 1,000 Chemical recycling and
+all 93 Battery aging works, 2020 to 2026) with authorships, referenced_works and abstract_inverted_index.
+The snapshot and the qualifying pools are deposited at Zenodo (https://doi.org/10.5281/zenodo.24708400).
+
+Steps: (1) author and cross-citation overlap, Figure 1; (2) method and research-object profiles,
+Figure 2; (3) journal shares and overlap, Figure 3; (4) unified-window journal citedness with OpenAlex
+and SCImago 2025 (requires data/scimagojr_2025.csv, see README); (5) sensitivity analyses written by
+analyze_sensitivity.py. Pool-level citation, full-pool statistics and Figures 4 to 6 are produced by
+cross_citation_pools.py, impact_stats.py, plot_impact.py and plot_journal_cards.py (see README).
 """
 from __future__ import annotations
 
@@ -27,7 +32,7 @@ def load_snapshot() -> dict[str, list[dict]]:
     for f in ao.FIELD_ORDER:
         path = SNAP / f"works_{f}.jsonl"
         if not path.exists():
-            raise FileNotFoundError(f"Missing snapshot file: {path}")
+            raise FileNotFoundError(f"Missing snapshot file: {path}. Download the frozen snapshot from Zenodo (https://doi.org/10.5281/zenodo.24708400) and decompress it into data/snapshot/.")
         trimmed[f] = [
             json.loads(line)
             for line in path.read_text(encoding="utf-8").splitlines()
@@ -44,7 +49,7 @@ def main() -> None:
     for f in ao.FIELD_ORDER:
         trimmed[f].sort(key=lambda w: (-(w.get("cited_by_count") or 0), w.get("id")))
     summary = ao.compute(trimmed)
-    ao.write_outputs(trimmed, summary, {"design": "v2 symmetric: OpenAlex title_and_abstract pull 2020-2026, local regex v3, dedup, seeded random sample 20261201 (n=1000, battery all 109)"}, sum(len(v) for v in trimmed.values()))
+    ao.write_outputs(trimmed, summary, {"design": "v2 symmetric: OpenAlex title_and_abstract retrieval 2020-2026, local three-class filter (data/filter_terms.py), dedup, seeded random sample 20261201 (n=1000 per pool, Battery aging pool used in full, n=93)"}, sum(len(v) for v in trimmed.values()))
     ao.plot_summary(summary, ROOT / "figures" / "overlap_summary.png", english=False)
     ao.plot_summary(summary, ROOT / "figures" / "overlap_summary_en.png", english=True)
 
@@ -83,10 +88,14 @@ def main() -> None:
     # 3. Journal distribution & overlap + Figure 3
     aj.main()
 
-    # 4. Unified-year journal impact + Figures 4 and 5 (cached OpenAlex / SCImago only)
+    # 4. Unified-window journal citedness + Figures 4 to 6 (cached OpenAlex, local SCImago file)
+    if not aji.scimago_available():
+        print(aji.SCIMAGO_MISSING_MSG, flush=True)
+        print("Stopped after step 3. Outputs for Figures 1 to 3 are complete.", flush=True)
+        raise SystemExit(1)
     aji.main([])
 
-    # 5. v3 sensitivity analyses (similarity decomposition, citation breadth vs.
+    # 5. Sensitivity analyses (similarity decomposition, citation breadth vs.
     # intensity, strict battery subset, aging–recycling boundary audit,
     # abstract-availability bias, article/review split, case studies)
     asens.main()

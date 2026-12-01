@@ -12,7 +12,7 @@ ORCID: 0009-0003-3895-4352
 
 Corresponding author: Xiangze Meng, meng_xz@yeah.net
 
-All values are read programmatically from the released result files (https://github.com/Meng-Xiangze/polymer-field-silos). OpenAlex two-year citedness (`2yr_mean_citedness`) and SCImago 2025 Cites / Doc. (2years) are reported to one decimal place and SCImago SJR to three decimal places. Journal-impact distributions are summarized by medians and percentiles only. Community keys used in code: `aging` = Polymer aging, `catalytic` = Chemical recycling, `battery` = Battery aging.
+All values are read programmatically from the released result files (https://github.com/Meng-Xiangze/polymer-field-silos). The frozen snapshot and the deduplicated candidate records are deposited at Zenodo (https://doi.org/10.5281/zenodo.24708400). OpenAlex two-year citedness (`2yr_mean_citedness`) and SCImago 2025 Cites / Doc. (2years) are reported to one decimal place and SCImago SJR to three decimal places. Journal-impact distributions are summarized by medians and percentiles only. Community keys used in code: `aging` = Polymer aging, `catalytic` = Chemical recycling, `battery` = Battery aging.
 
 ## Contents
 
@@ -35,13 +35,13 @@ Note S1. Offline zero-network reproduction protocol
 | Step | Rule |
 |---|---|
 | Server retrieval | OpenAlex Works API, retrieved 1 December 2026. Filter `publication_year:2020-2026`, `type:article\|review`, `language:en`, and `title_and_abstract.search` with a three-class inclusion query (material AND community context AND aging or degradation). No journal seeding, no citation snowball. Paging by `page=`, partitioned by year. Full query strings are deposited in `data/queries.md` |
-| Local qualification | On the served title and reconstructed abstract, all three classes must match. A title hit scores 2 and each abstract mention 1. Every class needs a score of at least 2, and the community-defining class must appear in the title or at least three times in the abstract. Records without a served abstract qualify only if the title alone matches all three classes |
+| Local qualification | Applied to the union of the three deduplicated server sets, so a record retrieved by one query can qualify for another community. On the served title and reconstructed abstract, all three classes must match. A title hit scores 2 and each abstract mention 1. Every class needs a score of at least 2, and the community-defining class must appear in the title or at least three times in the abstract. Records without a served abstract qualify only if the title alone matches all three classes |
 | Shared exclusions | Biomedical and human aging, agriculture, metal-alloy aging, cement, asphalt and construction materials, heritage stone, electronics and radio frequency, remote sensing, food and beverage, molecular biology, photocatalytic water treatment, sol and solution aging, oil pollutants, organic photochemistry and hydrogen evolution |
 | Polymer aging exclusions | Recycling intent (any Chemical recycling context term), battery and fuel-cell contexts, microplastic environmental toxicity, microplastic analytics, physical aging of polymer glasses and membranes, processing studies without an aging title, ablation and thermal protection, CO~2~ capture |
 | Chemical recycling exclusions | Battery polymer components, biological and enzymatic routes, biopolymer-only substrates or feedstocks, self-immolative or triggered depolymerization, biological glycolysis |
 | Battery aging title requirement | The title must name a polymer battery component: polymer, gel or solid polymer electrolyte, binder, separator, or a named polymer (for example PEO, PVDF, PTFE, PAN or any poly- name) |
 | Battery aging exclusions | Fuel cells and electrolyzers without a battery, battery recycling, titles on sulfurized polyacrylonitrile (polymer as the active material), capacitor-only titles |
-| Deduplication | Same normalized title and year merged, keeping the journal version over repository or preprint copies. *Angewandte Chemie* (ISSN-L 0044-8249) and *Angewandte Chemie International Edition* (1433-7851) treated as one journal, and articles indexed in both counted once |
+| Deduplication | Performed before the local filter. Same normalized title and year merged, keeping the journal version over repository or preprint copies. *Angewandte Chemie* (ISSN-L 0044-8249) and *Angewandte Chemie International Edition* (1433-7851) treated as one journal, and articles indexed in both counted once |
 | Sampling | Simple random sample of 1,000 per pool with seed 20261201. Battery aging pool used in full |
 
 **(b) Class definitions (case-insensitive regular expressions, abridged. The complete file is data/filter_terms.py)**
@@ -56,19 +56,20 @@ Note S1. Offline zero-network reproduction protocol
 
 | Quantity | Polymer aging | Chemical recycling | Battery aging |
 |---|---:|---:|---:|
-| Server candidates (inclusion query) | 57,928 | 15,730 | 2,509 |
+| Server candidates (inclusion query, after deduplication) | 57,928 | 15,730 | 2,509 |
 | with a served abstract | 42,538 | 10,517 | 1,591 |
 | without a served abstract | 15,390 | 5,213 | 918 |
-| Pass the three-class local filter | 6,157 | 6,743 | 136 |
+| Pass the three-class local filter (union of the three server sets) | 6,157 | 6,743 | 136 |
 | Removed by exclusions | 2,366 | 1,419 | 43 |
-| Duplicates removed | 14 | 142 | 7 |
-| of which *Angewandte* edition duplicates | 0 | 126 | 6 |
 | Qualifying pool | 3,791 | 5,324 | 93 |
+| Qualifying works retrieved by another community's query | 0 | 21 | 3 |
+| Duplicate copies merged into qualifying records | 14 | 142 | 7 |
+| of which *Angewandte* edition duplicates | 0 | 126 | 6 |
 | Qualifying on title only (no abstract) | 882 | 1,628 | 5 |
 | PDS works in qualifying pool | 197 | 63 | 0 |
-| Sample | 1,000 | 1,000 | 93 |
 | PDS share of qualifying pool | 5.2% | 1.2% | 0.0% |
-| Precision spot-check (30 random qualifying works) | 28 / 30 (93%) | 27 / 30 (90%) | 28 / 30 (93%) |
+| Sample | 1,000 | 1,000 | 93 |
+| Precision spot-check (30 random sampled works) | 28 / 30 (93%) | 27 / 30 (90%) | 28 / 30 (93%) |
 
 *Note.* Overlap between pools before exclusions: Polymer aging and Chemical recycling 42 records, Polymer aging and Battery aging 6, Chemical recycling and Battery aging 0. After exclusions all pairwise overlaps are 0. The Battery aging pool is small because it requires a polymer component named in the title, a battery context and an explicit aging term at once. Spot-check: 30 random works were drawn from each final sample (seed 20261202) and graded on title and abstract against one criterion, on topic if the work studies aging, degradation, failure or stability in the sense of that community. Lists with per-record grades are in `results/stage1/spotcheck_*.tsv`. Exclusion counts by rule are given in panel (e).
 
@@ -115,11 +116,11 @@ Note S1. Offline zero-network reproduction protocol
 
 | Citing sample | Cited pool | Papers citing (%) | Matching references | Share of all references (%) | Median references per citing-sample paper |
 |---|---|---:|---:|---:|---:|
-| Polymer aging | Polymer aging | 543 (54.3) | 1747 | 4.53 | 36 |
+| Polymer aging | Polymer aging | 543 (54.3) | 1,747 | 4.53 | 36 |
 | Polymer aging | Chemical recycling | 34 (3.4) | 59 | 0.15 | 36 |
 | Polymer aging | Battery aging | 0 (0.0) | 0 | 0.00 | 36 |
 | Chemical recycling | Polymer aging | 44 (4.4) | 59 | 0.11 | 48 |
-| Chemical recycling | Chemical recycling | 803 (80.3) | 7615 | 13.57 | 48 |
+| Chemical recycling | Chemical recycling | 803 (80.3) | 7,615 | 13.57 | 48 |
 | Chemical recycling | Battery aging | 0 (0.0) | 0 | 0.00 | 48 |
 | Battery aging | Polymer aging | 0 (0.0) | 0 | 0.00 | 51 |
 | Battery aging | Chemical recycling | 0 (0.0) | 0 | 0.00 | 51 |
@@ -133,7 +134,7 @@ Note S1. Offline zero-network reproduction protocol
 | Polymer aging | Chemical recycling | 11 (1.1) | 17 | 0.04 | 1.55 |
 | Polymer aging | Battery aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Chemical recycling | Polymer aging | 14 (1.4) | 15 | 0.03 | 1.07 |
-| Chemical recycling | Chemical recycling | 534 (53.4) | 1385 | 2.47 | 2.59 |
+| Chemical recycling | Chemical recycling | 534 (53.4) | 1,385 | 2.47 | 2.59 |
 | Chemical recycling | Battery aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Battery aging | Polymer aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Battery aging | Chemical recycling | 0 (0.0) | 0 | 0.00 | 0.00 |
@@ -253,7 +254,7 @@ Note S1. Offline zero-network reproduction protocol
 | Chemical recycling | 2 | Chemical Engineering Journal | 32 (3.2) | 13.1 | 12.9 | 2.259 |
 | Chemical recycling | 3 | Journal of Analytical and Applied Pyrolysis | 31 (3.1) | 7.6 | 6.9 | 1.196 |
 | Chemical recycling | 4 | Angewandte Chemie International Edition | 27 (2.7) | 16.6 | 18.0 | 5.495 |
-| Chemical recycling | 5 | Journal of environmental chemical engineering | 24 (2.4) | 8.5 | 8.1 | 1.273 |
+| Chemical recycling | 5 | Journal of Environmental Chemical Engineering | 24 (2.4) | 8.5 | 8.1 | 1.273 |
 | Chemical recycling | 6 | Green Chemistry | 20 (2.0) | 10.7 | 10.4 | 1.811 |
 | Chemical recycling | 7 | Fuel | 20 (2.0) | 8.8 | 8.6 | 1.477 |
 | Chemical recycling | 8 | Polymers | 19 (1.9) | 7.3 | 6.1 | 0.928 |
@@ -265,7 +266,7 @@ Note S1. Offline zero-network reproduction protocol
 | Battery aging | 2 | Advanced Functional Materials | 7 (7.5) | 18.5 | 20.0 | 5.022 |
 | Battery aging | 3 | Angewandte Chemie International Edition | 7 (7.5) | 16.6 | 18.0 | 5.495 |
 | Battery aging | 4 | Advanced Energy Materials | 4 (4.3) | 20.6 | 25.7 | 7.677 |
-| Battery aging | 5 | Energy & environment materials | 4 (4.3) | 13.4 | 14.3 | 3.290 |
+| Battery aging | 5 | Energy & Environmental Materials | 4 (4.3) | 13.4 | 14.3 | 3.290 |
 | Battery aging | 6 | Journal of The Electrochemical Society | 4 (4.3) | 3.9 | 3.0 | 0.729 |
 | Battery aging | 7 | Journal of Materials Chemistry A | 3 (3.2) | 9.2 | 8.7 | 1.949 |
 | Battery aging | 8 | ACS Applied Materials & Interfaces | 3 (3.2) | 8.3 | 7.7 | 1.614 |
@@ -286,89 +287,72 @@ Note S1. Offline zero-network reproduction protocol
 
 **(a) Paper-level percentiles**
 
-| Indicator | Scope | Community | *n* | P10 | P25 | Median | P75 | P90 | ≥10 (%) | ≥15 (%) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| OpenAlex 2-yr citedness | All | Polymer aging | 980 | 0.8 | 2.9 | 4.8 | 7.3 | 8.7 | 5.4 | 0.7 |
-| OpenAlex 2-yr citedness | All | Chemical recycling | 968 | 2.3 | 4.6 | 7.6 | 10.7 | 16.6 | 27.1 | 11.8 |
-| OpenAlex 2-yr citedness | All | Battery aging | 92 | 3.6 | 5.5 | 8.3 | 16.6 | 18.5 | 39.1 | 26.1 |
-| SCImago Cites / Doc. (2years) | All | Polymer aging | 902 | 1.6 | 3.2 | 4.8 | 6.1 | 8.5 | 4.7 | 1.3 |
-| SCImago Cites / Doc. (2years) | All | Chemical recycling | 894 | 3.5 | 4.9 | 7.2 | 10.4 | 16.1 | 27.3 | 12.4 |
-| SCImago Cites / Doc. (2years) | All | Battery aging | 92 | 3.0 | 5.1 | 7.7 | 16.5 | 20.0 | 38.0 | 26.1 |
+| Indicator | Community | *n* | P10 | P25 | Median | P75 | P90 | ≥10 (%) | ≥15 (%) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| OpenAlex 2-yr citedness | Polymer aging | 980 | 0.8 | 2.9 | 4.8 | 7.3 | 8.7 | 5.4 | 0.7 |
+| OpenAlex 2-yr citedness | Chemical recycling | 968 | 2.3 | 4.6 | 7.6 | 10.7 | 16.6 | 27.1 | 11.8 |
+| OpenAlex 2-yr citedness | Battery aging | 92 | 3.6 | 5.5 | 8.3 | 16.6 | 18.5 | 39.1 | 26.1 |
+| SCImago Cites / Doc. (2years) | Polymer aging | 902 | 1.6 | 3.2 | 4.8 | 6.1 | 8.5 | 4.7 | 1.3 |
+| SCImago Cites / Doc. (2years) | Chemical recycling | 894 | 3.5 | 4.9 | 7.2 | 10.4 | 16.1 | 27.3 | 12.4 |
+| SCImago Cites / Doc. (2years) | Battery aging | 92 | 3.0 | 5.1 | 7.7 | 16.5 | 20.0 | 38.0 | 26.1 |
 
 **(b) Paper-level two-sided Mann–Whitney tests (*U* for the first-named community)**
 
-| Indicator | Scope | Pair | *U* | *p* |
-|---|---|---|---:|---:|
-| OpenAlex | All | Polymer aging vs Chemical recycling | 293,013.5 | 2.5 × 10^−48^ |
-| OpenAlex | All | Polymer aging vs Battery aging | 22,814.5 | 4.3 × 10^−15^ |
-| OpenAlex | All | Chemical recycling vs Battery aging | 38,053.0 | 0.021 |
-| SCImago | All | Polymer aging vs Chemical recycling | 231,748.0 | 6.8 × 10^−55^ |
-| SCImago | All | Polymer aging vs Battery aging | 23,479.0 | 6.4 × 10^−12^ |
-| SCImago | All | Chemical recycling vs Battery aging | 37,164.0 | 0.13 |
+| Indicator | Pair | *U* | *p* |
+|---|---|---:|---:|
+| OpenAlex | Polymer aging vs Chemical recycling | 293,013.5 | 2.5 × 10^−48^ |
+| OpenAlex | Polymer aging vs Battery aging | 22,814.5 | 4.3 × 10^−15^ |
+| OpenAlex | Chemical recycling vs Battery aging | 38,053.0 | 0.021 |
+| SCImago | Polymer aging vs Chemical recycling | 231,748.0 | 6.8 × 10^−55^ |
+| SCImago | Polymer aging vs Battery aging | 23,479.0 | 6.4 × 10^−12^ |
+| SCImago | Chemical recycling vs Battery aging | 37,164.0 | 0.13 |
 
 **(c) Journal-level (deduplicated) medians and Mann–Whitney tests**
 
-| Indicator | Scope | Community | Journals | Journal-level median |
-|---|---|---|---:|---:|
-| OpenAlex | All | Polymer aging | 401 | 3.5 |
-| OpenAlex | All | Chemical recycling | 360 | 4.9 |
-| OpenAlex | All | Battery aging | 49 | 7.3 |
-| SCImago | All | Polymer aging | 340 | 3.8 |
-| SCImago | All | Chemical recycling | 293 | 5.5 |
-| SCImago | All | Battery aging | 49 | 6.4 |
+| Indicator | Community | Journals | Journal-level median |
+|---|---|---:|---:|
+| OpenAlex | Polymer aging | 401 | 3.5 |
+| OpenAlex | Chemical recycling | 360 | 4.9 |
+| OpenAlex | Battery aging | 49 | 7.3 |
+| SCImago | Polymer aging | 340 | 3.8 |
+| SCImago | Chemical recycling | 293 | 5.5 |
+| SCImago | Battery aging | 49 | 6.4 |
 
-| Indicator | Scope | Pair | Journals | *U* | *p* | *A* |
-|---|---|---|---:|---:|---:|---:|
-| OpenAlex | All | Polymer aging vs Chemical recycling | 401 / 360 | 56,614.5 | 2.7 × 10^−7^ | 0.392 |
-| OpenAlex | All | Polymer aging vs Battery aging | 401 / 49 | 4,700.0 | 2.5 × 10^−9^ | 0.239 |
-| OpenAlex | All | Chemical recycling vs Battery aging | 360 / 49 | 6,276.0 | 0.001 | 0.356 |
-| SCImago | All | Polymer aging vs Chemical recycling | 340 / 293 | 34,534.5 | 2.8 × 10^−11^ | 0.347 |
-| SCImago | All | Polymer aging vs Battery aging | 340 / 49 | 4,584.0 | 3.6 × 10^−7^ | 0.275 |
-| SCImago | All | Chemical recycling vs Battery aging | 293 / 49 | 6,070.0 | 0.084 | 0.423 |
+| Indicator | Pair | Journals | *U* | *p* | *A* |
+|---|---|---:|---:|---:|---:|
+| OpenAlex | Polymer aging vs Chemical recycling | 401 / 360 | 56,614.5 | 2.7 × 10^−7^ | 0.392 |
+| OpenAlex | Polymer aging vs Battery aging | 401 / 49 | 4,700.0 | 2.5 × 10^−9^ | 0.239 |
+| OpenAlex | Chemical recycling vs Battery aging | 360 / 49 | 6,276.0 | 1.1 × 10^−3^ | 0.356 |
+| SCImago | Polymer aging vs Chemical recycling | 340 / 293 | 34,534.5 | 2.8 × 10^−11^ | 0.347 |
+| SCImago | Polymer aging vs Battery aging | 340 / 49 | 4,584.0 | 3.6 × 10^−7^ | 0.275 |
+| SCImago | Chemical recycling vs Battery aging | 293 / 49 | 6,070.0 | 0.084 | 0.423 |
 
 **(d) Joint journal-clustered bootstrap (journals resampled from the union of all three communities, seed 42, *B* = 10,000)**
 
-| Indicator | Scope | Community or pair | Paper-weighted median or median difference | 95% CI | *p*~boot~ |
-|---|---|---|---:|---|---:|
-| OpenAlex | All | Polymer aging | 4.8 | [3.9, 6.0] | |
-| OpenAlex | All | Chemical recycling | 7.6 | [6.3, 8.4] | |
-| OpenAlex | All | Battery aging | 8.3 | [5.7, 13.4] | |
-| OpenAlex | All | Polymer aging vs Chemical recycling | −2.8 | [−4.0, −1.2] | 0.0026 |
-| OpenAlex | All | Polymer aging vs Battery aging | −3.5 | [−8.8, −0.5] | 0.0100 |
-| OpenAlex | All | Chemical recycling vs Battery aging | −0.7 | [−5.8, 2.0] | 0.54 |
-| SCImago | All | Polymer aging | 4.8 | [3.9, 6.0] | |
-| SCImago | All | Chemical recycling | 7.2 | [6.2, 8.1] | |
-| SCImago | All | Battery aging | 7.7 | [5.4, 14.1] | |
-| SCImago | All | Polymer aging vs Chemical recycling | −2.3 | [−3.7, −0.9] | 0.0010 |
-| SCImago | All | Polymer aging vs Battery aging | −2.8 | [−9.1, −0.1] | 0.048 |
-| SCImago | All | Chemical recycling vs Battery aging | −0.5 | [−6.5, 2.2] | 0.78 |
+| Indicator | Community or pair | Paper-weighted median or median difference | 95% CI | *p*~boot~ |
+|---|---|---:|---|---:|
+| OpenAlex | Polymer aging | 4.8 | [3.9, 6.0] | |
+| OpenAlex | Chemical recycling | 7.6 | [6.3, 8.4] | |
+| OpenAlex | Battery aging | 8.3 | [5.7, 13.4] | |
+| OpenAlex | Polymer aging vs Chemical recycling | −2.8 | [−4.0, −1.2] | 0.0026 |
+| OpenAlex | Polymer aging vs Battery aging | −3.5 | [−8.8, −0.5] | 0.0100 |
+| OpenAlex | Chemical recycling vs Battery aging | −0.7 | [−5.8, 2.0] | 0.54 |
+| SCImago | Polymer aging | 4.8 | [3.9, 6.0] | |
+| SCImago | Chemical recycling | 7.2 | [6.2, 8.1] | |
+| SCImago | Battery aging | 7.7 | [5.4, 14.1] | |
+| SCImago | Polymer aging vs Chemical recycling | −2.3 | [−3.7, −0.9] | 0.0010 |
+| SCImago | Polymer aging vs Battery aging | −2.8 | [−9.1, −0.1] | 0.048 |
+| SCImago | Chemical recycling vs Battery aging | −0.5 | [−6.5, 2.2] | 0.78 |
 
-**(e) Independent per-community journal-clustered bootstrap (seed 42, *B* = 10,000)**
+**(e) Percentile matching (OpenAlex 2-yr citedness)**
 
-| Indicator | Scope | Community or pair | Paper-weighted median or median difference | 95% CI | *p*~boot~ |
-|---|---|---|---:|---|---:|
-| OpenAlex | All | Polymer aging | 4.8 | [3.9, 6.0] | |
-| OpenAlex | All | Chemical recycling | 7.6 | [6.3, 8.4] | |
-| OpenAlex | All | Battery aging | 8.3 | [5.7, 13.4] | |
-| OpenAlex | All | Polymer aging vs Chemical recycling | −2.8 | [−3.9, −1.1] | 0.0026 |
-| OpenAlex | All | Polymer aging vs Battery aging | −3.5 | [−8.6, −0.4] | 0.016 |
-| OpenAlex | All | Chemical recycling vs Battery aging | −0.7 | [−5.9, 2.2] | 0.57 |
-| SCImago | All | Polymer aging | 4.8 | [3.9, 6.0] | |
-| SCImago | All | Chemical recycling | 7.2 | [6.2, 8.1] | |
-| SCImago | All | Battery aging | 7.7 | [5.4, 14.1] | |
-| SCImago | All | Polymer aging vs Chemical recycling | −2.3 | [−3.7, −0.9] | 0.0018 |
-| SCImago | All | Polymer aging vs Battery aging | −2.8 | [−9.0, −0.1] | 0.042 |
-| SCImago | All | Chemical recycling vs Battery aging | −0.5 | [−6.5, 2.2] | 0.79 |
+| Community | *n* | PDS block (percentile range) | Midpoint percentile | Value at that percentile | Nearest journals (value, papers) |
+|---|---:|---|---:|---:|---|
+| Polymer aging | 980 | 86.7–91.9 | 89.3 | 8.7 | Polymer Degradation and Stability (8.7, n=51), Fuel (8.8, n=1), NanoImpact (8.8, n=1) |
+| Chemical recycling | 968 | 86.7–91.9 | 89.3 | 16.6 | Angewandte Chemie International Edition (16.6, n=27), Journal of Energy Chemistry (16.6, n=5), Accounts of Chemical Research (16.7, n=2) |
+| Battery aging | 92 | 86.7–91.9 | 89.3 | 18.5 | Advanced Functional Materials (18.5, n=7), Carbon Energy (17.2, n=1), Angewandte Chemie International Edition (16.6, n=7) |
 
-**(f) Percentile matching (OpenAlex 2-yr citedness)**
-
-| Scope | Community | *n* | PDS block (percentile range) | Midpoint percentile | Value at that percentile | Nearest journals (value, papers) |
-|---|---|---:|---|---:|---:|---|
-| All | Polymer aging | 980 | 86.7–91.9 | 89.3 | 8.7 | Polymer Degradation and Stability (8.7, n=51), Fuel (8.8, n=1), NanoImpact (8.8, n=1) |
-| All | Chemical recycling | 968 | 86.7–91.9 | 89.3 | 16.6 | Angewandte Chemie International Edition (16.6, n=27), Journal of Energy Chemistry (16.6, n=5), Accounts of Chemical Research (16.7, n=2) |
-| All | Battery aging | 92 | 86.7–91.9 | 89.3 | 18.5 | Advanced Functional Materials (18.5, n=7), Carbon Energy (17.2, n=1), Angewandte Chemie International Edition (16.6, n=7) |
-
-**(g) Percentile position of reference journals in each community**
+**(f) Percentile position of reference journals in each community**
 
 | Journal | 2-yr citedness | Community | Percentile range (tied block) | Midpoint percentile | Community median |
 |---|---:|---|---|---:|---:|
@@ -382,7 +366,7 @@ Note S1. Offline zero-network reproduction protocol
 | *Macromolecules* | 5.9 | Chemical recycling | 35.8–37.2 | 36.5 | 7.6 |
 | *Macromolecules* | 5.9 | Battery aging | 39.1–39.1 | 39.1 | 8.3 |
 
-**(h) Percentile matching for two further reference journals (OpenAlex 2-yr citedness, all papers)**
+**(g) Percentile matching for two further reference journals (OpenAlex 2-yr citedness)**
 
 | Anchor journal (value) | Community | *n* | Anchor block in Polymer aging (percentile range) | Midpoint percentile | Value at that percentile | Nearest journals (value, papers) |
 |---|---|---:|---|---:|---:|---|
@@ -390,24 +374,24 @@ Note S1. Offline zero-network reproduction protocol
 | *Polymer* (5.0) | Chemical recycling | 968 | 51.9–53.6 | 52.8 | 7.6 | Journal of Analytical and Applied Pyrolysis (7.6, n=31), Journal of the Taiwan Institute of Chemical Engineers (7.7, n=2), Chem & Bio Engineering (7.7, n=1) |
 | *Polymer* (5.0) | Battery aging | 92 | 51.9–53.6 | 52.8 | 8.9 | Nano Research (8.9, n=3), Journal of Power Sources (9.1, n=1), Journal of Materials Chemistry A (9.2, n=3) |
 | *Macromolecules* (5.9) | Polymer aging | 980 | 61.9–62.2 | 62.1 | 5.9 | Macromolecules (5.9, n=3), Advances in Polymer Technology (5.8, n=1), Journal of Sound and Vibration (5.9, n=1) |
-| *Macromolecules* (5.9) | Chemical recycling | 968 | 61.9–62.2 | 62.1 | 8.5 | Journal of environmental chemical engineering (8.5, n=24), Fuel Processing Technology (8.4, n=9), Environmental Pollution (8.6, n=2) |
+| *Macromolecules* (5.9) | Chemical recycling | 968 | 61.9–62.2 | 62.1 | 8.5 | Journal of Environmental Chemical Engineering (8.5, n=24), Fuel Processing Technology (8.4, n=9), Environmental Pollution (8.6, n=2) |
 | *Macromolecules* (5.9) | Battery aging | 92 | 61.9–62.2 | 62.1 | 10.6 | Small (10.9, n=2), Communications Materials (10.3, n=1), Cleaner Engineering and Technology (11.4, n=1) |
 
-*Note.* In panel (f), the PDS block in Polymer aging (all papers) is the range occupied by the 51 PDS papers sharing one value, and its midpoint is used for all three communities. Panel (h) applies the same procedure to *Polymer* (Elsevier) and *Macromolecules* (American Chemical Society), two general polymer journals widely recognized in the field. Values at the percentile use linear interpolation. Coverage: OpenAlex 980, 968 and 92 papers, SCImago 902, 894 and 92. Missing values are sources without an OpenAlex value or SCImago match, mostly repositories and book series.
+*Note.* In panel (e), the PDS block in Polymer aging is the range occupied by the 51 PDS papers sharing one value, and its midpoint is used for all three communities. Panel (g) applies the same procedure to *Polymer* (Elsevier) and *Macromolecules* (American Chemical Society), two typical general polymer journals that have long been widely recognized in the field. An independent bootstrap that resamples journals separately within each community (not shown) gives the same conclusions as panel (d). Values at the percentile use linear interpolation. Coverage: OpenAlex 980, 968 and 92 papers, SCImago 902, 894 and 92. Missing values are sources without an OpenAlex value or SCImago match, mostly repositories and book series.
 
 ## Table S7. Full qualifying pools (all works with an OpenAlex value)
 
-| Scope | Community | Pool | Coverage (%) | P10 | P25 | Median | P75 | P90 | ≥10 (%) | ≥15 (%) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All | Polymer aging | 3,791 | 97.8 | 1.0 | 3.1 | 4.9 | 7.3 | 8.7 | 5.6 | 0.4 |
-| All | Chemical recycling | 5,324 | 97.2 | 1.9 | 4.4 | 7.4 | 10.7 | 16.6 | 26.4 | 10.9 |
-| All | Battery aging | 93 | 98.9 | 3.6 | 5.5 | 8.3 | 16.6 | 18.5 | 39.1 | 26.1 |
+| Community | Pool | Coverage (%) | P10 | P25 | Median | P75 | P90 | ≥10 (%) | ≥15 (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Polymer aging | 3,791 | 97.8 | 1.0 | 3.1 | 4.9 | 7.3 | 8.7 | 5.6 | 0.4 |
+| Chemical recycling | 5,324 | 97.2 | 1.9 | 4.4 | 7.4 | 10.7 | 16.6 | 26.4 | 10.9 |
+| Battery aging | 93 | 98.9 | 3.6 | 5.5 | 8.3 | 16.6 | 18.5 | 39.1 | 26.1 |
 
-| Scope | Pair | *n* | *U* | *p* | *A* |
-|---|---|---:|---:|---:|---:|
-| All | Polymer aging vs Chemical recycling | 3,708 / 5,175 | 6,298,814.5 | 2.6 × 10^−168^ | 0.328 |
-| All | Polymer aging vs Battery aging | 3,708 / 92 | 89,368.0 | 5.5 × 10^−15^ | 0.262 |
-| All | Chemical recycling vs Battery aging | 5,175 / 92 | 200,002.5 | 0.008 | 0.420 |
+| Pair | *n* | *U* | *p* | *A* |
+|---|---:|---:|---:|---:|
+| Polymer aging vs Chemical recycling | 3,708 / 5,175 | 6,298,814.5 | 2.6 × 10^−168^ | 0.328 |
+| Polymer aging vs Battery aging | 3,708 / 92 | 89,368.0 | 5.5 × 10^−15^ | 0.262 |
+| Chemical recycling vs Battery aging | 5,175 / 92 | 200,002.5 | 0.008 | 0.420 |
 
 ## Table S8. Abstract availability (samples)
 
@@ -437,7 +421,7 @@ Note S1. Offline zero-network reproduction protocol
 
 | Variant | Papers | Median | P25 | P75 | ≥15 (%) | Citing the Chemical recycling sample | Cited by Chemical recycling sample papers | *p* vs Chemical recycling | *p* vs Battery aging |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full sample | 1000 | 4.8 | 2.9 | 7.3 | 0.7 | 11 | 14 | 2.5 × 10^−48^ | 4.3 × 10^−15^ |
+| Full sample | 1,000 | 4.8 | 2.9 | 7.3 | 0.7 | 11 | 14 | 2.5 × 10^−48^ | 4.3 × 10^−15^ |
 | Excluding flagged papers | 914 | 4.8 | 2.8 | 7.3 | 0.7 | 8 | 9 | 4.5 × 10^−48^ | 2.7 × 10^−15^ |
 | Flagged papers only | 86 | 5.3 | 3.1 | 7.4 | 1.2 | 3 | 6 | – | – |
 
@@ -474,23 +458,24 @@ Candidate pairs were identified in the qualifying pools as papers from different
 
 **(b) Shared chemistry, journal values and citation links**
 
-| Case | Polymer | Shared chemistry and main differences | Community | OpenAlex 2yr | SCImago Cites/Doc (2yr) | Citations received | Cites partner | Cited by partner | Refs to the v1 Polymer aging / Chemical recycling / Battery aging samples |
-|---:|---|---|---|---:|---:|---:|---|---|---:|
-| 1 | Epoxy–amine networks (DGEBA-type) | Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links. Full pathways differ (early thermal oxidation vs. chemical oxidative recycling) | Polymer aging | 8.7 | 8.5 | 82 | No | No | 0 / 0 / 0 |
-| 1 |  |  | Chemical recycling | 16.6 | 18.0 | 41 | No | No | 2 / 1 / 0 |
-| 2 | Poly(ethylene terephthalate) (PET) | Shared step: ester-bond hydrolysis of PET. Conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis) | Polymer aging | 8.7 | 8.5 | 23 | No | No | 1 / 0 / 0 |
-| 2 |  |  | Chemical recycling | 10.7 | 10.4 | 570 | No | No | 0 / 0 / 0 |
-| 3 | Poly(ethylene oxide)/poly(ethylene glycol) | Related polyether oxidation chemistry: bulk H2O2 oxidation of PEG vs. interfacial oxidation products (XPS) in a study of Li-dendrite-driven cell failure | Polymer aging | 8.7 | 8.5 | 44 | No | No | 0 / 0 / 0 |
-| 3 |  |  | Battery aging | 16.6 | 18.0 | 90 | No | No | 0 / 0 / 3 |
+| Case | Polymer | Shared chemistry and main differences | Community | OpenAlex 2yr | SCImago Cites/Doc (2yr) | Citations received | Cites partner | Cited by partner |
+|---:|---|---|---|---:|---:|---:|---|---|
+| 1 | Epoxy–amine networks (DGEBA-type) | Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links. Full pathways differ (early thermal oxidation vs. chemical oxidative recycling) | Polymer aging | 8.7 | 8.5 | 82 | No | No |
+| 1 |  |  | Chemical recycling | 16.6 | 18.0 | 41 | No | No |
+| 2 | Poly(ethylene terephthalate) (PET) | Shared step: ester-bond hydrolysis of PET. Conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis) | Polymer aging | 8.7 | 8.5 | 23 | No | No |
+| 2 |  |  | Chemical recycling | 10.7 | 10.4 | 570 | No | No |
+| 3 | Poly(ethylene oxide)/poly(ethylene glycol) | Related polyether oxidation chemistry: bulk H2O2 oxidation of PEG vs. interfacial oxidation products (XPS) in a study of Li-dendrite-driven cell failure | Polymer aging | 8.7 | 8.5 | 44 | No | No |
+| 3 |  |  | Battery aging | 16.6 | 18.0 | 90 | No | No |
 
-*Note.* Crossref titles and author counts match OpenAlex for all six works. *Polymer Degradation and Stability* 183, 109388 carries an online year of 2020 in OpenAlex and an issue year of 2021 in Crossref, and the reference list cites the issue year. Citations received are OpenAlex `cited_by_count` at the time of the original verification. The last column was computed against the earlier samples and is kept for provenance. In the v2 design, the epoxy and PEO/PEG pairs have the non-Polymer aging paper in the random sample, and the other papers are in the qualifying pools.
+*Note.* Crossref titles and author counts match OpenAlex for all six works. *Polymer Degradation and Stability* 183, 109388 carries an online year of 2020 in OpenAlex and an issue year of 2021 in Crossref, and the reference list cites the issue year. Citations received are OpenAlex `cited_by_count` at the time of the original verification. The Chemical recycling paper of case 1 and the Battery aging paper of case 3 are in the random samples, and the other four papers are in the qualifying pools.
 
 ## Note S1. Offline zero-network reproduction protocol
 
 1. Obtain the repository: `git clone https://github.com/Meng-Xiangze/polymer-field-silos.git` and `cd polymer-field-silos`.
 2. Create an environment (Python ≥ 3.11): `python3 -m venv .venv` and `.venv/bin/pip install -r requirements.txt`.
-3. Stage 1 (retrieval and filtering) is documented in `data/queries.md`. The local filter is `data/filter_terms.py`, the driver `scripts/stage1/filter_dedup_sample.py` applies it to `data/raw/derived_records.jsonl`, and the qualifying lists with the seeded sample flags are `results/stage1/qualifying_*.csv`. `scripts/stage1/build_snapshot.py` writes the frozen snapshot to `data/snapshot/`.
-4. The frozen snapshot contains `pool_{aging,catalytic,battery}.jsonl` (9,208 qualifying works) and `works_*.jsonl` (2,093 sampled works) with authorships, `referenced_works` and `abstract_inverted_index`, together with cached OpenAlex Sources records and the matched SCImago 2025 subset. Running the offline scripts in `scripts/` regenerates all tables in this document and Figures 1–6 without network calls.
-5. Expected checkpoints: samples {aging: 1000, catalytic: 1000, battery: 93}, OpenAlex coverage 980 / 968 / 92, paper-level medians 4.8 / 7.6 / 8.3, PDS midpoint percentile in Polymer aging 89.3.
-6. Optional online refresh re-queries the OpenAlex API, and values will then reflect the OpenAlex release current at that time.
+3. Stage 1 (retrieval and filtering) is documented in `data/queries.md`. The local filter is `data/filter_terms.py`, the driver `scripts/stage1/filter_dedup_sample.py` applies it to `data/raw/derived_records.jsonl` (deposited at Zenodo, https://doi.org/10.5281/zenodo.24708400, decompress into `data/raw/`), and the qualifying lists with the seeded sample flags are `results/stage1/qualifying_*.csv`. `scripts/stage1/build_snapshot.py` writes the frozen snapshot to `data/snapshot/`.
+4. The frozen snapshot contains `pool_{aging,catalytic,battery}.jsonl` (9,208 qualifying works) and `works_*.jsonl` (2,093 sampled works) with authorships, `referenced_works` and `abstract_inverted_index`, together with cached OpenAlex Sources records. These files are deposited at Zenodo (https://doi.org/10.5281/zenodo.24708400). Download them and decompress the snapshot files into `data/snapshot/`. Running the offline scripts in `scripts/` regenerates all tables in this document and Figures 1–6 without network calls.
+5. SCImago Journal & Country Rank data are not redistributed. Download the 2025 edition from https://www.scimagojr.com/journalrank.php (Year 2025, all other filters at their defaults, 'Download data') and save the semicolon-separated export unchanged as `data/scimagojr_2025.csv`. The scripts normalize every ISSN listed by SCImago and every ISSN-L and ISSN of the cached OpenAlex Sources records, take the first SCImago record matching each journal, and assign each paper the Cites / Doc. (2years) and SJR values of its journal. Without this file, the scripts that need SCImago values stop with an explanatory message.
+6. Expected checkpoints: samples {aging: 1000, catalytic: 1000, battery: 93}, OpenAlex coverage 980 / 968 / 92, paper-level medians 4.8 / 7.6 / 8.3, PDS midpoint percentile in Polymer aging 89.3.
+7. Optional online refresh re-queries the OpenAlex API, and values will then reflect the OpenAlex release current at that time.
 
