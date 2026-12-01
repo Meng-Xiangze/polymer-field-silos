@@ -65,11 +65,21 @@ def _draw_springer_mark(ax, cx, cy, scale, fg, fonts, max_width=None):
             color=fg, zorder=7, clip_on=False)
 
 
+def _draw_tup_mark(ax, cx, cy, scale, fg, fonts, max_width=None):
+    """Original typographic TSINGHUA UNIVERSITY PRESS masthead (not the official logo). Nano Research has been
+    published by Tsinghua University Press since Volume 18 (2025), after leaving Springer Nature."""
+    fs = aji._mark_fs(scale, 8.2); ptd = aji._pt_to_data(ax)
+    if max_width is not None and ptd:
+        fs = aji._fit_fontsize(ax, "TSINGHUA UNIVERSITY PRESS", fonts["mark"], fs, 0.9 * max_width / ptd, min_fs=4.8)
+    ax.text(cx, cy, "TSINGHUA UNIVERSITY PRESS", ha="center", va="center", fontsize=fs, fontproperties=fonts["mark"],
+            color=fg, zorder=7, clip_on=False)
+
+
 _orig_mark = aji._draw_publisher_mark
 
 
 def _mark(ax, publisher, cx, cy, scale, fg, fonts, max_width=None):
-    extra = {"springer": _draw_springer_mark, "acs": _draw_acs_mark, "interp": _draw_interp_mark, "interp_zh": _draw_interp_mark_zh}
+    extra = {"springer": _draw_springer_mark, "tup": _draw_tup_mark, "acs": _draw_acs_mark, "interp": _draw_interp_mark, "interp_zh": _draw_interp_mark_zh}
     if publisher in extra:
         return extra[publisher](ax, cx, cy, scale, fg, fonts, max_width)
     return _orig_mark(ax, publisher, cx, cy, scale, fg, fonts, max_width)
@@ -98,7 +108,7 @@ POLYMER = dict(lines_en=("POLYMER",), lines_zh=("聚合物",), kicker_en="", kic
 JAAP = dict(lines_en=("JOURNAL OF", "ANALYTICAL", "AND APPLIED", "PYROLYSIS"), lines_zh=("分析与应用", "热解学报"),
             kicker_en="", kicker_zh="", bg="#3A2418", fg="#F4F1EA", accent="#E0C983", publisher="elsevier")
 NANORES = dict(lines_en=("NANO", "RESEARCH"), lines_zh=("纳米研究",), kicker_en="", kicker_zh="",
-               bg="#13283F", fg="#F4F1EA", accent="#E0C983", publisher="springer")
+               bg="#13283F", fg="#F4F1EA", accent="#E0C983", publisher="tup")
 JECE = dict(lines_en=("JOURNAL OF", "ENVIRONMENTAL", "CHEMICAL", "ENGINEERING"), lines_zh=("环境化学", "工程杂志"),
             kicker_en="", kicker_zh="", bg="#1F3A2E", fg="#F4F1EA", accent="#E0C983", publisher="elsevier")
 SMALL = dict(lines_en=("SMALL",), lines_zh=("SMALL",), kicker_en="", kicker_zh="",
@@ -159,28 +169,20 @@ def build(en):
     setup_style()
     papers, _, _ = v2.sample_papers()
     a = [EQ[("all", c)] for c in ("Polymer aging", "Chemical recycling", "Battery aging")]
-    b = [EQ[("excl_PDS", c)] for c in ("Polymer aging", "Chemical recycling", "Battery aging")]
     pds = REF[("Polymer Degradation and Stability", "Polymer aging")]
-    pa, pb = a[0]["pds_pct_mid"], b[0]["pds_pct_mid"]
+    pa = a[0]["pds_pct_mid"]
     def jv(r): return float(r["nearest1"].split(" (")[1].split(";")[0])
     row_a, info_a = anchor_row(papers, "Polymer Degradation and Stability", en)
     interp = dict(INTERP); interp["publisher"] = "interp" if en else "interp_zh"
-    row_b = [spec(PDS, pds["value"], f"Polymer aging (excl. PDS)\nPDS value at the\n{ordn(pb)} percentile",
-                  f"聚合物老化（除 PDS）\nPDS 值位于\n第 {f1(pb)} 百分位"),
-             spec(ANGEW, jv(b[1]), f"Chemical recycling\n{ordn(pb)} percentile", f"化学回收\n第 {f1(pb)} 百分位"),
-             spec(interp, b[2]["value_at_pct"], f"Battery aging\n{ordn(pb)} percentile\n(interpolated)",
-                  f"电池老化\n第 {f1(pb)} 百分位\n（插值）")]
     row_c, info_c = anchor_row(papers, "Polymer", en)
     row_d, info_d = anchor_row(papers, "Macromolecules", en)
     if en:
         print(json.dumps({"a": info_a, "c": info_c, "d": info_d}, indent=1))
         t_a = f"Same percentile as PDS ({f1(pa)}, midpoint in Polymer aging)"
-        t_b = f"Same percentile as PDS with PDS papers excluded ({f1(pb)})"
         t_c = f"Same percentile as Polymer ({f1(info_c['p_mid'])}, midpoint in Polymer aging)"
         t_d = f"Same percentile as Macromolecules ({f1(info_d['p_mid'])}, midpoint in Polymer aging)"
     else:
         t_a = f"与聚合物老化中 PDS 相同百分位的期刊（第 {f1(pa)} 百分位，中点）"
-        t_b = f"排除 PDS 论文后与 PDS 相同百分位（第 {f1(pb)} 百分位）"
         t_c = f"与聚合物老化中 Polymer 相同百分位的期刊（第 {f1(info_c['p_mid'])} 百分位，中点）"
         t_d = f"与聚合物老化中 Macromolecules 相同百分位的期刊（第 {f1(info_d['p_mid'])} 百分位，中点）"
     rows = [(row_a, "a", t_a), (row_c, "b", t_c), (row_d, "c", t_d)]

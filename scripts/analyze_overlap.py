@@ -175,6 +175,29 @@ RE_FUELCELL = re.compile(
 )
 
 
+_DUP_MAP: dict | None = None
+
+
+def _dup_map() -> dict:
+    """Dropped duplicate Work ID -> kept Work ID (stage-1 deduplication, incl. the Angewandte DE/International merge)."""
+    global _DUP_MAP
+    if _DUP_MAP is None:
+        p = ROOT / "results" / "stage1" / "duplicates_removed.csv"
+        _DUP_MAP = {}
+        if not p.exists():
+            raise FileNotFoundError(f"Missing deduplication map {p}")
+        if True:
+            for r in csv.DictReader(p.open(encoding="utf-8")):
+                _DUP_MAP[r["dropped"].rstrip("/").split("/")[-1]] = r["kept"].rstrip("/").split("/")[-1]
+    return _DUP_MAP
+
+
+def canon_ref(oid: str | None) -> str | None:
+    """norm_id, then remap a reference to a removed duplicate onto the kept record."""
+    i = norm_id(oid)
+    return _dup_map().get(i, i) if i else None
+
+
 def norm_id(oid: str | None) -> str | None:
     if not oid:
         return None
@@ -461,7 +484,7 @@ def compute(trimmed: dict[str, list[dict]]) -> dict:
 
     refs_by_field = {
         f: [
-            {norm_id(r) for r in (w.get("referenced_works") or []) if norm_id(r)}
+            {canon_ref(r) for r in (w.get("referenced_works") or []) if canon_ref(r)}
             for w in trimmed[f]
         ]
         for f in FIELD_ORDER

@@ -170,7 +170,7 @@ def load_works() -> dict[str, list[dict]]:
             w["wid"] = wid
             w["title_text"] = titles[wid]["title"]
             w["abstract_text"] = amo.reconstruct_abstract(w.get("abstract_inverted_index"))
-            w["refs"] = {ao.norm_id(r) for r in (w.get("referenced_works") or []) if ao.norm_id(r)} - {wid}
+            w["refs"] = {ao.canon_ref(r) for r in (w.get("referenced_works") or []) if ao.canon_ref(r)} - {wid}
             rows.append(w)
         out[f] = rows
     return out

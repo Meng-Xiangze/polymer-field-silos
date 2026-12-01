@@ -94,6 +94,9 @@ def main() -> None:
         print("Stopped after step 3. Outputs for Figures 1 to 3 are complete.", flush=True)
         raise SystemExit(1)
     aji.main([])
+    # Redraw Figure 3: its rows are sorted by the journal values written in step 4
+    # (results/journal_impact_by_journal.csv), which do not exist yet on a first run.
+    aj.main()
 
     # 5. Sensitivity analyses (similarity decomposition, citation breadth vs.
     # intensity, strict battery subset, aging–recycling boundary audit,

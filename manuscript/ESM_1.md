@@ -34,7 +34,7 @@ Note S1. Offline zero-network reproduction protocol
 
 | Step | Rule |
 |---|---|
-| Server retrieval | OpenAlex Works API, retrieved 1 December 2026. Filter `publication_year:2020-2026`, `type:article\|review`, `language:en`, and `title_and_abstract.search` with a three-class inclusion query (material AND community context AND aging or degradation). No journal seeding, no citation snowball. Paging by `page=`, partitioned by year. Full query strings are deposited in `data/queries.md` |
+| Server retrieval | OpenAlex Works API, retrieved 1 December 2026. Filter `publication_year:2020-2026`, `type:article\|review`, `language:en`, and `title_and_abstract.search` with a three-class inclusion query (material AND community context AND aging or degradation). No journal seeding, no citation snowball. Paging by `page=`, partitioned by publication year, with half-year partitions for 2025 and 2026, so that every partition stayed below the 10,000-result limit of page-based paging (largest partition 8,515 records). Every partition was retrieved in full (retrieved count equal to the OpenAlex meta count). Full query strings are deposited in `data/queries.md` |
 | Local qualification | Applied to the union of the three deduplicated server sets, so a record retrieved by one query can qualify for another community. On the served title and reconstructed abstract, all three classes must match. A title hit scores 2 and each abstract mention 1. Every class needs a score of at least 2, and the community-defining class must appear in the title or at least three times in the abstract. Records without a served abstract qualify only if the title alone matches all three classes |
 | Shared exclusions | Biomedical and human aging, agriculture, metal-alloy aging, cement, asphalt and construction materials, heritage stone, electronics and radio frequency, remote sensing, food and beverage, molecular biology, photocatalytic water treatment, sol and solution aging, oil pollutants, organic photochemistry and hydrogen evolution |
 | Polymer aging exclusions | Recycling intent (any Chemical recycling context term), battery and fuel-cell contexts, microplastic environmental toxicity, microplastic analytics, physical aging of polymer glasses and membranes, processing studies without an aging title, ablation and thermal protection, CO~2~ capture |
@@ -93,6 +93,8 @@ Note S1. Offline zero-network reproduction protocol
 | Chemical recycling | biological enzymatic route 536, photocatalysis water treatment 256, biomedical human 151, cement construction 149, metal alloy aging 125, agriculture 74, biopolymer substrate title 69, biopolymer feedstock 56, biopolymer only 54, food beverage 39, organic photochem h2 39, self immolative 37, biological glycolysis 18, biology molecular 13, battery component 11, electronics rf 10, heritage stone 10, remote sensing 4 |
 | Battery aging | no polymer component in title 21, cement construction 7, biomedical human 7, metal alloy aging 6, battery recycling 6, photocatalysis water treatment 4, remote sensing 2, pan active material title 2, food beverage 2, capacitor only title 1 |
 
+*Boundary example (recycling-intent exclusion).* Two papers on FeCl~3~-mediated, light-driven aerobic oxidation of polystyrene to benzoic acid show how the rule handles the boundary between Polymer aging and Chemical recycling. One is titled as chemical upcycling (Oh & Stache, 2022, *J. Am. Chem. Soc.*, https://doi.org/10.1021/jacs.2c01411) and qualifies for Chemical recycling. The other is titled as oxidative degradation (Zhang et al., 2024, *Synlett*, https://doi.org/10.1055/a-2201-3964) and would be assigned to Polymer aging on its title alone. Its abstract states a recycling purpose, so the recycling-intent exclusion removes it from Polymer aging, and it does not reach the salience threshold of the Chemical recycling context class. Community membership thus follows the stated purpose of a work rather than its title wording, and borderline records of this kind are left out rather than assigned to the wrong community.
+
 ## Table S2. Author overlap and directed cross-citation
 
 **(a) Set sizes**
@@ -120,7 +122,7 @@ Note S1. Offline zero-network reproduction protocol
 | Polymer aging | Chemical recycling | 34 (3.4) | 59 | 0.15 | 36 |
 | Polymer aging | Battery aging | 0 (0.0) | 0 | 0.00 | 36 |
 | Chemical recycling | Polymer aging | 44 (4.4) | 59 | 0.11 | 48 |
-| Chemical recycling | Chemical recycling | 803 (80.3) | 7,615 | 13.57 | 48 |
+| Chemical recycling | Chemical recycling | 803 (80.3) | 7,633 | 13.61 | 48 |
 | Chemical recycling | Battery aging | 0 (0.0) | 0 | 0.00 | 48 |
 | Battery aging | Polymer aging | 0 (0.0) | 0 | 0.00 | 51 |
 | Battery aging | Chemical recycling | 0 (0.0) | 0 | 0.00 | 51 |
@@ -134,13 +136,13 @@ Note S1. Offline zero-network reproduction protocol
 | Polymer aging | Chemical recycling | 11 (1.1) | 17 | 0.04 | 1.55 |
 | Polymer aging | Battery aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Chemical recycling | Polymer aging | 14 (1.4) | 15 | 0.03 | 1.07 |
-| Chemical recycling | Chemical recycling | 534 (53.4) | 1,385 | 2.47 | 2.59 |
+| Chemical recycling | Chemical recycling | 536 (53.6) | 1,389 | 2.48 | 2.59 |
 | Chemical recycling | Battery aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Battery aging | Polymer aging | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Battery aging | Chemical recycling | 0 (0.0) | 0 | 0.00 | 0.00 |
 | Battery aging | Battery aging | 31 (33.3) | 58 | 1.02 | 1.87 |
 
-*Note.* PI = corresponding author(s), else last author. Rates within random samples are mechanically lower than rates to the complete pools, so the main text reports panel (c).
+*Note.* PI = corresponding author(s), else last author. References to records removed as duplicates in Table S1 (including *Angewandte* edition twins) are counted as references to the kept record. Rates within random samples are mechanically lower than rates to the complete pools, so the main text reports panel (c).
 
 ## Table S3. Shared principal-investigator identifiers
 
@@ -158,7 +160,7 @@ Note S1. Offline zero-network reproduction protocol
 | Polymer aging vs Chemical recycling | A5100711346 | Yu‐Zhong Wang |
 | Chemical recycling vs Battery aging | A5057352058 | Wei‐Hsin Chen |
 
-*Note.* No author identifier appears in all three samples. Identifiers were not manually disambiguated. Common names can merge distinct people in OpenAlex, so the shared counts are upper bounds.
+*Note.* No author identifier appears in all three samples. Identifiers were not manually disambiguated. Common names can merge distinct people in OpenAlex, which inflates the shared counts, and one person can be split across several identifiers, which deflates them, so the counts may be biased in either direction.
 
 ## Table S4. Method and research-object dictionary, abstract-reported prevalence (%) and decomposed similarity
 
@@ -232,7 +234,7 @@ Note S1. Offline zero-network reproduction protocol
 | Polymer aging vs Battery aging | 54.7 |
 | Chemical recycling vs Battery aging | 22.2 |
 
-*Note.* Denominators are papers with a non-empty reconstructed abstract. An item is present in a community if its prevalence is at least 5% or at least three papers mention it. Cells give prevalence (%) and count. Because the corpus definition also reads abstracts, process items that overlap the selection classes (oxidation, hydrolysis, depolymerization) partly reflect the definitions.
+*Note.* Denominators are papers with a non-empty reconstructed abstract. An item is present in a community if its prevalence is at least 5% or at least three papers mention it. Cells give prevalence (%) and count. Patterns are Python regular expressions matched case-insensitively, where `\b` marks a word boundary and `·` separates alternative patterns of one item. Because the corpus definition also reads abstracts, process items that overlap the selection classes (oxidation, hydrolysis, depolymerization) partly reflect the definitions.
 
 ## Table S5. Top 12 journals per community with journal impact values
 
@@ -346,7 +348,7 @@ Note S1. Offline zero-network reproduction protocol
 
 **(e) Percentile matching (OpenAlex 2-yr citedness)**
 
-| Community | *n* | PDS block (percentile range) | Midpoint percentile | Value at that percentile | Nearest journals (value, papers) |
+| Community | *n* | PDS block in Polymer aging (percentile range) | Midpoint percentile | Value at that percentile | Nearest journals (value, papers) |
 |---|---:|---|---:|---:|---|
 | Polymer aging | 980 | 86.7–91.9 | 89.3 | 8.7 | Polymer Degradation and Stability (8.7, n=51), Fuel (8.8, n=1), NanoImpact (8.8, n=1) |
 | Chemical recycling | 968 | 86.7–91.9 | 89.3 | 16.6 | Angewandte Chemie International Edition (16.6, n=27), Journal of Energy Chemistry (16.6, n=5), Accounts of Chemical Research (16.7, n=2) |
@@ -460,7 +462,7 @@ Candidate pairs were identified in the qualifying pools as papers from different
 
 | Case | Polymer | Shared chemistry and main differences | Community | OpenAlex 2yr | SCImago Cites/Doc (2yr) | Citations received | Cites partner | Cited by partner |
 |---:|---|---|---|---:|---:|---:|---|---|
-| 1 | Epoxy–amine networks (DGEBA-type) | Shared steps: oxidative C–N and C–C bond cleavage at amine cross-links. Full pathways differ (early thermal oxidation vs. chemical oxidative recycling) | Polymer aging | 8.7 | 8.5 | 82 | No | No |
+| 1 | Epoxy–amine networks (DGEBA-type) | Shared chemistry: oxidation of amine cross-links in epoxy networks. Full pathways differ (early thermal oxidation vs. chemical oxidative recycling) | Polymer aging | 8.7 | 8.5 | 82 | No | No |
 | 1 |  |  | Chemical recycling | 16.6 | 18.0 | 41 | No | No |
 | 2 | Poly(ethylene terephthalate) (PET) | Shared step: ester-bond hydrolysis of PET. Conditions differ (long-term hydrolytic aging vs. catalyst-free alkaline hydrolysis) | Polymer aging | 8.7 | 8.5 | 23 | No | No |
 | 2 |  |  | Chemical recycling | 10.7 | 10.4 | 570 | No | No |

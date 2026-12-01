@@ -4,7 +4,7 @@ Data, code, figures and manuscript text for the Scientometrics submission *One c
 
 Three polymer degradation communities, **Polymer aging**, **Chemical recycling** and **Battery aging**, share chain scission, oxidation and hydrolysis chemistry but differ in application framing. The study compares their authors, citations, methods, journals and journal citedness using OpenAlex works published 2020–2026.
 
-This version replaces the earlier pilot (seeded, PDS-anchored corpus of 400 / 309 / 264 papers, up to commit `fb6a414`). One symmetric retrieval and filter rule is now applied to all three communities.
+This version replaces the earlier pilot (seeded, PDS-anchored corpus of 400 / 309 / 264 papers, up to commit `fb6a414`). A common retrieval and filtering framework is now applied to all three communities (Battery aging carries one additional title condition).
 
 ## Layout
 
@@ -68,8 +68,11 @@ python scripts/stage1/prep.py                                           # data/r
 python scripts/stage1/filter_dedup_sample.py                            # results/stage1/
 python scripts/stage1/build_snapshot.py                                 # data/snapshot/
 python scripts/reproduce_offline.py                                     # offline analyses and figures
+python scripts/cross_citation_pools.py                                  # citation to the full pools (Table S2c)
 python scripts/impact_stats.py && python scripts/plot_impact.py && python scripts/plot_journal_cards.py
 ```
+
+**Offline from the Zenodo deposit.** Unpack the deposit as its README describes, skip the `pull.py`, `pull_by_id.py`, `prep.py` and `build_snapshot.py` steps, and start at `filter_dedup_sample.py`, which rebuilds `results/stage1/` (including the deduplication map `duplicates_removed.csv`) from `data/raw/derived_records.jsonl`.
 
 **Not tracked.** PNG, PDF and DOCX renderings are not tracked; the scripts write PNG/PDF next to the SVGs in `figures/`. The Polymer aging and Chemical recycling snapshots (`data/snapshot/pool_aging.jsonl`, `pool_catalytic.jsonl`, `works_aging.jsonl`, `works_catalytic.jsonl`, 11–68 MB each) and the raw API pulls are too large for this repository. They are deposited, gzipped and together with `data/raw/derived_records.jsonl` and the cached OpenAlex Sources records, at Zenodo (https://doi.org/10.5281/zenodo.24708400). Alternatively, rebuild them with the Stage 1 steps above, or refetch the exact records by the OpenAlex IDs listed in `results/stage1/qualifying_*.csv` (sample flag `in_sample`). SCImago data are not redistributed (see **SCImago data** below).
 

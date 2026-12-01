@@ -5,14 +5,16 @@ R = Path(__file__).resolve().parent.parent; P = R / "data" / "snapshot"
 F = ["aging", "catalytic", "battery"]
 pool = {f: {json.loads(l)["id"] for l in open(P / f"pool_{f}.jsonl")} for f in F}
 samp = {f: [json.loads(l) for l in open(P / f"works_{f}.jsonl")] for f in F}
+# references to removed duplicates are remapped to the kept record (stage-1 deduplication)
+DUP = {r["dropped"]: r["kept"] for r in csv.DictReader(open(R / "results" / "stage1" / "duplicates_removed.csv", encoding="utf-8"))}
 rows = []
 for a in F:
-    refs_n = [len(w.get("referenced_works") or []) for w in samp[a]]
+    refs_n = [len({DUP.get(r, r) for r in (w.get("referenced_works") or [])}) for w in samp[a]]
     tot = sum(refs_n)
     for b in F:
         citing = 0; m = 0
         for w in samp[a]:
-            k = sum(1 for r in (w.get("referenced_works") or []) if r in pool[b] and r != w["id"])
+            k = len({DUP.get(r, r) for r in (w.get("referenced_works") or [])} & pool[b] - {w["id"]})
             m += k; citing += k > 0
         rows.append({"citing_sample": a, "cited_pool": b, "n_citing_papers": len(samp[a]), "pool_size": len(pool[b]),
                      "papers_citing": citing, "paper_frac": citing / len(samp[a]), "matching_refs": m, "total_refs": tot,
