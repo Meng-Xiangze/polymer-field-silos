@@ -81,7 +81,7 @@ def fig4(papers, en):
     POS = aji.POS; GROUP_MID = aji.GROUP_MID
     data = {(f, e): v2.vals(papers, f, e) for f in F for e in (False, True)}
     fig = plt.figure(figsize=(7.2, 4.05), dpi=600); fig.patch.set_facecolor("white")
-    y0, h = 0.175, 0.645; title_y = 0.965; gap = 0.018; h_top = 0.060; h_bot = h - h_top - gap  # lower 0-30 ~88%, values above 30 compressed into ~9%
+    y0, h = 0.175, 0.645; title_y = 0.965; gap = 0.0; h_top = 0.096; h_bot = h - h_top - gap  # Origin-style break at 30: lower 0-30 and compressed upper 30-60 (~15%) abut
     left_a, width_a = 0.086, 0.515; left_b, width_b = 0.682, 0.240
     ax_bot = fig.add_axes([left_a, y0, width_a, h_bot])
     ax_top = fig.add_axes([left_a, y0 + h_bot + gap, width_a, h_top], sharex=ax_bot)
@@ -94,12 +94,25 @@ def fig4(papers, en):
         for f, e, x, filled in series:
             _raincloud_v1(ax, x, data[(f, e)], FIELD_COLORS[f], rng_i, filled=filled)
         ax.set_xlim(-0.45, 2.45); ax.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0); ax.set_axisbelow(True); thin_spines(ax)
-    ax_bot.set_ylim(0, 30.5); ax_bot.set_yticks([0, 5, 10, 15, 20, 25, 30])
-    ax_top.set_ylim(31, 63); ax_top.set_yticks([40, 60])
+    ax_bot.set_ylim(0, 30); ax_bot.set_yticks([0, 5, 10, 15, 20, 25, 30])
+    ax_top.set_ylim(30, max(60.0, float(np.ceil(max(np.max(v) for v in data.values()))))); ax_top.set_yticks([40, 50, 60])
+    # every point fully visible: each segment keeps only its own points (<=30 lower, >30 upper), drawn unclipped
+    from matplotlib.collections import PathCollection as _PC
+    for _ax, _keep in ((ax_bot, lambda y: y <= 30.0), (ax_top, lambda y: y > 30.0)):
+        for _c in _ax.collections:
+            if isinstance(_c, _PC):
+                _o = _c.get_offsets(); _c.set_offsets(_o[_keep(np.asarray(_o)[:, 1])]); _c.set_clip_on(False)
     ax_top.spines["bottom"].set_visible(False); ax_top.tick_params(axis="x", bottom=False, labelbottom=False)
-    d_brk = 0.012; brk_kw = dict(transform=ax_top.transAxes, color="#444444", clip_on=False, lw=0.7)
-    ax_top.plot((-d_brk, +d_brk), (-0.06 * 0.145 / h_top, +0.06 * 0.145 / h_top), **brk_kw)
-    brk_kw.update(transform=ax_bot.transAxes); ax_bot.plot((-d_brk, +d_brk), (1 - 0.018 * 0.482 / h_bot, 1 + 0.018 * 0.482 / h_bot), **brk_kw)
+    # one double-slash break mark on the y-axis at 30 (segments abut, single axis line)
+    from matplotlib.patches import Polygon as _Poly
+    _W, _H = fig.get_size_inches(); _xb, _yb = left_a, y0 + h_bot
+    _fx, _fy, _sep = 0.055 / _W, 0.030 / _H, 0.026 / _H
+    fig.patches.append(_Poly([(_xb - _fx, _yb - _fy - _sep / 2), (_xb + _fx, _yb + _fy - _sep / 2),
+                              (_xb + _fx, _yb + _fy + _sep / 2), (_xb - _fx, _yb - _fy + _sep / 2)],
+                             closed=True, transform=fig.transFigure, facecolor="white", edgecolor="none", zorder=10))
+    for _d in (-_sep / 2, _sep / 2):
+        fig.lines.append(plt.Line2D((_xb - _fx, _xb + _fx), (_yb - _fy + _d, _yb + _fy + _d), transform=fig.transFigure,
+                                    color="#444444", lw=0.7, zorder=11))
     ax_bot.axhline(8.72, color="#555555", lw=0.7, ls="--", zorder=1.5)
     ax_bot.axhline(5.85, color="#555555", lw=0.7, ls=(0, (4, 1.5, 1, 1.5)), zorder=1.5)
     ax_bot.axhline(15.0, color="#333333", lw=0.7, ls=":", alpha=0.95, zorder=1.5)
@@ -108,9 +121,9 @@ def fig4(papers, en):
     aji._median_callout(ax_bot, 0.5, 5.85, mac_lab.replace(" (", "\n("), ha="center", va="top", dy=-0.42)
     a, c, b = data[("aging", False)], data[("catalytic", False)], data[("battery", False)]
     p_ac, p_ab, p_cb = (mannwhitneyu(x1, x2).pvalue for x1, x2 in ((a, c), (a, b), (c, b)))
-    aji._bracket(ax_top, POS["aging_all"], POS["catalytic_all"], 68.5, aji.stars(p_ac), dh=4.6)
-    aji._bracket(ax_top, POS["catalytic_all"], POS["battery_all"], 68.5, aji.stars(p_cb), dh=4.6)
-    aji._bracket(ax_top, POS["aging_all"], POS["battery_all"], 83.0, aji.stars(p_ab), dh=4.6)
+    aji._bracket(ax_top, POS["aging_all"], POS["catalytic_all"], 63.5, aji.stars(p_ac), dh=2.7)
+    aji._bracket(ax_top, POS["catalytic_all"], POS["battery_all"], 63.5, aji.stars(p_cb), dh=2.7)
+    aji._bracket(ax_top, POS["aging_all"], POS["battery_all"], 72.0, aji.stars(p_ab), dh=2.7)
     print("Fig4 stars", aji.stars(p_ac), aji.stars(p_ab), aji.stars(p_cb), f"{p_ac:.2g} {p_ab:.2g} {p_cb:.3g}")
     ax_bot.set_xticks([POS["aging_all"], POS["catalytic_all"], POS["battery_all"]])
     ax_bot.set_xticklabels([field_labs[f] for f in F], fontsize=8.0, linespacing=0.95)
