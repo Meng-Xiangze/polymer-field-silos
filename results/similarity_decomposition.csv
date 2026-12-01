@@ -1,19 +1,19 @@
 item_set,item_set_label,n_items,pair,cosine,weighted_jaccard,n_shared_present,n_union_present,set_jaccard,dot,prevalence_a,prevalence_b,share_of_dot_product_pct
-methods_all,All methods,20,aging|catalytic,0.777152,0.167448,7,17,0.411765,0.045588,,,
-methods_all,All methods,20,aging|battery,0.247508,0.155909,5,17,0.294118,0.117807,,,
-methods_all,All methods,20,catalytic|battery,0.341623,0.106691,2,10,0.200000,0.032419,,,
-methods_excl_mechanical,Methods excluding mechanical testing,19,aging|catalytic,0.565568,0.150745,6,16,0.375000,0.016382,,,
-methods_excl_mechanical,Methods excluding mechanical testing,19,aging|battery,0.071010,0.057854,4,16,0.250000,0.024201,,,
-methods_excl_mechanical,Methods excluding mechanical testing,19,catalytic|battery,0.187495,0.056938,1,9,0.111111,0.011186,,,
-objects_polymer_families,Polymer material families,7,aging|catalytic,0.858940,0.532099,5,5,1.000000,0.185363,,,
-objects_polymer_families,Polymer material families,7,aging|battery,0.456232,0.235967,3,7,0.428571,0.057321,,,
-objects_polymer_families,Polymer material families,7,catalytic|battery,0.277603,0.128758,3,7,0.428571,0.059941,,,
-objects_physicochemical,Physicochemical processes and properties,7,aging|catalytic,0.203562,0.144973,5,7,0.714286,0.059097,,,
-objects_physicochemical,Physicochemical processes and properties,7,aging|battery,0.239371,0.257170,5,7,0.714286,0.107864,,,
-objects_physicochemical,Physicochemical processes and properties,7,catalytic|battery,0.084211,0.086357,3,7,0.428571,0.022719,,,
-objects_all,All research objects,14,aging|catalytic,0.423932,0.310531,10,12,0.833333,0.244460,,,
-objects_all,All research objects,14,aging|battery,0.286520,0.249040,8,14,0.571429,0.165185,,,
-objects_all,All research objects,14,catalytic|battery,0.151788,0.108126,6,14,0.428571,0.082659,,,
-mechanical_contribution,Mechanical testing share of method dot product,1,aging|catalytic,,,,,,0.045588,0.358824,0.081395,64.066017
-mechanical_contribution,Mechanical testing share of method dot product,1,aging|battery,,,,,,0.117807,0.358824,0.260870,79.457259
-mechanical_contribution,Mechanical testing share of method dot product,1,catalytic|battery,,,,,,0.032419,0.081395,0.260870,65.497076
+methods_all,All methods,20,aging|catalytic,0.857247,0.349059,18,19,0.947368,0.083027,,,
+methods_all,All methods,20,aging|battery,0.209791,0.166568,7,19,0.368421,0.081125,,,
+methods_all,All methods,20,catalytic|battery,0.373881,0.270942,7,18,0.388889,0.049035,,,
+methods_excl_mechanical,Methods excluding mechanical testing,19,aging|catalytic,0.804814,0.394215,17,18,0.944444,0.036842,,,
+methods_excl_mechanical,Methods excluding mechanical testing,19,aging|battery,0.164424,0.149615,6,18,0.333333,0.036762,,,
+methods_excl_mechanical,Methods excluding mechanical testing,19,catalytic|battery,0.363055,0.217413,6,17,0.352941,0.038146,,,
+objects_polymer_families,Polymer material families,7,aging|catalytic,0.821722,0.454358,6,7,0.857143,0.169928,,,
+objects_polymer_families,Polymer material families,7,aging|battery,0.422049,0.259891,5,7,0.714286,0.065378,,,
+objects_polymer_families,Polymer material families,7,catalytic|battery,0.261993,0.141453,4,7,0.571429,0.066302,,,
+objects_physicochemical,Physicochemical processes and properties,7,aging|catalytic,0.450910,0.302433,7,7,1.000000,0.059402,,,
+objects_physicochemical,Physicochemical processes and properties,7,aging|battery,0.531396,0.312545,6,7,0.857143,0.123996,,,
+objects_physicochemical,Physicochemical processes and properties,7,catalytic|battery,0.192527,0.203858,6,7,0.857143,0.039863,,,
+objects_all,All research objects,14,aging|catalytic,0.648453,0.379867,13,14,0.928571,0.229330,,,
+objects_all,All research objects,14,aging|battery,0.484128,0.287308,11,14,0.785714,0.189374,,,
+objects_all,All research objects,14,catalytic|battery,0.211079,0.168123,10,14,0.714286,0.106164,,,
+mechanical_contribution,Mechanical testing share of method dot product,1,aging|catalytic,,,,,,0.083027,0.433766,0.106475,55.626575
+mechanical_contribution,Mechanical testing share of method dot product,1,aging|battery,,,,,,0.081125,0.433766,0.102273,54.684373
+mechanical_contribution,Mechanical testing share of method dot product,1,catalytic|battery,,,,,,0.049035,0.106475,0.102273,22.207402
