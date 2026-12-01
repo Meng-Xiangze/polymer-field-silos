@@ -1,0 +1,4 @@
+scope,community,n_with_metric,pds_value,pds_pct_lt,pds_pct_le,pds_pct_mid,value_at_pct,nearest1,nearest2,nearest3
+all,Polymer aging,980,8.72,86.73469387755102,91.93877551020408,89.33673469387755,8.72,Polymer Degradation and Stability (8.7; n=51),Fuel (8.8; n=1),NanoImpact (8.8; n=1)
+all,Chemical recycling,968,8.72,86.73469387755102,91.93877551020408,89.33673469387755,16.64,Angewandte Chemie International Edition (16.6; n=27),Journal of Energy Chemistry (16.6; n=5),Accounts of Chemical Research (16.7; n=2)
+all,Battery aging,92,8.72,86.73469387755102,91.93877551020408,89.33673469387755,18.54,Advanced Functional Materials (18.5; n=7),Carbon Energy (17.2; n=1),Angewandte Chemie International Edition (16.6; n=7)

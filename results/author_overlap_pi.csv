@@ -1,5 +1,5 @@
 kind,field_a,field_b,n_a,n_b,intersection,union,pct_of_smaller,jaccard
-pi_corr_or_last,aging,catalytic,432,392,6,818,1.5306,0.007335
-pi_corr_or_last,aging,battery,432,412,4,840,0.9709,0.004762
-pi_corr_or_last,catalytic,battery,392,412,3,801,0.7653,0.003745
+pi_corr_or_last,aging,catalytic,1091,1156,10,2237,0.9166,0.004470
+pi_corr_or_last,aging,battery,1091,144,0,1235,0.0000,0.000000
+pi_corr_or_last,catalytic,battery,1156,144,1,1299,0.6944,0.000770
 pi_corr_or_last,aging+catalytic+battery,,,,0,,,

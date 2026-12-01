@@ -1,0 +1,6 @@
+| *Polymer* (5.0) | Polymer aging | 980 | 51.9–53.6 | 52.8 | 5.0 | Polymer (5.0, n=12), Applied Sciences (5.0, n=4), ACS ES&T Water (4.9, n=1) |
+| *Polymer* (5.0) | Chemical recycling | 968 | 51.9–53.6 | 52.8 | 7.6 | Journal of Analytical and Applied Pyrolysis (7.6, n=31), Journal of the Taiwan Institute of Chemical Engineers (7.7, n=2), Chem & Bio Engineering (7.7, n=1) |
+| *Polymer* (5.0) | Battery aging | 92 | 51.9–53.6 | 52.8 | 8.9 | Nano Research (8.9, n=3), Journal of Power Sources (9.1, n=1), Journal of Materials Chemistry A (9.2, n=3) |
+| *Macromolecules* (5.9) | Polymer aging | 980 | 61.9–62.2 | 62.1 | 5.9 | Macromolecules (5.9, n=3), Advances in Polymer Technology (5.8, n=1), Journal of Sound and Vibration (5.9, n=1) |
+| *Macromolecules* (5.9) | Chemical recycling | 968 | 61.9–62.2 | 62.1 | 8.5 | Journal of environmental chemical engineering (8.5, n=24), Fuel Processing Technology (8.4, n=9), Environmental Pollution (8.6, n=2) |
+| *Macromolecules* (5.9) | Battery aging | 92 | 61.9–62.2 | 62.1 | 10.6 | Small (10.9, n=2), Communications Materials (10.3, n=1), Cleaner Engineering and Technology (11.4, n=1) |

@@ -1,0 +1,402 @@
+{
+ "pds_2yr": 8.72,
+ "macromolecules_2yr": 5.85,
+ "percentiles": [
+  {
+   "metric": "openalex_2yr",
+   "scope": "all",
+   "community": "Polymer aging",
+   "p10": 0.8490000000000001,
+   "p25": 2.8850000000000002,
+   "p50": 4.79,
+   "p75": 7.28,
+   "p90": 8.72,
+   "n": 980,
+   "pct_ge_10": 5.408163265306123,
+   "pct_ge_15": 0.7142857142857143
+  },
+  {
+   "metric": "openalex_2yr",
+   "scope": "all",
+   "community": "Chemical recycling",
+   "p10": 2.318,
+   "p25": 4.58,
+   "p50": 7.63,
+   "p75": 10.74,
+   "p90": 16.64,
+   "n": 968,
+   "pct_ge_10": 27.066115702479337,
+   "pct_ge_15": 11.776859504132231
+  },
+  {
+   "metric": "openalex_2yr",
+   "scope": "all",
+   "community": "Battery aging",
+   "p10": 3.602,
+   "p25": 5.465,
+   "p50": 8.3,
+   "p75": 16.625,
+   "p90": 18.54,
+   "n": 92,
+   "pct_ge_10": 39.130434782608695,
+   "pct_ge_15": 26.08695652173913
+  },
+  {
+   "metric": "scimago_cites_doc_2yr",
+   "scope": "all",
+   "community": "Polymer aging",
+   "p10": 1.58,
+   "p25": 3.23,
+   "p50": 4.83,
+   "p75": 6.13,
+   "p90": 8.48,
+   "n": 902,
+   "pct_ge_10": 4.656319290465632,
+   "pct_ge_15": 1.3303769401330376
+  },
+  {
+   "metric": "scimago_cites_doc_2yr",
+   "scope": "all",
+   "community": "Chemical recycling",
+   "p10": 3.537000000000001,
+   "p25": 4.92,
+   "p50": 7.165,
+   "p75": 10.4,
+   "p90": 16.05,
+   "n": 894,
+   "pct_ge_10": 27.293064876957494,
+   "pct_ge_15": 12.416107382550337
+  },
+  {
+   "metric": "scimago_cites_doc_2yr",
+   "scope": "all",
+   "community": "Battery aging",
+   "p10": 2.97,
+   "p25": 5.125,
+   "p50": 7.67,
+   "p75": 16.53,
+   "p90": 20.04,
+   "n": 92,
+   "pct_ge_10": 38.04347826086957,
+   "pct_ge_15": 26.08695652173913
+  }
+ ],
+ "equivalence": [
+  {
+   "scope": "all",
+   "community": "Polymer aging",
+   "n_with_metric": 980,
+   "pds_value": 8.72,
+   "pds_pct_lt": 86.73469387755102,
+   "pds_pct_le": 91.93877551020408,
+   "pds_pct_mid": 89.33673469387755,
+   "value_at_pct": 8.72,
+   "nearest1": "Polymer Degradation and Stability (8.7; n=51)",
+   "nearest2": "Fuel (8.8; n=1)",
+   "nearest3": "NanoImpact (8.8; n=1)"
+  },
+  {
+   "scope": "all",
+   "community": "Chemical recycling",
+   "n_with_metric": 968,
+   "pds_value": 8.72,
+   "pds_pct_lt": 86.73469387755102,
+   "pds_pct_le": 91.93877551020408,
+   "pds_pct_mid": 89.33673469387755,
+   "value_at_pct": 16.64,
+   "nearest1": "Angewandte Chemie International Edition (16.6; n=27)",
+   "nearest2": "Journal of Energy Chemistry (16.6; n=5)",
+   "nearest3": "Accounts of Chemical Research (16.7; n=2)"
+  },
+  {
+   "scope": "all",
+   "community": "Battery aging",
+   "n_with_metric": 92,
+   "pds_value": 8.72,
+   "pds_pct_lt": 86.73469387755102,
+   "pds_pct_le": 91.93877551020408,
+   "pds_pct_mid": 89.33673469387755,
+   "value_at_pct": 18.54,
+   "nearest1": "Advanced Functional Materials (18.5; n=7)",
+   "nearest2": "Carbon Energy (17.2; n=1)",
+   "nearest3": "Angewandte Chemie International Edition (16.6; n=7)"
+  }
+ ],
+ "reference_journals": [
+  {
+   "journal": "Polymer Degradation and Stability",
+   "value": 8.72,
+   "community": "Polymer aging",
+   "pct_lt": 86.73469387755102,
+   "pct_le": 91.93877551020408,
+   "pct_mid": 89.33673469387755,
+   "community_median": 4.79
+  },
+  {
+   "journal": "Polymer Degradation and Stability",
+   "value": 8.72,
+   "community": "Chemical recycling",
+   "pct_lt": 63.84297520661157,
+   "pct_le": 65.08264462809917,
+   "pct_mid": 64.46280991735537,
+   "community_median": 7.63
+  },
+  {
+   "journal": "Polymer Degradation and Stability",
+   "value": 8.72,
+   "community": "Battery aging",
+   "pct_lt": 52.17391304347826,
+   "pct_le": 52.17391304347826,
+   "pct_mid": 52.17391304347826,
+   "community_median": 8.3
+  },
+  {
+   "journal": "Macromolecules",
+   "value": 5.85,
+   "community": "Polymer aging",
+   "pct_lt": 61.93877551020408,
+   "pct_le": 62.244897959183675,
+   "pct_mid": 62.09183673469388,
+   "community_median": 4.79
+  },
+  {
+   "journal": "Macromolecules",
+   "value": 5.85,
+   "community": "Chemical recycling",
+   "pct_lt": 35.84710743801653,
+   "pct_le": 37.1900826446281,
+   "pct_mid": 36.518595041322314,
+   "community_median": 7.63
+  },
+  {
+   "journal": "Macromolecules",
+   "value": 5.85,
+   "community": "Battery aging",
+   "pct_lt": 39.130434782608695,
+   "pct_le": 39.130434782608695,
+   "pct_mid": 39.130434782608695,
+   "community_median": 8.3
+  }
+ ],
+ "pool": [
+  {
+   "scope": "all",
+   "community": "Polymer aging",
+   "n_pool": 3791,
+   "coverage_pct": 97.81060406225271,
+   "p10": 0.9770000000000004,
+   "p25": 3.06,
+   "p50": 4.895,
+   "p75": 7.28,
+   "p90": 8.72,
+   "n": 3708,
+   "pct_ge_10": 5.582524271844661,
+   "pct_ge_15": 0.4314994606256742
+  },
+  {
+   "scope": "all",
+   "community": "Chemical recycling",
+   "n_pool": 5324,
+   "coverage_pct": 97.20135236664163,
+   "p10": 1.9279999999999995,
+   "p25": 4.4350000000000005,
+   "p50": 7.37,
+   "p75": 10.74,
+   "p90": 16.62,
+   "n": 5175,
+   "pct_ge_10": 26.357487922705314,
+   "pct_ge_15": 10.93719806763285
+  },
+  {
+   "scope": "all",
+   "community": "Battery aging",
+   "n_pool": 93,
+   "coverage_pct": 98.9247311827957,
+   "p10": 3.602,
+   "p25": 5.465,
+   "p50": 8.3,
+   "p75": 16.625,
+   "p90": 18.54,
+   "n": 92,
+   "pct_ge_10": 39.130434782608695,
+   "pct_ge_15": 26.08695652173913
+  }
+ ],
+ "pool_tests": [
+  {
+   "scope": "all",
+   "pair": "Polymer aging vs Chemical recycling",
+   "U": 6298814.5,
+   "p": 2.5703232905734133e-168,
+   "A": 0.32825302648927246,
+   "n1": 3708,
+   "n2": 5175
+  },
+  {
+   "scope": "all",
+   "pair": "Polymer aging vs Battery aging",
+   "U": 89368.0,
+   "p": 5.5117148301520235e-15,
+   "A": 0.2619717649265982,
+   "n1": 3708,
+   "n2": 92
+  },
+  {
+   "scope": "all",
+   "pair": "Chemical recycling vs Battery aging",
+   "U": 200002.5,
+   "p": 0.008488689264677699,
+   "A": 0.4200850661625709,
+   "n1": 5175,
+   "n2": 92
+  }
+ ],
+ "abstract": [
+  {
+   "subset": "all",
+   "community": "Polymer aging",
+   "pds_share_pct": 5.204081632653061,
+   "p10": 0.8490000000000001,
+   "p25": 2.8850000000000002,
+   "p50": 4.79,
+   "p75": 7.28,
+   "p90": 8.72,
+   "n": 980,
+   "pct_ge_10": 5.408163265306123,
+   "pct_ge_15": 0.7142857142857143
+  },
+  {
+   "subset": "all",
+   "community": "Chemical recycling",
+   "pds_share_pct": 1.2396694214876034,
+   "p10": 2.318,
+   "p25": 4.58,
+   "p50": 7.63,
+   "p75": 10.74,
+   "p90": 16.64,
+   "n": 968,
+   "pct_ge_10": 27.066115702479337,
+   "pct_ge_15": 11.776859504132231
+  },
+  {
+   "subset": "all",
+   "community": "Battery aging",
+   "pds_share_pct": 0.0,
+   "p10": 3.602,
+   "p25": 5.465,
+   "p50": 8.3,
+   "p75": 16.625,
+   "p90": 18.54,
+   "n": 92,
+   "pct_ge_10": 39.130434782608695,
+   "pct_ge_15": 26.08695652173913
+  },
+  {
+   "subset": "with_abstract",
+   "community": "Polymer aging",
+   "pds_share_pct": 2.122015915119363,
+   "p10": 0.643,
+   "p25": 2.41,
+   "p50": 4.165,
+   "p75": 6.95,
+   "p90": 7.94,
+   "n": 754,
+   "pct_ge_10": 3.183023872679045,
+   "pct_ge_15": 0.7957559681697612
+  },
+  {
+   "subset": "with_abstract",
+   "community": "Chemical recycling",
+   "pds_share_pct": 0.30075187969924816,
+   "p10": 1.27,
+   "p25": 3.86,
+   "p50": 6.36,
+   "p75": 9.02,
+   "p90": 16.64,
+   "n": 665,
+   "pct_ge_10": 22.406015037593985,
+   "pct_ge_15": 12.481203007518797
+  },
+  {
+   "subset": "with_abstract",
+   "community": "Battery aging",
+   "pds_share_pct": 0.0,
+   "p10": 3.58,
+   "p25": 5.42,
+   "p50": 8.3,
+   "p75": 15.095,
+   "p90": 18.54,
+   "n": 87,
+   "pct_ge_10": 39.08045977011494,
+   "pct_ge_15": 25.287356321839084
+  },
+  {
+   "subset": "without_abstract",
+   "community": "Polymer aging",
+   "pds_share_pct": 15.486725663716813,
+   "p10": 3.285,
+   "p25": 4.75,
+   "p50": 6.664999999999999,
+   "p75": 8.72,
+   "p90": 10.149999999999999,
+   "n": 226,
+   "pct_ge_10": 12.831858407079647,
+   "pct_ge_15": 0.4424778761061947
+  },
+  {
+   "subset": "without_abstract",
+   "community": "Chemical recycling",
+   "pds_share_pct": 3.3003300330033,
+   "p10": 4.95,
+   "p25": 7.41,
+   "p50": 8.77,
+   "p75": 11.940000000000001,
+   "p90": 14.84800000000001,
+   "n": 303,
+   "pct_ge_10": 37.29372937293729,
+   "pct_ge_15": 10.231023102310232
+  },
+  {
+   "subset": "without_abstract",
+   "community": "Battery aging",
+   "pds_share_pct": 0.0,
+   "p10": 5.466,
+   "p25": 5.67,
+   "p50": 9.12,
+   "p75": 16.62,
+   "p90": 24.000000000000004,
+   "n": 5,
+   "pct_ge_10": 40.0,
+   "pct_ge_15": 40.0
+  }
+ ],
+ "abstract_tests": [
+  {
+   "subset": "with_abstract",
+   "pair": "Polymer aging vs Chemical recycling",
+   "U": 166273.0,
+   "p": 5.692578817961879e-28,
+   "A": 0.33161085738218227,
+   "n1": 754,
+   "n2": 665
+  },
+  {
+   "subset": "with_abstract",
+   "pair": "Polymer aging vs Battery aging",
+   "U": 14547.5,
+   "p": 1.7029446278399326e-17,
+   "A": 0.22176743193390042,
+   "n1": 754,
+   "n2": 87
+  },
+  {
+   "subset": "with_abstract",
+   "pair": "Chemical recycling vs Battery aging",
+   "U": 22173.5,
+   "p": 0.00039207526622940265,
+   "A": 0.3832598738224873,
+   "n1": 665,
+   "n2": 87
+  }
+ ]
+}

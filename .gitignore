@@ -1,5 +1,25 @@
-.venv/
+# rendered outputs (figures are tracked as SVG only)
+*.png
+*.pdf
+*.docx
+# Python and editor caches
 __pycache__/
-data/
 *.pyc
+.venv/
+.ipynb_checkpoints/
 .DS_Store
+# secrets and local environment
+.env
+*.key
+secrets/
+# raw API pulls, derived records and large inputs (see README)
+data/raw/
+data/scimagojr_2025.csv
+data/snapshot/pool_aging.jsonl
+data/snapshot/pool_catalytic.jsonl
+data/snapshot/works_aging.jsonl
+data/snapshot/works_catalytic.jsonl
+# backups and scratch
+*.bak
+*.tmp
+*~

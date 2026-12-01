@@ -1,265 +1,94 @@
 openalex_id,doi,year,cited_by_count,journal,title,n_authors,n_refs
-W4291019547,10.1002/adma.202110423,2022,635,Advanced Materials,Filler‐Integrated Composite Polymer Electrolyte for Solid‐State Lithium Batteries,7,143
-W3008329501,10.1002/anie.202001793,2020,552,Angewandte Chemie International Edition,Deep‐Eutectic‐Solvent‐Based Self‐Healing Polymer Electrolyte for Safe and Long‐Life Lithium‐Metal Batteries,9,49
-W3005655238,10.1002/aenm.201903977,2020,534,Advanced Energy Materials,"Recent Advances in Polymer Electrolytes for Zinc Ion Batteries: Mechanisms, Properties, and Perspectives",8,208
-W4385774049,10.1038/s41467-023-40609-y,2023,512,Nature Communications,A reflection on polymer electrolytes for solid-state lithium metal batteries,8,110
-W4361218022,10.1007/s40820-023-01051-3,2023,484,Nano-Micro Letters,The Critical Role of Fillers in Composite Polymer Electrolytes for Lithium Battery,8,175
-W3160916040,10.1002/adma.202100353,2021,457,Advanced Materials,10 μm‐Thick High‐Strength Solid Polymer Electrolytes with Excellent Interface Compatibility for Flexible All‐Solid‐State Lithium‐Metal Batteries,5,30
-W4390789420,10.1038/s41560-023-01443-0,2024,452,Nature Energy,Single-phase local-high-concentration solid polymer electrolytes for lithium-metal batteries,21,117
-W3081584391,10.1016/j.ensm.2020.08.014,2020,438,Energy storage materials,Reviewing the current status and development of polymer electrolytes for solid-state lithium batteries,6,209
-W3197781076,10.1016/j.mattod.2021.08.005,2021,434,Materials Today,Polymer electrolytes and interfaces in solid-state lithium metal batteries,8,171
-W3135720921,10.1002/aenm.202003836,2021,422,Advanced Energy Materials,"Single‐Ion Conducting Polymer Electrolytes for Solid‐State Lithium–Metal Batteries: Design, Performance, and Challenges",6,156
-W3126369799,10.1002/advs.202003675,2021,415,Advanced Science,Solid Polymer Electrolytes with High Conductivity and Transference Number of Li Ions for Li‐Based Rechargeable Batteries,7,245
-W4318475796,10.1038/s41467-023-35857-x,2023,410,Nature Communications,Tailoring polymer electrolyte ionic conductivity for production of low- temperature operating quasi-all-solid-state lithium metal batteries,6,62
-W3094269028,10.1016/j.ensm.2020.10.018,2020,397,Energy storage materials,"Advanced gel polymer electrolytes for safe and durable lithium metal batteries: Challenges, strategies, and perspectives",4,211
-W3201843844,10.1002/smll.202103617,2021,393,Small,Progress in Solid Polymer Electrolytes for Lithium‐Ion Batteries and Beyond,9,226
-W4214633986,10.1002/aenm.202103720,2022,393,Advanced Energy Materials,"Scalable, Ultrathin, and High‐Temperature‐Resistant Solid Polymer Electrolytes for Energy‐Dense Lithium Metal Batteries",13,58
-W4390670057,10.1038/s41467-023-43467-w,2024,386,Nature Communications,Interfacial self-healing polymer electrolytes for long-cycle solid-state lithium-sulfur batteries,11,68
-W4394920130,10.1039/d3cs00551h,2024,370,Chemical Society Reviews,Gel polymer electrolytes for rechargeable batteries toward wide-temperature applications,8,414
-W4414457918,10.1038/s41586-025-09565-z,2025,360,Nature,Tailoring polymer electrolyte solvation for 600 Wh kg−1 lithium batteries,15,38
-W3023418865,10.1002/aenm.202000802,2020,354,Advanced Energy Materials,Advances in Composite Polymer Electrolytes for Lithium Batteries and Beyond,3,193
-W2998916769,10.1016/j.ensm.2020.01.006,2020,347,Energy storage materials,Porous film host-derived 3D composite polymer electrolyte for high-voltage solid state lithium batteries,5,32
-W3139549362,10.1002/inf2.12185,2021,344,InfoMat,Advances of polymer binders for silicon‐based anodes in high energy density lithium‐ion batteries,8,214
-W4396752807,10.1039/d4ee00822g,2024,341,Energy & Environmental Science,In situ polymerization of solid-state polymer electrolytes for lithium metal batteries: a review,7,203
-W3147183031,10.1002/adfm.202101380,2021,340,Advanced Functional Materials,High Performance Composite Polymer Electrolytes for Lithium‐Ion Batteries,7,217
-W3154288597,10.1039/d1ee00409c,2021,323,Energy & Environmental Science,Grafted MXene/polymer electrolyte for high performance solid zinc batteries with enhanced shelf life at low/high temperatures,13,47
-W3004686840,10.1016/j.jechem.2020.01.019,2020,319,Journal of Energy Chemistry,High-performance PVDF-HFP based gel polymer electrolyte with a safe solvent in Li metal polymer battery,9,67
+W3016015514,10.1002/adfm.201909392,2020,364,Advanced Functional Materials,Enabling Stable Cycling of 4.2 V High‐Voltage All‐Solid‐State Batteries with PEO‐Based Solid Electrolyte,14,55
 W3009325453,10.1038/s41598-020-61373-9,2020,314,Scientific Reports,Poly(Ethylene Oxide)-based Electrolyte for Solid-State-Lithium-Batteries with High Voltage Positive Electrodes: Evaluating the Role of Electrolyte Oxidation in Rapid Cell Failure,6,53
-W3159866019,10.1039/d1ee00049g,2021,313,Energy & Environmental Science,A flame-retardant polymer electrolyte for high performance lithium metal batteries with an expanded operation temperature,12,55
-W3046634598,10.1002/adma.202001259,2020,312,Advanced Materials,"Thiol‐Branched Solid Polymer Electrolyte Featuring High Strength, Toughness, and Lithium Ionic Conductivity for Lithium‐Metal Batteries",9,49
-W4366742392,10.1038/s41467-023-37997-6,2023,307,Nature Communications,Polyfluorinated crosslinker-based solid polymer electrolytes for long-cycling 4.5 V lithium metal batteries,16,49
-W4319834844,10.1002/inf2.12394,2023,283,InfoMat,Challenges of polymer electrolyte with wide electrochemical window for high energy solid‐state lithium batteries,7,157
-W3006014650,10.1002/adma.201905629,2020,272,Advanced Materials,Rechargeable Lithium Metal Batteries with an In‐Built Solid‐State Polymer Electrolyte and a High Voltage/Loading Ni‐Rich Layered Cathode,7,57
-W4200432748,10.1002/advs.202103663,2021,259,Advanced Science,Self‐Enhancing Gel Polymer Electrolyte by In Situ Construction for Enabling Safe Lithium Metal Battery,8,57
-W3161558528,10.1002/smtd.202100262,2021,243,Small Methods,Quasi‐Ionic Liquid Enabling Single‐Phase Poly(vinylidene fluoride)‐Based Polymer Electrolytes for Solid‐State LiNi 0.6 Co 0.2 Mn 0.2 O 2 ||Li Batteries with Rigid‐Flexible Coupling Interphase,5,48
-W3015753810,10.1016/j.nanoen.2020.104786,2020,240,Nano Energy,A wide-temperature superior ionic conductive polymer electrolyte for lithium metal battery,10,56
-W4401517548,10.1021/acsnano.4c06502,2024,228,ACS Nano,Improvements and Challenges of Hydrogel Polymer Electrolytes for Advanced Zinc Anodes in Aqueous Zinc-Ion Batteries,8,184
+W4367319125,10.1002/adfm.202300892,2023,284,Advanced Functional Materials,Incombustible Polymer Electrolyte Boosting Safety of Solid‐State Lithium Batteries: A Review,7,59
+W4285595607,10.1002/aenm.202201264,2022,255,Advanced Energy Materials,Are Polymer‐Based Electrolytes Ready for High‐Voltage Lithium Battery Applications? An Overview of Degradation Mechanisms and Battery Performance,9,346
 W4399440627,10.1039/d4cs00366g,2024,227,Chemical Society Reviews,"Achievements, challenges, and perspectives in the design of polymer binders for advanced lithium-ion batteries",11,624
-W3003520795,10.1021/acs.macromol.9b02305,2020,226,Macromolecules,Self-Healing Solid Polymer Electrolyte Facilitated by a Dynamic Cross-Linked Polymer Matrix for Lithium-Ion Batteries,10,45
-W3048609586,10.1021/acs.chemmater.0c01489,2020,223,Chemistry of Materials,Understanding the Electrochemical Stability Window of Polymer Electrolytes in Solid-State Batteries from Atomic-Scale Modeling: The Role of Li-Ion Salts,5,74
-W3092395725,10.1002/adfm.202007198,2020,218,Advanced Functional Materials,"Asymmetric Polymer Electrolyte Constructed by Metal–Organic Framework for Solid‐State, Dendrite‐Free Lithium Metal Battery",3,52
-W3138762310,10.1002/anie.202103403,2021,216,Angewandte Chemie International Edition,In‐Situ Intermolecular Interaction in Composite Polymer Electrolyte for Ultralong Life Quasi‐Solid‐State Lithium Metal Batteries,15,66
-W4283028059,10.1002/aenm.202201197,2022,215,Advanced Energy Materials,An Ion‐Conductive Grafted Polymeric Binder with Practical Loading for Silicon Anode with High Interfacial Stability in Lithium‐Ion Batteries,11,67
-W4322506517,10.1002/adfm.202214432,2023,211,Advanced Functional Materials,Composition and Structure Design of Poly(vinylidene fluoride)‐Based Solid Polymer Electrolytes for Lithium Batteries,11,111
-W2996894202,10.1039/c9ta11542k,2020,209,Journal of Materials Chemistry A,A composite solid polymer electrolyte incorporating MnO 2 nanosheets with reinforced mechanical properties and electrochemical stability for lithium metal batteries,10,58
-W4385564140,10.1002/adma.202304686,2023,205,Advanced Materials,Hybrid Crosslinked Solid Polymer Electrolyte via In‐Situ Solidification Enables High‐Performance Solid‐State Lithium Metal Batteries,13,46
-W3216446860,10.1002/aenm.202102932,2021,202,Advanced Energy Materials,In Situ Fabricated Quasi‐Solid Polymer Electrolyte for High‐Energy‐Density Lithium Metal Battery Capable of Subzero Operation,10,62
-W3212046442,10.1021/acs.chemmater.1c02952,2021,195,Chemistry of Materials,"Safe, Flexible, and High-Performing Gel-Polymer Electrolyte for Rechargeable Lithium Metal Batteries",11,54
-W4320181683,10.1016/j.ensm.2023.02.012,2023,192,Energy storage materials,"In situ 3D crosslinked gel polymer electrolyte for ultra-long cycling, high-voltage, and high-safety lithium metal batteries",11,34
-W3011849248,10.1002/aenm.201903939,2020,190,Advanced Energy Materials,Selectively Wetted Rigid–Flexible Coupling Polymer Electrolyte Enabling Superior Stability and Compatibility of High‐Voltage Lithium Metal Batteries,6,37
-W4386705346,10.1002/anie.202310006,2023,190,Angewandte Chemie International Edition,Eutectic‐Based Polymer Electrolyte with the Enhanced Lithium Salt Dissociation for High‐Performance Lithium Metal Batteries,9,39
-W4287737659,10.1002/eem2.12422,2022,189,Energy & environment materials,Progress in Gel Polymer Electrolytes for Sodium‐Ion Batteries,6,178
-W4396767739,10.1038/s41467-024-48078-7,2024,188,Nature Communications,A locally solvent-tethered polymer electrolyte for long-life lithium metal batteries,15,76
-W4313479529,10.1016/j.ensm.2022.12.048,2023,182,Energy storage materials,Novel PEO-based composite electrolyte for low-temperature all-solid-state lithium metal batteries enabled by interfacial cation-assistance,13,63
-W4323533288,10.1002/anie.202302767,2023,180,Angewandte Chemie International Edition,"Low‐Cost, High‐Strength Cellulose‐based Quasi‐Solid Polymer Electrolyte for Solid‐State Lithium‐Metal Batteries",9,38
-W3163252870,10.1016/j.jpowsour.2021.229934,2021,176,Journal of Power Sources,Poly(ethylene glycol) brush on Li6.4La3Zr1.4Ta0.6O12 towards intimate interfacial compatibility in composite polymer electrolyte for flexible all-solid-state lithium metal batteries,7,40
-W4213147666,10.1016/j.ensm.2022.02.035,2022,175,Energy storage materials,Integrated design of ultrathin crosslinked network polymer electrolytes for flexible and stable all-solid-state lithium batteries,12,24
-W4310596284,10.1002/adma.202209290,2022,173,Advanced Materials,Functionalized Nanocomposite Gel Polymer Electrolyte with Strong Alkaline‐Tolerance and High Zinc Anode Stability for Ultralong‐Life Flexible Zinc–Air Batteries,8,73
-W4385215040,10.3390/gels9070585,2023,170,Gels,Gel Polymer Electrolytes: Advancing Solid-State Batteries for High-Performance Applications,6,93
-W3203370290,10.1016/j.ensm.2021.10.009,2021,168,Energy storage materials,Solid polymer electrolyte with in-situ generated fast Li+ conducting network enable high voltage and dendrite-free lithium metal battery,5,80
-W4388306814,10.1039/d3ee02797j,2023,168,Energy & Environmental Science,"In situ polymerization of 1,3-dioxane as a highly compatible polymer electrolyte to enable the stable operation of 4.5 V Li-metal batteries",11,38
-W4382680746,10.1016/j.joule.2023.06.006,2023,162,Joule,Practical considerations for enabling Li|polymer electrolyte batteries,8,149
-W3138291436,10.1021/acsaem.1c00090,2021,161,ACS Applied Energy Materials,Graphene Oxide Enabled Flexible PEO-Based Solid Polymer Electrolyte for All-Solid-State Lithium Metal Battery,9,55
-W3201410355,10.1002/cey2.146,2021,161,Carbon Energy,Functional additives for solid polymer electrolytes in flexible and high‐energy‐density solid‐state lithium‐ion batteries,8,173
-W3086424968,10.1021/acsenergylett.0c01465,2020,159,ACS Energy Letters,Mitigating Interfacial Instability in Polymer Electrolyte-Based Solid-State Lithium Metal Batteries with 4 V Cathodes,4,71
-W3135459292,10.1016/j.ensm.2021.02.034,2021,156,Energy storage materials,An advanced solid polymer electrolyte composed of poly(propylene carbonate) and mesoporous silica nanoparticles for use in all-solid-state lithium-ion batteries,8,71
-W4281559821,10.1002/anie.202205075,2022,156,Angewandte Chemie International Edition,Li−N Interaction Induced Deep Eutectic Gel Polymer Electrolyte for High Performance Lithium‐Metal Batteries,8,58
-W3126929852,10.1016/j.jechem.2021.01.013,2021,155,Journal of Energy Chemistry,MOF-derived multifunctional filler reinforced polymer electrolyte for solid-state lithium batteries,6,55
-W3163270811,10.1016/j.jpowsour.2021.229946,2021,154,Journal of Power Sources,Metal organic framework reinforced polymer electrolyte with high cation transference number to enable dendrite-free solid state Li metal conversion batteries,10,60
-W3047238447,10.1016/j.nanoen.2020.105107,2020,152,Nano Energy,Stabilizing and understanding the interface between nickel-rich cathode and PEO-based electrolyte by lithium niobium oxide coating for high-performance all-solid-state batteries,18,67
-W3181385609,10.1016/j.ensm.2021.06.030,2021,152,Energy storage materials,Three–dimensional fiber network reinforced polymer electrolyte for dendrite–free all–solid–state lithium metal batteries,4,61
-W3210783019,10.1016/j.cej.2021.133352,2021,152,Chemical Engineering Journal,High ionic conductivity PEO-based electrolyte with 3D framework for Dendrite-free solid-state lithium metal batteries at ambient temperature,9,71
-W3000066244,10.1021/acsami.9b20436,2020,149,ACS Applied Materials & Interfaces,Single Lithium-Ion Conducting Solid Polymer Electrolyte with Superior Electrochemical Stability and Interfacial Compatibility for Solid-State Lithium Metal Batteries,7,55
-W4319298341,10.3390/polym15040803,2023,148,Polymers,A Brief Review of Gel Polymer Electrolytes Using In Situ Polymerization for Lithium-ion Polymer Batteries,4,103
-W3012739719,10.1021/acsmacrolett.9b01024,2020,143,ACS Macro Letters,"Flexible, Self-Healing, and Fire-Resistant Polymer Electrolytes Fabricated via Photopolymerization for All-Solid-State Lithium Metal Batteries",9,51
-W3081989796,10.1016/j.ensm.2020.08.009,2020,143,Energy storage materials,Polycation ionic liquid tailored PEO-based solid polymer electrolytes for high temperature lithium metal batteries,12,45
-W3130437442,10.1002/adfm.202010261,2021,143,Advanced Functional Materials,Ultrathin and Non‐Flammable Dual‐Salt Polymer Electrolyte for High‐Energy‐Density Lithium‐Metal Battery,10,55
-W4284880014,10.1016/j.ensm.2022.07.011,2022,143,Energy storage materials,Research progress on high-temperature resistant polymer separators for lithium-ion batteries,9,150
-W3046720988,10.1039/d0ee01510e,2020,142,Energy & Environmental Science,“Water-in-salt” polymer electrolyte for Li-ion batteries,17,34
-W3161360339,10.1016/j.partic.2021.04.002,2021,142,Particuology,Particles in composite polymer electrolyte for solid-state lithium batteries: A review,3,101
-W3159350088,10.1002/adfm.202101736,2021,140,Advanced Functional Materials,Fluorinated Bifunctional Solid Polymer Electrolyte Synthesized under Visible Light for Stable Lithium Deposition and Dendrite‐Free All‐Solid‐State Batteries,8,53
-W4308367062,10.1002/adma.202209402,2022,140,Advanced Materials,High‐Entropy Microdomain Interlocking Polymer Electrolytes for Advanced All‐Solid‐State Battery Chemistries,7,33
+W4220915448,10.1002/adfm.202111560,2022,167,Advanced Functional Materials,Interface‐Adaptive Binder Enabled by Supramolecular Interactions for High‐Capacity Si/C Composite Anodes in Lithium‐Ion Batteries,6,46
 W3080472559,10.1002/adfm.202006289,2020,139,Advanced Functional Materials,Effective Optimization of High Voltage Solid‐State Lithium Batteries by Using Poly(ethylene oxide)‐Based Polymer Electrolyte with Semi‐Interpenetrating Network,5,34
-W3191679418,10.1002/anie.202106237,2021,139,Angewandte Chemie International Edition,Ionic Liquid Functionalized Gel Polymer Electrolytes for Stable Lithium Metal Batteries,4,50
-W4283268799,10.1002/adfm.202203006,2022,139,Advanced Functional Materials,Phosphorus‐Fixed Stable Interfacial Nonflammable Gel Polymer Electrolyte for Safe Flexible Lithium‐Ion Batteries,11,58
-W4282974310,10.1002/adfm.202203204,2022,138,Advanced Functional Materials,“Water‐in‐Salt” Nonalkaline Gel Polymer Electrolytes Enable Flexible Zinc‐Air Batteries with Ultra‐Long Operating Time,8,61
-W3200881865,10.1016/j.nanoen.2021.106498,2021,137,Nano Energy,Dual-interface reinforced flexible solid garnet batteries enabled by in-situ solidified gel polymer electrolytes,6,56
-W4396541450,10.1021/acsnano.4c01257,2024,137,ACS Nano,Three-Dimensional Metal–Organic Framework@Cellulose Skeleton-Reinforced Composite Polymer Electrolyte for All-Solid-State Lithium Metal Battery,7,64
-W4384819428,10.1002/adma.202304951,2023,133,Advanced Materials,Enabling Scalable Polymer Electrolyte with Dual‐Reinforced Stable Interface for 4.5 V Lithium‐Metal Batteries,7,38
-W3044957774,10.1016/j.ensm.2020.07.026,2020,132,Energy storage materials,4.2 V poly(ethylene oxide)-based all-solid-state lithium batteries with superior cycle and safety performance,12,37
-W4407777425,10.1002/anie.202422169,2025,132,Angewandte Chemie International Edition,Mixing Functionality in Polymer Electrolytes: A New Horizon for Achieving High‐Performance All‐Solid‐State Lithium Metal Batteries,9,52
-W3006133238,10.1021/acsami.9b20128,2020,131,ACS Applied Materials & Interfaces,Strong Lewis Acid–Base and Weak Hydrogen Bond Synergistically Enhancing Ionic Conductivity of Poly(ethylene oxide)@SiO 2 Electrolytes for a High Rate Capability Li-Metal Battery,11,42
-W3041554323,10.1021/acs.energyfuels.0c02111,2020,130,Energy & Fuels,Recent Advances in Filler Engineering of Polymer Electrolytes for Solid-State Li-Ion Batteries: A Review,4,103
-W3137365443,10.1016/j.cclet.2021.03.032,2021,130,Chinese Chemical Letters,Recent progress of composite solid polymer electrolytes for all-solid-state lithium metal batteries,8,118
-W3037308705,10.1016/j.cej.2020.126065,2020,129,Chemical Engineering Journal,Flame-retardant gel polymer electrolyte and interface for quasi-solid-state sodium ion batteries,10,48
-W4214479499,10.1016/j.nanoen.2022.107105,2022,129,Nano Energy,Hydrogen bonds enhanced composite polymer electrolyte for high-voltage cathode of solid-state lithium battery,13,66
-W4323353184,10.1016/j.memsci.2023.121552,2023,129,Journal of Membrane Science,Insights into tailoring composite solid polymer electrolytes for solid-state lithium batteries,2,208
-W4379766786,10.1002/cey2.356,2023,128,Carbon Energy,Design of multifunctional polymeric binders in silicon anodes for lithium‐ion batteries,2,120
-W4399366761,10.1002/adma.202403848,2024,128,Advanced Materials,Molecule Crowding Strategy in Polymer Electrolytes Inducing Stable Interfaces for All‐Solid‐State Lithium Batteries,12,78
-W3217809384,10.1021/acsenergylett.1c02233,2021,127,ACS Energy Letters,Heterostructured Gel Polymer Electrolyte Enabling Long-Cycle Quasi-Solid-State Lithium Metal Batteries,7,59
-W4403778455,10.1002/adma.202409269,2024,124,Advanced Materials,Multisite Crosslinked Poly(ether‐urethane)‐Based Polymer Electrolytes for High‐Voltage Solid‐State Lithium Metal Batteries,14,52
-W4309014061,10.1002/adfm.202209828,2022,123,Advanced Functional Materials,Molecular‐level Designed Polymer Electrolyte for High‐Voltage Lithium–Metal Solid‐State Batteries,9,43
-W3126228609,10.1016/j.cej.2021.128733,2021,122,Chemical Engineering Journal,Composite polymer electrolytes with uniform distribution of ionic liquid-grafted ZIF-90 nanofillers for high-performance solid-state Li batteries,12,51
-W4210650235,10.1016/j.cej.2022.135106,2022,122,Chemical Engineering Journal,Porous poly(vinylidene fluoride) supported three-dimensional poly(ethylene glycol) thin solid polymer electrolyte for flexible high temperature all-solid-state lithium metal batteries,7,38
-W4319264621,10.1002/aenm.202203640,2023,121,Advanced Energy Materials,An Ultrathin Asymmetric Solid Polymer Electrolyte with Intensified Ion Transport Regulated by Biomimetic Channels Enabling Wide‐Temperature High‐Voltage Lithium‐Metal Battery,5,82
-W4391043156,10.1016/j.jechem.2024.01.017,2024,121,Journal of Energy Chemistry,"In-situ polymerized PEO-based solid electrolytes contribute better Li metal batteries: Challenges, strategies, and perspectives",7,128
-W4379206917,10.1002/adma.202303460,2023,119,Advanced Materials,"Engineering the Structural Uniformity of Gel Polymer Electrolytes via Pattern‐Guided Alignment for Durable, Safe Solid‐State Lithium Metal Batteries",20,74
-W4402886810,10.1021/jacs.4c09062,2024,119,Journal of the American Chemical Society,Molecular Design of Solid Polymer Electrolytes with Enthalpy–Entropy Manipulation for Li Metal Batteries with Aggressive Cathode Chemistry,11,43
-W3011027690,10.1016/j.nanoen.2020.104655,2020,117,Nano Energy,Interfacial engineering for stabilizing polymer electrolytes with 4V cathodes in lithium metal batteries at elevated temperature,19,41
-W3015713422,10.1021/acsami.0c03430,2020,117,ACS Applied Materials & Interfaces,Composite Polymer Electrolyte Incorporating Metal–Organic Framework Nanosheets with Improved Electrochemical Stability for All-Solid-State Li Metal Batteries,5,51
-W3113339384,10.1016/j.nanoen.2020.105698,2020,116,Nano Energy,Single Li ion conducting solid-state polymer electrolytes based on carbon quantum dots for Li-metal batteries,7,57
-W4401994152,10.3390/gels10090563,2024,116,Gels,A Comprehensive Review of Functional Gel Polymer Electrolytes and Applications in Lithium-Ion Battery,6,116
-W3008168224,10.1007/s10853-020-04434-8,2020,115,Journal of Materials Science,A glimpse on all-solid-state Li-ion battery (ASSLIB) performance based on novel solid polymer electrolytes: a topical review,2,186
-W4210472030,10.1002/aenm.202103530,2022,115,Advanced Energy Materials,A Single‐Ion Conducting Network as Rationally Coordinating Polymer Electrolyte for Solid‐State Li Metal Batteries,5,44
-W4286425600,10.1002/aenm.202200412,2022,115,Advanced Energy Materials,A Polymerized‐Ionic‐Liquid‐Based Polymer Electrolyte with High Oxidative Stability for 4 and 5 V Class Solid‐State Lithium Metal Batteries,10,68
-W4220761226,10.1002/adfm.202201205,2022,114,Advanced Functional Materials,In‐situ Polymerized Gel Polymer Electrolytes with High Room‐Temperature Ionic Conductivity and Regulated Na + Solvation Structure for Sodium Metal Batteries,8,34
-W4390430693,10.1002/adfm.202310084,2023,114,Advanced Functional Materials,Flame‐Retardant Polyurethane‐Based Solid‐State Polymer Electrolytes Enabled by Covalent Bonding for Lithium Metal Batteries,10,63
-W3000413762,10.1016/j.memsci.2020.117827,2020,112,Journal of Membrane Science,"Fire-resistant, high-performance gel polymer electrolytes derived from poly(ionic liquid)/P(VDF-HFP) composite membranes for lithium ion batteries",7,62
-W3045955334,10.1038/s41598-020-69521-x,2020,112,Scientific Reports,Properties enhancement of carboxymethyl cellulose with thermo-responsive polymer as solid polymer electrolyte for zinc ion battery,5,55
-W3184167781,10.1016/j.jechem.2021.05.027,2021,112,Journal of Energy Chemistry,Thermotolerant and fireproof gel polymer electrolyte toward high-performance and safe lithium-ion battery,7,48
-W4200123229,10.1002/adma.202108665,2022,112,Advanced Materials,A PF 6 − ‐Permselective Polymer Electrolyte with Anion Solvation Regulation Enabling Long‐Cycle Dual‐Ion Battery,10,42
-W4289526444,10.1016/j.ensm.2022.07.045,2022,111,Energy storage materials,Fast Li+ transport and superior interfacial chemistry within composite polymer electrolyte enables ultra-long cycling solid-state Li-metal batteries,8,37
-W3215881118,10.1002/aenm.202102109,2021,110,Advanced Energy Materials,Amphiphilic Bottlebrush Polymeric Binders for High‐Mass‐Loading Cathodes in Lithium‐Ion Batteries,8,57
-W4383872985,10.1002/anie.202307255,2023,110,Angewandte Chemie International Edition,Multiple Dynamic Bonds‐Driven Integrated Cathode/Polymer Electrolyte for Stable All‐Solid‐State Lithium Metal Batteries,9,51
-W4390744917,10.1002/adfm.202310801,2024,110,Advanced Functional Materials,Fluorine‐Containing Phase‐Separated Polymer Electrolytes Enabling High‐Energy Solid‐State Lithium Metal Batteries,13,56
-W4408854867,10.1038/s41467-025-57964-7,2025,110,Nature Communications,Smart gel polymer electrolytes enlightening high safety and long life sodium ion batteries,25,80
-W4283828173,10.1039/d2cc02306g,2022,109,Chemical Communications,Strategies and characterization methods for achieving high performance PEO-based solid-state lithium-ion batteries,11,88
-W4293597598,10.1002/adfm.202207909,2022,108,Advanced Functional Materials,Multifunctional MXene‐Bonded Transport Network Embedded in Polymer Electrolyte Enables High‐Rate and Stable Solid‐State Zinc Metal Batteries,14,53
-W3202192152,10.1016/j.cej.2021.132659,2021,107,Chemical Engineering Journal,Polyurethane-based polymer electrolytes for lithium Batteries: Advances and perspectives,5,112
-W4388153016,10.1016/j.nanoen.2023.109054,2023,107,Nano Energy,Ultra-thin and high-voltage-stable Bi-phasic solid polymer electrolytes for high-energy-density Li metal batteries,11,32
-W4396852393,10.1002/adma.202401549,2024,105,Advanced Materials,Inhibiting Residual Solvent Induced Side Reactions in Vinylidene Fluoride‐Based Polymer Electrolytes Enables Ultra‐Stable Solid‐State Lithium Metal Batteries,11,50
-W4281697028,10.1016/j.ensm.2022.05.051,2022,104,Energy storage materials,Constructing flame-retardant gel polymer electrolytes via multiscale free radical annihilating agents for Ni-rich lithium batteries,8,64
-W3037467864,10.1039/d0ta03374j,2020,102,Journal of Materials Chemistry A,From plastic waste to polymer electrolytes for batteries through chemical upcycling of polycarbonate,7,32
-W4376140322,10.1002/adfm.202303574,2023,102,Advanced Functional Materials,Surface Li 2 CO 3 Mediated Phosphorization Enables Compatible Interfaces of Composite Polymer Electrolyte for Solid‐State Lithium Batteries,10,44
-W4312114633,10.1002/advs.202205590,2022,101,Advanced Science,Slidable and Highly Ionic Conductive Polymer Binder for High‐Performance Si Anodes in Lithium‐Ion Batteries,11,42
-W3046115983,10.1016/j.nanoen.2020.105129,2020,100,Nano Energy,High-energy lithium batteries based on single-ion conducting polymer electrolytes and Li[Ni0.8Co0.1Mn0.1]O2 cathodes,10,49
-W3161263296,10.1021/acs.nanolett.1c01137,2021,100,Nano Letters,"Flame-Retardant ADP/PEO Solid Polymer Electrolyte for Dendrite-Free and Long-Life Lithium Battery by Generating Al, P-rich SEI Layer",9,35
-W3184466157,10.1021/acsami.1c09200,2021,99,ACS Applied Materials & Interfaces,Self-Healing Solid Polymer Electrolyte with High Ion Conductivity and Super Stretchability for All-Solid Zinc-Ion Batteries,7,58
-W4206961331,10.1007/s00289-021-04008-x,2022,99,Polymer Bulletin,A comprehensive review of polymer electrolyte for lithium-ion battery,2,237
-W4392983953,10.1038/s41467-024-46883-8,2024,99,Nature Communications,An entanglement association polymer electrolyte for Li-metal batteries,12,59
-W3036705049,10.1016/j.cej.2020.125996,2020,98,Chemical Engineering Journal,"Room-temperature, high-voltage solid-state lithium battery with composite solid polymer electrolyte with in-situ thermal safety study",8,65
-W4205849492,10.1016/j.cej.2021.134471,2022,98,Chemical Engineering Journal,Porous membrane host-derived in-situ polymer electrolytes with double-stabilized electrode interface enable long cycling lithium metal batteries,2,70
-W4384067546,10.1002/aenm.202301193,2023,98,Advanced Energy Materials,Crystal‐Facet Manipulation and Interface Regulation via TMP‐Modulated Solid Polymer Electrolytes toward High‐Performance Zn Metal Batteries,7,52
-W4387537787,10.1016/j.cej.2023.146605,2023,98,Chemical Engineering Journal,3D hierarchical fireproof gel polymer electrolyte towards high-performance and comprehensive safety lithium-ion batteries,11,73
-W4406231056,10.1002/anie.202423075,2025,98,Angewandte Chemie International Edition,Competitive Coordination and Dual Interphase Regulation of MOF‐Modified Solid‐State Polymer Electrolytes for High‐Performance Sodium Metal Batteries,6,72
-W4413370905,10.1002/adma.202513427,2025,98,Advanced Materials,Optimizing the Electron Density of PVDF‐HFP‐Based Solid Polymer Electrolyte by Donor–Acceptor COF Toward High‐Performance Solid‐State Lithium Metal Batteries,10,46
-W3132803173,10.1016/j.cej.2021.128846,2021,97,Chemical Engineering Journal,In-Situ synthesized Non-flammable gel polymer electrolyte enable highly safe and Dendrite-Free lithium metal batteries,7,47
-W3107462783,10.1016/j.memsci.2020.118940,2020,96,Journal of Membrane Science,3D glass fiber cloth reinforced polymer electrolyte for solid-state lithium metal batteries,6,71
-W3133554132,10.1016/j.ensm.2021.02.045,2021,96,Energy storage materials,A solid-like dual-salt polymer electrolyte for Li-metal batteries capable of stable operation over an extended temperature range,9,73
-W4390673698,10.1002/aenm.202303527,2024,96,Advanced Energy Materials,CO 2 ‐Assisted Induced Self‐Assembled Aramid Nanofiber Aerogel Composite Solid Polymer Electrolyte for All‐Solid‐State Lithium‐Metal Batteries,16,37
-W4392559615,10.1016/j.ensm.2024.103281,2024,96,Energy storage materials,In-situ formation of quasi-solid polymer electrolyte for wide-temperature applicable Li-metal batteries,10,70
-W4400040835,10.1002/aenm.202401324,2024,96,Advanced Energy Materials,Deep Eutectic Solvent‐Based Solid Polymer Electrolytes for High‐Voltage and High‐Safety Lithium Metal Batteries,13,38
-W3015215042,10.1016/j.nanoen.2020.104804,2020,95,Nano Energy,Ultra-efficient polymer binder for silicon anode in high-capacity lithium-ion batteries,11,72
-W4281791308,10.1021/acsenergylett.2c00849,2022,95,ACS Energy Letters,Gentle Haulers of Lithium-Ion–Nanomolybdenum Carbide Fillers in Solid Polymer Electrolyte,6,54
-W4390913198,10.3390/polym16020254,2024,95,Polymers,Polymeric Binder Design for Sustainable Lithium-Ion Battery Chemistry,5,195
-W3015363758,10.1149/1945-7111/ab7c3a,2020,94,Journal of The Electrochemical Society,Understanding the Role of Solvents on the Morphological Structure and Li-Ion Conductivity of Poly(vinylidene fluoride)-Based Polymer Electrolytes,4,47
-W3137796707,10.1039/d1ra01250a,2021,94,RSC Advances,Flexible poly(vinylidene fluoride- co -hexafluoropropylene)-based gel polymer electrolyte for high-performance lithium-ion batteries,8,37
-W3210400540,10.1016/j.ensm.2021.10.042,2021,94,Energy storage materials,Fumaronitrile-fixed in-situ gel polymer electrolyte balancing high safety and superior electrochemical performance for Li metal batteries,9,65
-W4308524311,10.1021/acsenergylett.2c02349,2022,94,ACS Energy Letters,A Polymer Electrolyte with High Cationic Transport Number for Safe and Stable Solid Li-Metal Batteries,16,75
-W4389742157,10.1002/anie.202316087,2023,94,Angewandte Chemie International Edition,"A Fully Amorphous, Dynamic Cross‐Linked Polymer Electrolyte for Lithium‐Sulfur Batteries Operating at Subzero‐Temperatures",16,39
 W4321374783,10.1002/adma.202212039,2023,93,Advanced Materials,Diagnosing and Correcting the Failure of the Solid‐State Polymer Electrolyte for Enhancing Solid‐State Lithium–Sulfur Batteries,7,62
-W4385460069,10.1002/adfm.202305383,2023,93,Advanced Functional Materials,Coupling Anion‐Capturer with Polymer Chains in Fireproof Gel Polymer Electrolyte Enables Dendrite‐Free Sodium Metal Batteries,13,56
-W3185574658,10.1016/j.cej.2021.131331,2021,92,Chemical Engineering Journal,Molecular engineering of a gel polymer electrolyte via in-situ polymerization for high performance lithium metal batteries,7,47
-W4214680396,10.1007/s42114-021-00412-z,2022,92,Advanced Composites and Hybrid Materials,"Composite polymer electrolytes: progress, challenges, and future outlook for sodium-ion batteries",4,100
-W4294796401,10.1016/j.ensm.2022.08.044,2022,92,Energy storage materials,Self-adaptable gel polymer electrolytes enable high-performance and all-round safety lithium ion batteries,4,44
-W4386994085,10.1002/aenm.202301656,2023,92,Advanced Energy Materials,High Sulfur Loading and Capacity Retention in Bilayer Garnet Sulfurized‐Polyacrylonitrile/Lithium‐Metal Batteries with Gel Polymer Electrolytes,7,54
-W4393094190,10.1002/anie.202404400,2024,92,Angewandte Chemie International Edition,In‐Situ Cross‐linked F‐ and P‐Containing Solid Polymer Electrolyte for Long‐Cycling and High‐Safety Lithium Metal Batteries with Various Cathode Materials,11,60
-W4404067765,10.1002/adfm.202411751,2024,92,Advanced Functional Materials,In Situ Gel Polymer Electrolyte with Rapid Li + Transport Channels and Anchored Anion Sites for High‐Current‐Density Lithium‐Ion Batteries,8,46
-W4404777692,10.1002/smll.202408045,2024,92,Small,PEO‐Based Solid‐State Polymer Electrolytes for Wide‐Temperature Solid‐State Lithium Metal Batteries,10,206
-W4392633010,10.1002/smll.202312251,2024,91,Small,Progress of Polymer Electrolytes Worked in Solid‐State Lithium Batteries for Wide‐Temperature Application,8,263
-W4400729979,10.1002/anie.202410818,2024,91,Angewandte Chemie International Edition,Highly Tough Slide‐Crosslinked Gel Polymer Electrolyte for Stable Lithium Metal Batteries,10,55
-W3014874709,10.1149/1945-7111/ab7c71,2020,90,Journal of The Electrochemical Society,Review—Polymer Electrolytes for Magnesium Batteries: Forging Away from Analogs of Lithium Polymer Electrolytes and Towards the Rechargeable Magnesium Metal Polymer Battery,2,170
-W3097142566,10.1021/acsaem.0c02018,2020,90,ACS Applied Energy Materials,Composite Polymer Electrolytes Based on PVA/PAN for All-Solid-State Lithium Metal Batteries Operated at Room Temperature,7,76
-W3199988990,10.1016/j.cej.2021.132604,2021,90,Chemical Engineering Journal,Carboxymethylated nanocellulose-based gel polymer electrolyte with a high lithium ion transfer number for flexible lithium-ion batteries application,5,43
-W4214612929,10.1016/j.jechem.2022.02.037,2022,90,Journal of Energy Chemistry,Fabricating a PVDF skin for PEO-based SPE to stabilize the interface both at cathode and anode for Li-ion batteries,7,29
-W4285140376,10.1039/d2ta03283j,2022,90,Journal of Materials Chemistry A,Enhancing Li ion transfer efficacy in PEO-based solid polymer electrolytes to promote cycling stability of Li-metal batteries,10,26
+W3200023284,10.1039/d1ta05015j,2021,91,Journal of Materials Chemistry A,Early-stage decomposition of solid polymer electrolytes in Li-metal batteries,8,32
 W4315436864,10.1002/anie.202218316,2023,90,Angewandte Chemie International Edition,Evaluation and Improvement of the Stability of Poly(ethylene oxide)‐based Solid‐state Batteries with High‐Voltage Cathodes,9,49
-W4392104448,10.1002/adfm.202313496,2024,90,Advanced Functional Materials,Boosting Selective Na+ Migration Kinetics in Structuring Composite Polymer Electrolyte Realizes Ultrastable All‐Solid‐State Sodium Batteries,11,40
-W3187108130,10.1021/acsami.1c08841,2021,89,ACS Applied Materials & Interfaces,Styrene-Based Poly(ethylene oxide) Side-Chain Block Copolymers as Solid Polymer Electrolytes for High-Voltage Lithium-Metal Batteries,9,70
-W3199409742,10.1021/acsami.1c14462,2021,89,ACS Applied Materials & Interfaces,Self-Healing Solid Polymer Electrolyte for Room-Temperature Solid-State Lithium Metal Batteries,6,60
-W3213646737,10.1016/j.ensm.2021.11.021,2021,89,Energy storage materials,Composite polymer electrolyte with three-dimensional ion transport channels constructed by NaCl template for solid-state lithium metal batteries,5,49
-W4394793362,10.1016/j.mtener.2024.101574,2024,89,Materials Today Energy,Development of solid polymer electrolytes for solid-state lithium battery applications,11,185
-W3087510542,10.1016/j.jpowsour.2020.228896,2020,88,Journal of Power Sources,Roll-to-roll atomic layer deposition of titania coating on polymeric separators for lithium ion batteries,12,44
-W3163843861,10.3390/polym13101625,2021,88,Polymers,Nanosponge-Based Composite Gel Polymer Electrolyte for Safer Li-O2 Batteries,9,38
-W4403375068,10.1002/adma.202409587,2024,88,Advanced Materials,A Novel Super‐Toughness and Self‐Healing Solid Polymer Electrolyte for Solid Sodium Metal Batteries,8,37
-W3042464537,10.1002/er.5632,2020,87,International Journal of Energy Research,Toward high performance solid‐state lithium‐ion battery with a promising PEO / PPC blend solid polymer electrolyte,9,43
-W4220719074,10.1002/cssc.202200294,2022,87,ChemSusChem,Lignin as Polymer Electrolyte Precursor for Stable and Sustainable Potassium Batteries,11,77
-W4403969802,10.1016/j.jpowsour.2024.235742,2024,87,Journal of Power Sources,Impact of tetracyanoethylene plasticizer on PEO based solid polymer electrolytes for improved ionic conductivity and solid-state lithium-ion battery performance,7,38
-W3083893722,10.1021/acsami.0c13039,2020,86,ACS Applied Materials & Interfaces,Three-Dimensional Porous Alginate Fiber Membrane Reinforced PEO-Based Solid Polymer Electrolyte for Safe and High-Performance Lithium Ion Batteries,7,46
-W3116954459,10.1016/j.mtener.2020.100623,2020,86,Materials Today Energy,"In situ initiator-free gelation of highly concentrated lithium bis(fluorosulfonyl)imide-1,3-dioxolane solid polymer electrolyte for high performance lithium-metal batteries",9,33
-W3169763988,10.1002/advs.202100736,2021,86,Advanced Science,Boosting the Oxidative Potential of Polyethylene Glycol‐Based Polymer Electrolyte to 4.36 V by Spatially Restricting Hydroxyl Groups for High‐Voltage Flexible Lithium‐Ion Battery Applications,11,39
-W3190899806,10.1002/admi.202100704,2021,86,Advanced Materials Interfaces,Unraveling the Voltage‐Dependent Oxidation Mechanisms of Poly(Ethylene Oxide)‐Based Solid Electrolytes for Solid‐State Batteries,5,42
-W4388660880,10.1002/anie.202315076,2023,86,Angewandte Chemie International Edition,A Fast Na‐Ion Conduction Polymer Electrolyte via Triangular Synergy Strategy for Quasi‐Solid‐State Batteries,10,54
-W3116078429,10.1016/j.jelechem.2020.114916,2020,85,Journal of Electroanalytical Chemistry,Atomic-scale Al2O3 modified PEO-based composite polymer electrolyte for durable solid-state Li − S batteries,8,47
-W4205755241,10.1007/s12598-021-01891-1,2022,85,Rare Metals,Composite polymer electrolytes reinforced by a three‐dimensional polyacrylonitrile/Li 0.33 La 0.557 TiO 3 nanofiber framework for room‐temperature dendrite‐free all‐solid‐state lithium metal battery,8,49
-W4381383659,10.1016/j.ensm.2023.102861,2023,85,Energy storage materials,Multifunctional electrospun PVDF-HFP gel polymer electrolyte membrane suppresses dendrite growth in anode-free li metal battery,16,53
-W4399300168,10.1002/adfm.202405969,2024,85,Advanced Functional Materials,In Situ Hybrid Crosslinking Polymerization of Nanoparticles for Composite Polymer Electrolytes to Achieve Highly‐Stable Solid Lithium–Metal Batteries,11,32
-W3022227204,10.1016/j.jechem.2020.04.052,2020,84,Journal of Energy Chemistry,Block copolymer electrolyte with adjustable functional units for solid polymer lithium metal battery,6,50
-W3048863271,10.3389/fchem.2020.00640,2020,84,Frontiers in Chemistry,Polyethylene Oxide-Based Composites as Solid-State Polymer Electrolytes for Lithium Metal Batteries: A Mini Review,4,48
-W2998327857,10.1002/celc.201901987,2020,83,ChemElectroChem,Metal Organic Framework Nanorod Doped Solid Polymer Electrolyte with Decreased Crystallinity for High‐Performance All‐Solid‐State Lithium Batteries,8,51
-W3090338241,10.1021/acsmaterialslett.0c00293,2020,83,ACS Materials Letters,Facilitating Lithium-Ion Conduction in Gel Polymer Electrolyte by Metal-Organic Frameworks,6,36
-W3166083516,10.1021/acsami.1c05476,2021,83,ACS Applied Materials & Interfaces,Low-Cost Gel Polymer Electrolyte for High-Performance Aluminum-Ion Batteries,11,46
-W4319349228,10.1002/adfm.202213702,2023,83,Advanced Functional Materials,A Robust Dual‐Polymer@Inorganic Networks Composite Polymer Electrolyte Toward Ultra‐Long‐Life and High‐Voltage Li/Li‐Rich Metal Battery,8,75
-W4387817844,10.1016/j.jmst.2023.10.005,2023,83,Journal of Material Science and Technology,A flexible PEO-based polymer electrolyte with cross-linked network for high-voltage all solid-state lithium-ion battery,8,35
-W4311301091,10.1002/aenm.202202939,2022,82,Advanced Energy Materials,Intermolecular Cross‐Linking Reinforces Polymer Binders for Durable Alloy‐Type Anode Materials of Sodium‐Ion Batteries,10,53
-W4313421522,10.1002/eem2.12580,2023,81,Energy & environment materials,Stable Cycling of All‐Solid‐State Lithium Metal Batteries Enabled by Salt Engineering of PEO‐Based Polymer Electrolytes,9,37
-W4367299016,10.1007/s12274-023-5707-x,2023,81,Nano Research,PVDF-HFP-SN-based gel polymer electrolyte for high-performance lithium-ion batteries,7,41
-W4384455665,10.1002/aenm.202301470,2023,81,Advanced Energy Materials,Separator‐Free In Situ Dual‐Curing Solid Polymer Electrolytes with Enhanced Interfacial Contact for Achieving Ultrastable Lithium‐Metal Batteries,10,42
-W4386448998,10.1016/j.ensm.2023.102955,2023,81,Energy storage materials,A comprehensive review of single ion-conducting polymer electrolytes as a key component of lithium metal batteries: From structural design to applications,7,266
-W3007310185,10.1149/1945-7111/ab741b,2020,80,Journal of The Electrochemical Society,PEO-NaPF 6 Blended Polymer Electrolyte for Solid State Sodium Battery,8,25
-W3134089113,10.1038/s41598-021-99663-5,2021,80,Scientific Reports,High sodium ionic conductivity in PEO/PVP solid polymer electrolytes with InAs nanowire fillers,4,45
-W4387769036,10.1002/adfm.202307736,2023,80,Advanced Functional Materials,A Novel Ultrathin Multiple‐Kinetics‐Enhanced Polymer Electrolyte Editing Enabled Wide‐Temperature Fast‐Charging Solid‐State Zinc Metal Batteries,14,66
-W3006700965,10.1016/j.jechem.2020.02.033,2020,79,Journal of Energy Chemistry,Comprehensively-modified polymer electrolyte membranes with multifunctional PMIA for highly-stable all-solid-state lithium-ion batteries,9,80
-W4379209524,10.1002/adma.202303355,2023,79,Advanced Materials,Dendritic Solid Polymer Electrolytes: A New Paradigm for High‐Performance Lithium‐Based Batteries,5,209
-W4413497967,10.1002/adma.202512360,2025,79,Advanced Materials,MOF‐Ionic Liquid Structured Polymer Electrolytes with Multi‐Channel Ion Transport Pathways for Wide‐Temperature Solid‐State Lithium Batteries,5,53
-W4225263164,10.1016/j.nanoen.2022.107330,2022,78,Nano Energy,Molecular structure adjustment enhanced anti-oxidation ability of polymer electrolyte for solid-state lithium metal battery,11,40
-W4282832448,10.1016/j.cej.2022.137503,2022,78,Chemical Engineering Journal,An ion conducting ZIF-8 coating protected PEO based polymer electrolyte for high voltage lithium metal batteries,3,45
-W4387395569,10.1021/acsnano.3c04610,2023,78,ACS Nano,Dry-Processable Polymer Electrolytes for Solid Manufactured Batteries,12,52
-W3017016983,10.1016/j.jelechem.2020.114156,2020,77,Journal of Electroanalytical Chemistry,Mechanical property-reinforced PEO/PVDF/LiClO4/SN blend all solid polymer electrolyte for lithium ion batteries,7,52
-W3117754912,10.1021/acsaem.0c02384,2020,77,ACS Applied Energy Materials,Self-Healing Single-Ion Conducting Polymer Electrolyte Formed via Supramolecular Networks for Lithium Metal Batteries,6,65
-W4292805232,10.1016/j.ensm.2022.08.013,2022,77,Energy storage materials,Non-flammable sandwich-structured TPU gel polymer electrolyte without flame retardant addition for high performance lithium ion batteries,10,37
-W4317583489,10.1002/smll.202206740,2023,77,Small,Achieving Ultra‐Stable All‐Solid‐State Sodium Metal Batteries with Anion‐Trapping 3D Fiber Network Enhanced Polymer Electrolyte,10,50
-W3199308894,10.1016/j.ensm.2021.09.019,2021,76,Energy storage materials,Coupling two-dimensional fillers with polymer chains in solid polymer electrolyte for room-temperature dendrite-free lithium-metal batteries,12,40
-W4207020070,10.1016/j.jpowsour.2022.231020,2022,76,Journal of Power Sources,Gel polymer electrolyte with MXene to extend cycle lifespan of flexible and rechargeable Zinc–Air batteries,10,33
-W4322502442,10.3390/polym15051145,2023,76,Polymers,Self-Healing Polymer Electrolytes for Next-Generation Lithium Batteries,3,166
-W4328126046,10.1002/adfm.202300425,2022,76,Advanced Functional Materials,Regulation of Interphase Layer by Flexible Quasi‐Solid Block Polymer Electrolyte to Achieve Highly Stable Lithium Metal Batteries,11,59
-W3015794438,10.1016/j.jpowsour.2020.228146,2020,75,Journal of Power Sources,Enhanced performance of solid-state lithium-air batteries with continuous 3D garnet network added composite polymer electrolyte,7,40
+W4214893507,10.1002/adfm.202113068,2022,77,Advanced Functional Materials,Constructing Interfacial Nanolayer Stabilizes 4.3 V High‐Voltage All‐Solid‐State Lithium Batteries with PEO‐Based Solid‐State Electrolyte,11,57
 W3083002181,10.1039/d0ta07086f,2020,75,Journal of Materials Chemistry A,An anti-aging polymer electrolyte for flexible rechargeable zinc-ion batteries,8,35
-W4210687215,10.1016/j.ensm.2022.01.052,2022,75,Energy storage materials,A thin composite polymer electrolyte with high room-temperature conductivity enables mass production for solid-state lithium-metal batteries,11,42
-W4395046356,10.1002/cnl2.130,2024,75,Carbon Neutralization,Nonflammable in situ PDOL‐based gel polymer electrolyte for high‐energy‐density and high safety lithium metal batteries,6,39
-W4404325977,10.1002/aenm.202403082,2024,75,Advanced Energy Materials,Molecular Crowding Solid Polymer Electrolytes for Lithium Metal Battery by In Situ Polymerization,9,52
-W4407158989,10.1002/anie.202424685,2025,75,Angewandte Chemie International Edition,Practical High‐Voltage Lithium Metal Batteries Enabled by the In‐Situ Fabrication of Main‐Chain Fluorinated Polymer Electrolytes,15,50
-W4323354670,10.1021/acssuschemeng.3c00077,2023,74,ACS Sustainable Chemistry & Engineering,In-Situ Formed Phosphorus Modified Gel Polymer Electrolyte with Good Flame Retardancy and Cycling Stability for Rechargeable Lithium Batteries,8,55
-W4401658643,10.1002/adfm.202406987,2024,74,Advanced Functional Materials,"Highly Safe, Ultra‐Thin MOF‐Based Solid Polymer Electrolytes for Superior All‐Solid‐State Lithium‐Metal Battery Performance",9,66
-W4402664006,10.1002/adfm.202413544,2024,74,Advanced Functional Materials,Electrospinning Fiber Membrane‐Derived Gel Polymer Electrolytes with High Mechanical Strength and Low Swelling Effect for High‐Safety Lithium Metal Batteries,7,54
-W4405881198,10.1002/anie.202417105,2025,74,Angewandte Chemie International Edition,Enhancing Microdomain Consistency in Polymer Electrolytes towards Sustainable Lithium Batteries,12,64
-W7135056968,10.1126/sciadv.adz1014,2026,16,Science Advances,A persistent-range hydrogen-bonded gel polymer electrolyte enabling wide-temperature and recyclable lithium metal batteries,10,82
-W7127039835,10.1016/j.jcis.2026.140029,2026,6,Journal of Colloid and Interface Science,Interface-stabilized gel polymer electrolyte for high-performance lithium metal batteries,8,46
-W7168264566,10.1002/adma.74069,2026,4,Advanced Materials,Dual‐Functional Fluorinated Additive in Gel Polymer Electrolyte for High‐Energy‐Density Anode‐Free Lithium Batteries With Enhanced Thermal Stability,15,86
-W7159602425,10.1002/anie.8382245,2026,3,Angewandte Chemie International Edition,A Polyurea‐Crosslinked Gel Polymer Electrolyte for Solvation and Interphase Regulation in Lithium Metal Batteries,13,49
-W7162437401,10.1093/nsr/nwag291,2026,3,National Science Review,A step-channel gel polymer electrolyte for solid-state sodium batteries,16,39
-W7160257136,10.1021/acsami.6c01382,2026,2,ACS Applied Materials & Interfaces,Nanoporous PVDF-HFP/PMIA Membrane with Heat-Resistance towards the Gel Polymer Electrolyte of Lithium Metal Batteries,10,53
-W7160929141,10.1016/j.jcis.2026.140729,2026,1,Journal of Colloid and Interface Science,A novel flexible composite polymer electrolyte with robust interfaces and synergistic ion channels for solid-state sodium metal batteries,15,93
-W7167712073,10.1126/sciadv.aed3988,2026,1,Science Advances,A caddisfly larva case–mimicked gel polymer electrolyte with high toughness and enhanced ion transport for safe lithium metal batteries,12,69
-W7204042545,10.1021/jacs.6c09551,2026,1,Journal of the American Chemical Society,Nanofiber-Reinforced Composite Polymer Electrolyte Enables Continuous Lithium-Ion Transport and Anion-Rich Solvation Structure for 670 Wh kg–1 Lithium Batteries,14,47
-W7204168076,10.1002/smll.75469,2026,1,Small,Integrated Design for in Situ Ultra‐Stable Gel Polymer Electrolyte Network Enables Long‐Cycling and High‐Voltage Lithium Metal Batteries,4,48
-W7214037351,10.1039/d6ra06817k,2026,1,RSC Advances,Plasma chemistry enables compositionally tunable artificial SEI for solid polymer electrolyte sodium batteries,5,41
-W7151402778,10.1021/acsami.6c00609,2026,0,ACS Applied Materials & Interfaces,Reinforced Quaternized Poly(crown ether)-Based Solid Polymer Electrolyte for Highly Durable Lithium–Metal Batteries,9,50
+W4320489472,10.1002/anie.202301241,2023,74,Angewandte Chemie International Edition,In situ Interweaved Binder Framework Mitigating the Structural and Interphasial Degradations of High‐nickel Cathodes in Lithium‐ion Batteries,3,87
+W4309677927,10.1002/aenm.202202874,2022,64,Advanced Energy Materials,"Binder Chemistry Dependent Electrolyte Reduction in Potassium‐Ion Batteries: A Successive, Two‐Step Reduction Way",11,56
+W3014925090,10.1021/acsomega.0c00666,2020,62,ACS Omega,Cost-Effective Water-Soluble Poly(vinyl alcohol) as a Functional Binder for High-Sulfur-Loading Cathodes in Lithium–Sulfur Batteries,4,77
+W4214831562,10.1002/adfm.202200096,2022,62,Advanced Functional Materials,Anomalous Thermal Decomposition Behavior of Polycrystalline LiNi0.8Mn0.1Co0.1O2 in PEO‐Based Solid Polymer Electrolyte,11,42
+W4224052178,10.1016/j.cej.2022.136329,2022,61,Chemical Engineering Journal,Metal organic framework modified poly(vinylidene fluoride-co-hexafluoropropylene) separator membranes to improve lithium-ion battery capacity fading,10,52
+W4391650573,10.1021/acsami.3c18862,2024,58,ACS Applied Materials & Interfaces,Non-Electroconductive Polymer Coating on Graphite Mitigating Electrochemical Degradation of PTFE for a Dry-Processed Lithium-Ion Battery Anode,9,53
+W4286285437,10.1002/eem2.12447,2023,55,Energy & environment materials,High‐Performance Quasi‐Solid‐State Pouch Cells Enabled by in situ Solidification of a Novel Polymer Electrolyte,12,47
+W4220712328,10.1021/acsapm.2c00014,2022,48,ACS Applied Polymer Materials,Poly(ethylene oxide)-Based Electrolytes for Solid-State Potassium Metal Batteries with a Prussian Blue Positive Electrode,8,72
+W3108993837,10.1002/hlca.202000183,2020,42,Helvetica Chimica Acta,Instability of PVDF Binder in the LiFePO4versus Li4Ti5O12 Li‐Ion Battery Cell,4,19
+W3011570144,10.1016/j.jpowsour.2020.228019,2020,40,Journal of Power Sources,Analysis of mechanical failure at the interface between graphite particles and polyvinylidene fluoride binder in lithium-ion batteries,3,83
+W4393946866,10.1002/aenm.202304532,2024,40,Advanced Energy Materials,Tailoring the Chemical/Electrochemical Response in a Quasi−Solid Polymer Electrolyte Enables the Simultaneous In Situ Construction of Superior Cathodic and Anodic Interfaces,12,60
+W4366000258,10.1016/j.electacta.2023.142421,2023,34,Electrochimica Acta,From lithium to potassium: Comparison of cations in poly(ethylene oxide)-based block copolymer electrolytes for solid-state alkali metal batteries,10,72
+W4280642805,10.1002/batt.202200088,2022,33,Batteries & Supercaps,Prediction of SEI Formation in All‐Solid‐State Batteries: Computational Insights from PCL‐based Polymer Electrolyte Decomposition on Lithium‐Metal,4,76
+W4379365074,10.1038/s41598-023-36271-5,2023,31,Scientific Reports,A method for modelling polymer electrolyte decomposition during the Li-nucleation process in Li-metal batteries,6,39
+W4401821758,10.1007/s12274-024-6902-4,2024,30,Nano Research,Strategies for flame-retardant polymer electrolytes for safe lithium-based batteries,7,156
+W4283072326,10.1016/j.jechem.2022.06.014,2022,29,Journal of Energy Chemistry,The interphasial degradation of 4.2 V-class poly(ethylene oxide)-based solid batteries beyond electrochemical voltage limit,8,43
+W4400798100,10.1002/anie.202408021,2024,28,Angewandte Chemie International Edition,Regulating Anode‐Electrolyte Interphasial Reactions by Zwitterionic Binder Chemistry in Lithium‐Ion Batteries with High‐Nickel Layered Oxide Cathodes and Silicon‐Graphite Anodes,5,59
+W4211091405,10.1149/1945-7111/ac534c,2022,27,Journal of The Electrochemical Society,Thermal Stability of Polyethylene Oxide Electrolytes in Lithium Nickel Manganese Cobalt Oxide Based Composite Cathodes,4,37
+W4283695352,10.1021/acsaem.2c01505,2022,26,ACS Applied Energy Materials,Modified Poly(vinylidene fluoride-co-hexafluoropropylene) Polymer Electrolyte for Enhanced Stability and Polymer Degradation Inhibition toward the Li Metal Anode,8,47
+W3129232043,10.1149/1945-7111/abe724,2021,25,Journal of The Electrochemical Society,Separator Aging and Performance Degradation Caused by Battery Expansion: Cyclic Compression Test Simulation of Polypropylene Separator,5,30
+W4403690372,10.1002/adsu.202400532,2024,23,Advanced Sustainable Systems,Solid‐State Revolution: Assessing the Potential of Solid Polymer Electrolytes in Lithium‐Ion Batteries,4,136
+W7123827095,10.1002/adma.202520538,2026,23,Advanced Materials,Polyamine‐Mediated Proton/TFSI − Dual Capture Enables High‐Voltage PEO‐Based All‐Solid‐State Li Batteries,17,59
+W4386568656,10.1021/acsaem.3c01357,2023,21,ACS Applied Energy Materials,Softening of PEO–LiTFSI/LLZTO Composite Polymer Electrolytes for Solid-State Batteries under Cyclic Compression,10,54
+W4387975546,10.1021/acsapm.3c01739,2023,19,ACS Applied Polymer Materials,Boosting the Performance of Aqueous Ammonium-Ion Batteries by Mitigating Side Reactions Using Polymer Additive,3,56
+W4413312497,10.1039/d5sc04442a,2025,19,Chemical Science,In situ analysis of gaseous products from PEO-based polymer electrolyte decomposition,10,31
+W4407633931,10.1002/anie.202424568,2025,18,Angewandte Chemie International Edition,Residual Monomer‐Induced Side Reactions in Gel Polymer Electrolytes: Unveiled High‐Ni Cathode Failure in Lithium Batteries,5,43
+W4408867496,10.1002/anie.202502872,2025,18,Angewandte Chemie International Edition,Unveiling the Influence of Dehydrofluorination of Poly(vinylidene fluoride) Binder on the Failure of Graphite Anode in Potassium‐ion Batteries,9,33
+W4407382235,10.1002/adfm.202419481,2025,17,Advanced Functional Materials,A Hierarchically Designed Janus Polymer Electrolyte for High‐Performance Lithium‐Metal Batteries,9,35
+W4391130232,10.1021/acsami.3c17310,2024,16,ACS Applied Materials & Interfaces,Failure Modes of Flexible LiCoO2 Cathodes Incorporating Polyvinylidene Fluoride Binders with Different Molecular Weights,5,51
+W3150932691,10.3390/polym13081206,2021,15,Polymers,Modeling and Simulation in Capacity Degradation and Control of All-Solid-State Lithium Battery Based on Time-Aging Polymer Electrolyte,5,39
+W4295778998,10.1002/batt.202200279,2022,14,Batteries & Supercaps,Understanding the Capacity Fade in Polyacrylonitrile Binder‐based LiNi 0.5 Mn 1.5 O 4 Cells**,8,42
+W4416086060,10.26599/nr.2025.94908243,2025,13,Nano Research,Interfacial engineering enables stable cycling of high voltage Li-rich cathodes in PEO-based all-solid-state batteries,13,66
+W4307224024,10.1016/j.electacta.2022.141441,2022,12,Electrochimica Acta,Failure mechanisms investigation of ultra-thin composite polymer electrolyte-based solid-state lithium metal batteries,8,36
+W4414301992,10.1016/j.mtcomm.2025.113824,2025,12,Materials Today Communications,Thermal decomposition mechanisms and strategies for enhancing fluorine removal from polyvinylidene fluoride binders in Li-ion battery cathode materials,8,57
+W7118254766,10.1038/s43246-025-01036-2,2026,12,Communications Materials,Safe and high-performance sodium-ion batteries powered by thermally-cured gel polymer electrolytes,7,76
+W4413101803,10.1002/advs.202508721,2025,11,Advanced Science,Molecular Design of Difluorinated Polyether Electrolyte for Ultrastable High‐Voltage All‐Solid‐State Lithium Metal Batteries,13,67
+W4380434119,10.1021/acsapm.3c00166,2023,9,ACS Applied Polymer Materials,More than Just a Binder: Versatile Block Copolymer Enhances the Electrochemical Performance of a Nickel-Rich Cathode,8,42
+W4402219486,10.1021/acsaem.4c01777,2024,8,ACS Applied Energy Materials,"Comparative Analysis of Li-Ion Batteries with Carbonate-Based Liquid and PVdF-Based Gel Polymer Electrolytes: Performance, Temperature Sensitivity, Aging Rate, and Life Cycle Assessment",5,65
+W4409784619,10.1021/acs.jpcc.5c00460,2025,8,The Journal of Physical Chemistry C,Atomistic Insights into the Decomposition of Solid Polymer Electrolyte Molecules on Lithium Metal Anode: A Combined DFT and AIMD Study,4,81
+W4412793334,10.1007/s12598-025-03464-y,2025,8,Rare Metals,High‐voltage poly (ethylene oxide) all‐solid‐state lithium batteries enabled by high‐concentration interfacial layer,6,48
+W4417329036,10.1039/d5ta07799k,2026,8,Journal of Materials Chemistry A,Decoupling the capacity fade contributions in polymer electrolyte-based high-voltage solid-state batteries,8,41
+W4310123684,10.1007/s12274-022-5278-2,2022,7,Nano Research,Influence of the operating temperature on the ageing and interfaces of double layer polymer electrolyte solid state Li metal batteries,8,48
+W4393902051,10.1016/j.eng.2023.09.025,2024,6,Engineering,Stabilizing High-Nickel Cathodes via Interfacial Hydrogen Bonding Effects Using a Hydrofluoric Acid-Scavenging Separator,9,70
+W4394590167,10.1016/j.ssi.2024.116542,2024,6,Solid State Ionics,Implementation of highly crystalline polyketones as solid polymer electrolytes in high-temperature lithium metal batteries,6,42
+W4404076610,10.1021/acsaem.4c01350,2024,6,ACS Applied Energy Materials,The Impact of Lithium Anode Interface on Capacity Fade in Polymer Electrolyte-Based Solid-State Batteries,8,35
+W4413990089,10.1063/5.0279513,2025,6,The Journal of Chemical Physics,Interfacial degradation of PEO-based polymer electrolytes on the NMC cathode and CEI components prediction,4,80
+W4414867373,10.1149/1945-7111/ae0fe7,2025,6,Journal of The Electrochemical Society,Enhanced Cycling Stability of Composite Polymer Electrolyte-Based Solid-State Lithium Batteries Enabled by Single-Crystal NCM811 Cathodes,6,53
+W3184289769,10.1039/d1sm00961c,2021,5,Soft Matter,Structure and dynamics of small polyimide oligomers with silicon as a function of aging,6,66
+W4413272186,10.1021/acsaem.5c01494,2025,5,ACS Applied Energy Materials,Low-Elasticity SW-/MW-CNT Hybrid Binder for Enhanced Cycling Stability in SiOx-Based Lithium-Ion Battery Anodes,7,44
+W4296186937,10.20964/2022.10.35,2022,4,International Journal of Electrochemical Science,Preparation of RuO2/CNTs by Atomic Layer Deposition and its application as binder free Cathode for polymer based Li-O2 battery,8,50
+W4389449868,10.1115/1.4064209,2023,4,Journal of Applied Mechanics,Measurement of Binder/Active Material Interface Fracture in Rechargeable Batteries and the Effect of Oxide Coating,2,71
+W4396935899,10.1016/j.clet.2024.100756,2024,4,Cleaner Engineering and Technology,"Environmental impact assessment on polymer electrolyte fuel cell co-generation system, lithium-ion battery, and photovoltaic hybrid system combination and operation, considering performance degradation",3,22
+W7160430483,10.1002/aenm.71040,2026,4,Advanced Energy Materials,Deciphering the Failure Mechanism and Improvement Strategy of High‐Sulfur‐Loading Na‐S Batteries and Promoting Polysulfide Conversion by Electrochemically Reconstructed Cu 1.84 Mo 6 S 8 /Na 2 Cu 4 S 3 Heterostructure,10,51
+W4388869555,10.1002/eem2.12677,2023,3,Energy & environment materials,Low‐Volatile Binder Enables Thermal Shock‐Resistant Thin‐Film Cathodes for Thermal Batteries,11,24
+W4412792882,10.1002/eem2.70084,2025,3,Energy & environment materials,New Insights in the Electrochemical Stability of Various Solid Polymer Electrolytes/Layered Positive Metal‐Oxide Electrode Interfaces in Solid‐State Lithium‐Ion Battery,10,56
+W4414138369,10.1002/eem2.70149,2025,3,Energy & environment materials,Phosphorus‐Structured Gel Electrolytes Enable Dual Protection for Thermal Runaway‐Resistant Lithium Metal Batteries,17,45
+W7126049374,10.3390/gels12020121,2026,3,Gels,Preparation of Gel Electrolyte for Lithium Metal Solid-State Batteries and Its Failure Behavior at Different Temperatures,6,51
+W4399932401,10.15541/jim20240206,2024,2,Journal of Inorganic Materials,Development of Quasi-solid-state Na-ion Battery Based on DPEPA-derived Gel Polymer Electrolyte,5,24
+W4400663931,10.1002/smll.202404063,2024,2,Small,Diagnostic Protocols for Evaluating the Degradation Mechanisms in Gel‐Polymer Lithium Batteries,9,103
+W4410267760,10.1038/s41565-025-01886-4,2025,2,Nature Nanotechnology,Heterogeneities across electrode|polymer electrolyte interfaces contribute to battery failure,0,5
+W4411722610,10.1149/1945-7111/ade939,2025,2,Journal of The Electrochemical Society,Investigation of Coating Stability in Alkaline Electrolytes of Commercial Porous Polyolefin Separators,6,34
+W7160592413,10.1002/cey2.70240,2026,2,Carbon Energy,ZIF‐67 In Situ Grown PAN Spun Membrane Gel Electrolyte for Sodium‐Sulfur Batteries,5,52
+W4415696047,10.1039/d5cp02947c,2025,1,Physical Chemistry Chemical Physics,Mechanical failure in trench-architectured all-solid-state batteries with composite polymer electrolytes: structural optimization guided by synergistic experimentation and coupled modeling,5,45
+W7134905912,10.1021/acssuschemeng.6c00243,2026,1,ACS Sustainable Chemistry & Engineering,A Fluorine-Free and Biodegradable Cathode Binder toward LiFePO 4 -Based Lithium Batteries,3,53
+W7154747168,10.1021/acsaem.5c04019,2026,1,ACS Applied Energy Materials,Interfacial Degradation Mechanisms between Li Metal and a Li 3 InCl 6 Hybrid Electrolyte in the Presence of a Poly(ethylene oxide) Electrolyte Interlayer,11,64
+W7170511260,10.1007/s10008-026-06668-z,2026,1,Journal of Solid State Electrochemistry,Investigation of PEO as an alternative non-fluorinated binder for P2-NFMO cathode material for SIBs,6,57
+W4307653602,,2023,0,OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information),High elastic modulus polymer electrolytes suitable for preventing thermal runaway in lithium batteries,6,0
+W4377291022,10.3390/batteries9050282,2023,0,Batteries,A Polyacrylonitrile Shutdown Film for Prevention of Thermal Runaway in Lithium-Ion Cells,5,43
+W4412641705,10.1021/acs.jpcc.5c03533,2025,0,The Journal of Physical Chemistry C,Insights into the Capacity Fade of High-Voltage Lithium Cathodes in Solid Polymer Electrolyte Cells,7,59
+W4416929305,10.1149/2162-8777/ae26c8,2026,0,ECS Journal of Solid State Science and Technology,Imidazolium Based and Pyrrolidinium Based Poly(Ionic Liquid) Binders for Hard Carbon Anode in Sodium Ion Battery,4,36
+W7154064671,10.1021/acsaem.6c00202,2026,0,ACS Applied Energy Materials,Defect-Engineered MOF-Regulated Solvation and Interfacial Stability in Composite Polymer Electrolytes for Dendrite-Free Lithium-Metal Batteries,8,55
 W7160073012,10.1021/acsami.6c03585,2026,0,ACS Applied Materials & Interfaces,Siloxy-Functionalized Gel Polymer Electrolyte for High-Temperature Stable Lithium-Ion Batteries,5,52
-W7161572862,10.1002/anie.9037924,2026,0,Angewandte Chemie International Edition,Brush‐on‐Brush Topological Solid Polymer Electrolyte Enables Stable Lithium Metal Battery Cycling at 110°C,8,69
-W7164812756,10.3390/gels12060534,2026,0,Gels,Gel Polymer Electrolyte Membranes via Slit-Coating Technology for High-Energy Lithium Batteries,8,54
-W7167804992,10.1021/acsami.6c08312,2026,0,ACS Applied Materials & Interfaces,Asymmetric Ultrathin Salt-Rich Composite Polymer Electrolyte Formed by Spin Coating for High-Performance Lithium Metal Batteries,5,28
-W7172251906,10.1002/smtd.70910,2026,0,Small Methods,Networked Solid Polymer Electrolyte Enabling 5C Fast Cycling and Enhanced Stability of Oriented LiCoO 2 All‐Solid‐State Thin Film Batteries,7,67
-W7202143751,10.1021/acs.nanolett.6c02329,2026,0,Nano Letters,Highly Ion-Selective Gel Polymer Electrolyte Facilitates Stable 4.6 V LRMO-Based Solid-State Lithium Metal Batteries,5,28
-W7203915967,10.1002/smll.75374,2026,0,Small,Unraveling the Role of Resting Period in Gel Polymer Electrolyte Evolution and LiF‐Rich SEI Formation for Stable Lithium Metal Batteries,15,40
-W7212220652,10.1002/smll.75688,2026,0,Small,A Stress Dispersive Quasi‐Solid Polymer Electrolyte Enables Ah‐Level Impact Tolerant Lithium‐Metal Batteries,10,40
-W7213929159,10.1002/smll.75899,2026,0,Small,Janus Gel Polymer Electrolyte: Asymmetric Structure Design for Anti‐CO 2 in Flexible Zinc‐Air Batteries,4,41
+W7160423024,10.1021/acs.chemmater.6c00360,2026,0,Chemistry of Materials,Continuous Long-ch a in PEG Design in Polyimide Binders Enables Durable High-Voltage Cycling of NCM811 Cathodes,7,50
+W7172379747,10.1021/acsaem.6c01494,2026,0,ACS Applied Energy Materials,Elucidating Degradation Mechanisms of PEGDA–SN Solid Polymer Electrolytes in All-Solid-State Li–O2 Batteries,6,50
+W7201831066,10.1039/d6eb00103c,2026,0,EES batteries.,Radiolysis study on PVDF binder – how does it affect the X-ray photoelectron spectroscopy characterisation of phospho-olivine electrodes?,9,44
+W7204485197,10.1002/anie.6028878,2026,0,Angewandte Chemie International Edition,Synergistic Molecular and Polymer Network Design Enables Stable LiPF 6 ‐Based Gel Polymer Electrolytes for Lithium Metal Batteries,11,64
+W7204764421,10.1021/acs.langmuir.6c03129,2026,0,Langmuir,Cooperative Multisite Adsorption-Enabled Interface-Adaptive Binder for Stabilizing High-Capacity Si/C Composite Anodes,11,31
 W7214024588,10.1002/smll.75913,2026,0,Small,In Situ‐Formed Adhesive Gel Polymer Electrolyte for Stabilizing High‐Curvature Interfaces in Fiber Lithium‐Ion Batteries,19,45
 W7214598277,10.1002/anie.1297472,2026,0,Angewandte Chemie International Edition,Mechanistic Control of Cathode–Electrolyte Interphase Formation in Gel Polymer Electrolyte for Lithium‐Ion Batteries,5,53
-W7214955341,10.1002/cssc.71126,2026,0,ChemSusChem,Ultrathin PTFE‐Supported Composite Polymer Electrolyte Enabled by Metal–Organic Framework‐Assisted Dual‐Salt Regulation for Solid‐State Lithium Metal Batteries,5,45
-W7221357697,10.1002/adma.75332,2026,0,Advanced Materials,Regulated Co‐Solvation in Gel Polymer Electrolyte Enables Rapid and Selective Li + Ion Transport for High‐Rate Lithium Metal Batteries,8,50
-W7222831881,10.1021/acsami.6c15572,2026,0,ACS Applied Materials & Interfaces,A Multifunctional Phosphate-Containing Acrylic Monomer Enabling LiNO3 Solvation in a Flame-Retardant Gel Polymer Electrolyte for Lithium Metal Batteries,8,64
-W7224889458,10.1016/j.jcis.2026.141856,2026,0,Journal of Colloid and Interface Science,Enhanced stability of zinc anode using Zn-coordinated polyzwitterion/graphene oxide-infused polyacrylamide as a quasi-solid polymer electrolyte for rechargeable zinc-ion batteries,7,59
-W7233823016,10.1021/acsami.6c17291,2026,0,ACS Applied Materials & Interfaces,Understanding the Role of Solid Polymer Electrolyte Network Structure and Modulus in In Situ Anode Formation of “Anode-Free” Sodium Metal Batteries,4,68
-W7237356498,10.1016/j.jcis.2026.142053,2026,0,Journal of Colloid and Interface Science,3D printed metal-organic framework reinforced composite polymer electrolyte for high performance special-shaped lithium metal batteries,14,52
-W7238854201,10.1016/j.jcis.2026.142070,2026,0,Journal of Colloid and Interface Science,Sodium acetate-regulated hydration-network engineering in one-pot polyacrylate alkaline gel polymer electrolyte for durable flexible zinc–air batteries,8,47
+W7220937089,10.1002/advs.78096,2026,0,Advanced Science,Revealing Temperature‐Driven Interfacial Reactions of Succinonitrile in PEO‒LiTFSI Electrolytes and Suppressing Them via Dual PEDOT‐Based Interfacial Layers,10,46
+W7240225791,10.1039/d6nr01584k,2026,0,Nanoscale,Chemical Aging Dictates Mechanical Degradation of Porous Polymer Separators: A Molecular Structure-Property Relationship,2,0
