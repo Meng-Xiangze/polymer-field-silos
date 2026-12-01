@@ -1,5 +1,5 @@
 kind,field_a,field_b,n_a,n_b,intersection,union,pct_of_smaller,jaccard
-last_authors,aging,catalytic,329,250,3,576,1.2000,0.005208
-last_authors,aging,battery,329,203,2,530,0.9852,0.003774
-last_authors,catalytic,battery,250,203,2,451,0.9852,0.004435
-last_authors,aging+catalytic+battery,,,,1,,,
+last_authors,aging,catalytic,862,826,10,1678,1.2107,0.005959
+last_authors,aging,battery,862,80,0,942,0.0000,0.000000
+last_authors,catalytic,battery,826,80,0,906,0.0000,0.000000
+last_authors,aging+catalytic+battery,,,,0,,,
