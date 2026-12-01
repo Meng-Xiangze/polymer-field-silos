@@ -422,18 +422,18 @@
         "paper_frac": 0.014,
         "paper_frac_among_with_refs": 0.014583333333333334,
         "matching_reference_count": 15,
-        "total_references": 56097,
-        "ref_frac": 0.00026739397828760895
+        "total_references": 56071,
+        "ref_frac": 0.0002675179682902035
       },
       "catalytic": {
-        "papers_citing_at_least_one": 534,
+        "papers_citing_at_least_one": 536,
         "n_papers": 1000,
         "n_papers_with_any_refs": 960,
-        "paper_frac": 0.534,
-        "paper_frac_among_with_refs": 0.55625,
-        "matching_reference_count": 1385,
-        "total_references": 56097,
-        "ref_frac": 0.024689377328555893
+        "paper_frac": 0.536,
+        "paper_frac_among_with_refs": 0.5583333333333333,
+        "matching_reference_count": 1389,
+        "total_references": 56071,
+        "ref_frac": 0.024772163863672845
       },
       "battery": {
         "papers_citing_at_least_one": 0,
@@ -442,7 +442,7 @@
         "paper_frac": 0.0,
         "paper_frac_among_with_refs": 0.0,
         "matching_reference_count": 0,
-        "total_references": 56097,
+        "total_references": 56071,
         "ref_frac": 0.0
       }
     },
@@ -2679,24 +2679,24 @@
         "papers_citing": 14,
         "paper_frac": 0.014,
         "matching_refs": 15,
-        "total_refs": 56097,
-        "ref_frac": 0.00026739397828760895,
+        "total_refs": 56071,
+        "ref_frac": 0.0002675179682902035,
         "refs_per_citing_paper": 1.0714285714285714,
         "refs_per_paper": 0.015,
-        "mean_total_refs_per_paper": 56.097
+        "mean_total_refs_per_paper": 56.071
       },
       "catalytic->catalytic": {
         "citing_field": "catalytic",
         "cited_field": "catalytic",
         "n_papers": 1000,
-        "papers_citing": 534,
-        "paper_frac": 0.534,
-        "matching_refs": 1385,
-        "total_refs": 56097,
-        "ref_frac": 0.024689377328555893,
-        "refs_per_citing_paper": 2.593632958801498,
-        "refs_per_paper": 1.385,
-        "mean_total_refs_per_paper": 56.097
+        "papers_citing": 536,
+        "paper_frac": 0.536,
+        "matching_refs": 1389,
+        "total_refs": 56071,
+        "ref_frac": 0.024772163863672845,
+        "refs_per_citing_paper": 2.591417910447761,
+        "refs_per_paper": 1.389,
+        "mean_total_refs_per_paper": 56.071
       },
       "catalytic->battery": {
         "citing_field": "catalytic",
@@ -2705,11 +2705,11 @@
         "papers_citing": 0,
         "paper_frac": 0.0,
         "matching_refs": 0,
-        "total_refs": 56097,
+        "total_refs": 56071,
         "ref_frac": 0.0,
         "refs_per_citing_paper": 0.0,
         "refs_per_paper": 0.0,
-        "mean_total_refs_per_paper": 56.097
+        "mean_total_refs_per_paper": 56.071
       },
       "battery->aging": {
         "citing_field": "battery",
@@ -2784,7 +2784,7 @@
           "catalytic_cites_variant_paper_frac": 0.014,
           "catalytic_cites_variant_papers": 14,
           "catalytic_cites_variant_refs": 15,
-          "catalytic_cites_variant_ref_frac": 0.00026739397828760895,
+          "catalytic_cites_variant_ref_frac": 0.0002675179682902035,
           "methods_all_catalytic_cosine": 0.8572467832640399,
           "methods_all_catalytic_weighted_jaccard": 0.3490590712333425,
           "methods_all_catalytic_set_jaccard": 0.9473684210526315,
@@ -2827,7 +2827,7 @@
           "catalytic_cites_variant_paper_frac": 0.009,
           "catalytic_cites_variant_papers": 9,
           "catalytic_cites_variant_refs": 9,
-          "catalytic_cites_variant_ref_frac": 0.00016043638697256537,
+          "catalytic_cites_variant_ref_frac": 0.0001605107809741221,
           "methods_all_catalytic_cosine": 0.8564192683834472,
           "methods_all_catalytic_weighted_jaccard": 0.3563094867993113,
           "methods_all_catalytic_set_jaccard": 1.0,
@@ -2870,7 +2870,7 @@
           "catalytic_cites_variant_paper_frac": 0.009,
           "catalytic_cites_variant_papers": 9,
           "catalytic_cites_variant_refs": 9,
-          "catalytic_cites_variant_ref_frac": 0.00016043638697256537,
+          "catalytic_cites_variant_ref_frac": 0.0001605107809741221,
           "methods_all_catalytic_cosine": 0.8564192683834472,
           "methods_all_catalytic_weighted_jaccard": 0.3563094867993113,
           "methods_all_catalytic_set_jaccard": 1.0,
@@ -2907,7 +2907,7 @@
           "catalytic_cites_variant_paper_frac": 0.006,
           "catalytic_cites_variant_papers": 6,
           "catalytic_cites_variant_refs": 6,
-          "catalytic_cites_variant_ref_frac": 0.00010695759131504359
+          "catalytic_cites_variant_ref_frac": 0.0001070071873160814
         }
       ]
     },
