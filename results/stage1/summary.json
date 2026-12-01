@@ -1,0 +1,505 @@
+{
+ "rows": [
+  {
+   "community": "Polymer aging",
+   "server_inclusion_pool": 57928,
+   "pool_with_abstract": 42538,
+   "pool_no_abstract": 15390,
+   "local_inclusion_pass": 6157,
+   "excluded": 2366,
+   "qualifying": 3791,
+   "qualifying_title_only_no_abstract": 882,
+   "qualifying_outside_own_server_pool": 0,
+   "pds_in_qualifying": 197,
+   "pds_share": 0.052,
+   "pds_in_server_pool": 619,
+   "pds_in_server_pool_with_abstract": 105,
+   "duplicates_removed": 14,
+   "duplicates_removed_angewandte": 0,
+   "sample_n": 1000,
+   "seed": 20261201,
+   "exclusion_breakdown": "cement_construction=757;biomedical_human=433;microplastic_env_toxicity=420;photocatalysis_water_treatment=348;metal_alloy_aging=276;recycling_intent=108;physical_aging=92;agriculture=81;heritage_stone=57;microplastic_analytics=55;battery_fuelcell=53;food_beverage=48;electronics_rf=33;organic_photochem_h2=29;biology_molecular=26;processing_without_aging_title=23;ablation_thermal_protection=13;oil_pollutant=10;remote_sensing=8;co2_capture=7;solution_sol_aging=5"
+  },
+  {
+   "community": "Chemical recycling",
+   "server_inclusion_pool": 15730,
+   "pool_with_abstract": 10517,
+   "pool_no_abstract": 5213,
+   "local_inclusion_pass": 6743,
+   "excluded": 1419,
+   "qualifying": 5324,
+   "qualifying_title_only_no_abstract": 1628,
+   "qualifying_outside_own_server_pool": 21,
+   "pds_in_qualifying": 63,
+   "pds_share": 0.0118,
+   "pds_in_server_pool": 192,
+   "pds_in_server_pool_with_abstract": 28,
+   "duplicates_removed": 142,
+   "duplicates_removed_angewandte": 126,
+   "sample_n": 1000,
+   "seed": 20261201,
+   "exclusion_breakdown": "biological_enzymatic_route=536;photocatalysis_water_treatment=256;biomedical_human=151;cement_construction=149;metal_alloy_aging=125;agriculture=74;biopolymer_substrate_title=69;biopolymer_feedstock=56;biopolymer_only=54;food_beverage=39;organic_photochem_h2=39;self_immolative=37;biological_glycolysis=18;biology_molecular=13;battery_component=11;electronics_rf=10;heritage_stone=10;remote_sensing=4"
+  },
+  {
+   "community": "Battery aging",
+   "server_inclusion_pool": 2509,
+   "pool_with_abstract": 1591,
+   "pool_no_abstract": 918,
+   "local_inclusion_pass": 136,
+   "excluded": 43,
+   "qualifying": 93,
+   "qualifying_title_only_no_abstract": 5,
+   "qualifying_outside_own_server_pool": 3,
+   "pds_in_qualifying": 0,
+   "pds_share": 0.0,
+   "pds_in_server_pool": 0,
+   "pds_in_server_pool_with_abstract": 0,
+   "duplicates_removed": 7,
+   "duplicates_removed_angewandte": 6,
+   "sample_n": 93,
+   "seed": 20261201,
+   "exclusion_breakdown": "no_polymer_component_in_title=21;cement_construction=7;biomedical_human=7;metal_alloy_aging=6;battery_recycling=6;photocatalysis_water_treatment=4;remote_sensing=2;pan_active_material_title=2;food_beverage=2;capacitor_only_title=1"
+  }
+ ],
+ "overlaps": {
+  "inclusion_only": {
+   "aging&catalytic": 42,
+   "aging&battery": 6,
+   "catalytic&battery": 0
+  },
+  "three_way": 0,
+  "after_exclusions": {
+   "aging&catalytic": 0,
+   "aging&battery": 0,
+   "catalytic&battery": 0
+  }
+ },
+ "summary": {
+  "aging": {
+   "top25": [
+    [
+     "Polymers",
+     307
+    ],
+    [
+     "Polymer Degradation and Stability",
+     197
+    ],
+    [
+     "Journal of Applied Polymer Science",
+     129
+    ],
+    [
+     "Polymer Composites",
+     116
+    ],
+    [
+     "Materials",
+     101
+    ],
+    [
+     "IEEE Transactions on Dielectrics and Electrical Insulation",
+     86
+    ],
+    [
+     "Polymer Testing",
+     57
+    ],
+    [
+     "Polymer Engineering and Science",
+     54
+    ],
+    [
+     "Polymer",
+     41
+    ],
+    [
+     "ACS Applied Polymer Materials",
+     36
+    ],
+    [
+     "Journal of Polymer Research",
+     31
+    ],
+    [
+     "Journal of Composite Materials",
+     31
+    ],
+    [
+     "High Voltage",
+     30
+    ],
+    [
+     "Journal of Hazardous Materials",
+     27
+    ],
+    [
+     "Progress in Organic Coatings",
+     25
+    ],
+    [
+     "Polymer Science Series D",
+     24
+    ],
+    [
+     "Construction and Building Materials",
+     23
+    ],
+    [
+     "Environmental Science & Technology",
+     23
+    ],
+    [
+     "Scientific Reports",
+     23
+    ],
+    [
+     "Journal of Vinyl and Additive Technology",
+     22
+    ],
+    [
+     "Polymers for Advanced Technologies",
+     22
+    ],
+    [
+     "Composites Part A Applied Science and Manufacturing",
+     20
+    ],
+    [
+     "Journal of Materials Research and Technology",
+     20
+    ],
+    [
+     "Polymer Bulletin",
+     20
+    ],
+    [
+     "The Science of The Total Environment",
+     19
+    ]
+   ],
+   "years": [
+    [
+     2020,
+     414
+    ],
+    [
+     2021,
+     415
+    ],
+    [
+     2022,
+     457
+    ],
+    [
+     2023,
+     533
+    ],
+    [
+     2024,
+     570
+    ],
+    [
+     2025,
+     630
+    ],
+    [
+     2026,
+     772
+    ]
+   ],
+   "checks": {
+    "Polymer Degradation and Stability": 197,
+    "Polymer": 41,
+    "Macromolecules": 13,
+    "European Polymer Journal": 7,
+    "Polymer Chemistry": 4,
+    "ACS Macro Letters": 1
+   }
+  },
+  "catalytic": {
+   "top25": [
+    [
+     "ACS Sustainable Chemistry & Engineering",
+     193
+    ],
+    [
+     "Chemical Engineering Journal",
+     186
+    ],
+    [
+     "Journal of Analytical and Applied Pyrolysis",
+     144
+    ],
+    [
+     "Angewandte Chemie International Edition",
+     133
+    ],
+    [
+     "Fuel",
+     110
+    ],
+    [
+     "ChemSusChem",
+     101
+    ],
+    [
+     "Green Chemistry",
+     100
+    ],
+    [
+     "Polymers",
+     98
+    ],
+    [
+     "Journal of the American Chemical Society",
+     87
+    ],
+    [
+     "Industrial & Engineering Chemistry Research",
+     81
+    ],
+    [
+     "Macromolecules",
+     76
+    ],
+    [
+     "Journal of environmental chemical engineering",
+     74
+    ],
+    [
+     "Waste Management",
+     64
+    ],
+    [
+     "Polymer Degradation and Stability",
+     63
+    ],
+    [
+     "Applied Catalysis B: Environmental",
+     62
+    ],
+    [
+     "Nature Communications",
+     61
+    ],
+    [
+     "Journal of the Energy Institute",
+     57
+    ],
+    [
+     "Energy & Fuels",
+     57
+    ],
+    [
+     "Energy",
+     57
+    ],
+    [
+     "Journal of Cleaner Production",
+     51
+    ],
+    [
+     "ACS Catalysis",
+     49
+    ],
+    [
+     "ACS Applied Polymer Materials",
+     48
+    ],
+    [
+     "Process Safety and Environmental Protection",
+     45
+    ],
+    [
+     "RSC Advances",
+     38
+    ],
+    [
+     "ACS Omega",
+     36
+    ]
+   ],
+   "years": [
+    [
+     2020,
+     241
+    ],
+    [
+     2021,
+     340
+    ],
+    [
+     2022,
+     537
+    ],
+    [
+     2023,
+     697
+    ],
+    [
+     2024,
+     873
+    ],
+    [
+     2025,
+     1186
+    ],
+    [
+     2026,
+     1450
+    ]
+   ],
+   "checks": {
+    "Polymer Degradation and Stability": 63,
+    "Polymer": 18,
+    "Macromolecules": 76,
+    "European Polymer Journal": 22,
+    "Polymer Chemistry": 20,
+    "ACS Macro Letters": 26
+   }
+  },
+  "battery": {
+   "top25": [
+    [
+     "ACS Applied Energy Materials",
+     8
+    ],
+    [
+     "Angewandte Chemie International Edition",
+     7
+    ],
+    [
+     "Advanced Functional Materials",
+     7
+    ],
+    [
+     "Journal of The Electrochemical Society",
+     4
+    ],
+    [
+     "Energy & environment materials",
+     4
+    ],
+    [
+     "Advanced Energy Materials",
+     4
+    ],
+    [
+     "Journal of Materials Chemistry A",
+     3
+    ],
+    [
+     "Nano Research",
+     3
+    ],
+    [
+     "ACS Applied Materials & Interfaces",
+     3
+    ],
+    [
+     "ACS Applied Polymer Materials",
+     3
+    ],
+    [
+     "Batteries & Supercaps",
+     2
+    ],
+    [
+     "Small",
+     2
+    ],
+    [
+     "Advanced Materials",
+     2
+    ],
+    [
+     "The Journal of Physical Chemistry C",
+     2
+    ],
+    [
+     "Electrochimica Acta",
+     2
+    ],
+    [
+     "Scientific Reports",
+     2
+    ],
+    [
+     "Advanced Science",
+     2
+    ],
+    [
+     "Polymers",
+     1
+    ],
+    [
+     "Soft Matter",
+     1
+    ],
+    [
+     "Cleaner Engineering and Technology",
+     1
+    ],
+    [
+     "Nanoscale",
+     1
+    ],
+    [
+     "Chemical Society Reviews",
+     1
+    ],
+    [
+     "Advanced Sustainable Systems",
+     1
+    ],
+    [
+     "Communications Materials",
+     1
+    ],
+    [
+     "Solid State Ionics",
+     1
+    ]
+   ],
+   "years": [
+    [
+     2020,
+     7
+    ],
+    [
+     2021,
+     4
+    ],
+    [
+     2022,
+     15
+    ],
+    [
+     2023,
+     14
+    ],
+    [
+     2024,
+     14
+    ],
+    [
+     2025,
+     18
+    ],
+    [
+     2026,
+     21
+    ]
+   ],
+   "checks": {
+    "Polymer Degradation and Stability": 0,
+    "Polymer": 0,
+    "Macromolecules": 0,
+    "European Polymer Journal": 0,
+    "Polymer Chemistry": 0,
+    "ACS Macro Letters": 0
+   }
+  }
+ }
+}
