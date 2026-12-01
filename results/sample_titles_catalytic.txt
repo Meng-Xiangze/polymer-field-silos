@@ -1,31 +1,31 @@
-# 高分子催化降解/化学回收 / Catalytic degradation / chemical recycling
-# n=309
+# 高分子化学回收/化学降解 / Chemical recycling
+# n=1000
 
 ## Top 10 by OpenAlex cited_by_count
-[1832 | 2020] Chemical recycling to monomer for an ideal, circular polymer economy
-[1499 | 2022] Critical advances and future opportunities in upcycling commodity polymers
-[1359 | 2021] Chemical and biological catalysis for plastics recycling and upcycling
-[1349 | 2022] Machine learning-aided engineering of hydrolases for PET depolymerization
-[ 987 | 2020] Advances and approaches for chemical recycling of plastic waste
-[ 933 | 2020] Polyethylene upcycling to long-chain alkylaromatics by tandem hydrogenolysis/aromatization
-[ 915 | 2020] Pyrolysis of plastic waste: Opportunities and challenges
-[ 898 | 2021] Electrocatalytic upcycling of polyethylene terephthalate to commodity chemicals and H2 fuel
-[ 802 | 2021] Closed-loop recycling of polyethylene-like materials
-[ 801 | 2021] The chemistry of chemical recycling of solid plastic waste via pyrolysis and gasification: State-of-the-art, challenges, and future directions
+[ 989 | 2020] Advances and approaches for chemical recycling of plastic waste
+[ 572 | 2022] Pyrolysis technology for plastic waste recycling: A state-of-the-art review
+[ 484 | 2024] Depolymerization within a Circular Plastics System
+[ 434 | 2020] Thermochemical conversion of plastic waste to fuels: a review
+[ 368 | 2024] Catalytic Upcycling of Polyolefins
+[ 353 | 2023] A review on gasification and pyrolysis of waste plastics
+[ 318 | 2021] Hydrogenolysis of Polypropylene and Mixed Polyolefin Plastic Waste over Ru/C to Produce Liquid Alkanes
+[ 285 | 2021] A comprehensive experimental investigation of plastic waste pyrolysis oil quality and its dependence on the plastic waste composition
+[ 281 | 2022] Transport fuel from waste plastics pyrolysis – A review on technologies, challenges and opportunities
+[ 273 | 2023] Co-pyrolysis of biomass and plastic: Circularity of wastes and comprehensive review of synergistic mechanism
 
 ## Random 15 from the remaining sample (seed=42)
-[ 227 | 2022] Research and progress of chemical depolymerization of waste PET and high-value application of its depolymerization products
-[ 459 | 2022] Catalytic deconstruction of waste polyethylene with ethylene to form propylene
-[  77 | 2021] Pyrolysis of waste polyethylene in a semi-batch reactor to produce liquid fuel: Optimization of operating conditions
-[  90 | 2020] Glycolysis of Poly(Ethylene Terephthalate) Using Biomass-Waste Derived Recyclable Heterogeneous Catalyst
-[ 104 | 2022] A structured catalyst of ZSM-5/SiC foam for chemical recycling of waste plastics via catalytic pyrolysis
-[ 169 | 2020] Recent Advances in Sustainable Plastic Upcycling and Biopolymers
-[ 247 | 2023] Acetolysis of waste polyethylene terephthalate for upcycling and life-cycle assessment study
-[   0 | 2026] From simulation to distribution: A novel approach to depolymerization kinetics using PHB hydrolysis as a case study
-[ 291 | 2022] Coking-Resistant Polyethylene Upcycling Modulated by Zeolite Micropore Diffusion
-[  19 | 2023] Highly Selective Catalytic Oxi‐upcycling of Polyethylene to Aliphatic Dicarboxylic Acid under a Mild Hydrogen‐Free Process
-[ 401 | 2020] Vanillin-Based Epoxy Vitrimer with High Performance and Closed-Loop Recyclability
-[ 403 | 2021] Catalytic methods for chemical recycling or upcycling of commercial polymers
-[ 269 | 2021] Progress in the catalytic glycolysis of polyethylene terephthalate
-[ 105 | 2021] Chemical Upcycling of Polyethylene to Value-Added α,ω-Divinyl-Functionalized Oligomers
-[ 101 | 2024] Selective Upcycling of Polyolefins into High-Value Nitrogenated Chemicals
+[   3 | 2025] When waste plastics meet with MOF: Upcycling waste polypropylene separator into carbon nanotube for efficient freshwater and hydroelectricity co-generation
+[  56 | 2022] The upcycling of polyethylene terephthalate using protic ionic liquids as catalyst
+[ 138 | 2022] Closed‐Loop Recycling of Poly(Imine‐Carbonate) Derived from Plastic Waste and Bio‐based Resources
+[   1 | 2026] Catalyst-free molecular recycling of a commercial polyurethane through a novel auto-acidolysis depolymerization technique
+[  24 | 2020] Hydrolysis kinetics of PMDA/ODA polyimide for monomer recovery using sodium hydroxide in high-temperature water
+[  29 | 2023] Sustainable Solution for Plastic Pollution: Upcycling Waste Polypropylene Masks for Effective Oil-Spill Management
+[  31 | 2020] Co-pyrolysis behaviors of low-rank coal and polystyrene with in-situ pyrolysis time-of-flight mass spectrometry
+[  49 | 2025] Sustainable production of carbon nanotubes from plastic pyrolysis using Ni- and Fe-biochar catalysts synthesized via hydrothermal treatment
+[   1 | 2026] Syngas properties from the pyrolysis of mixed plastics: influence of polymer type and mixing conditions
+[  65 | 2024] Recycling of Polyurethane Foams via Glycolysis: A Review
+[   2 | 2025] Feasibility Analysis of Industrial-Scale Pyrolysis of 200 kg Polyethylene and Polystyrene Plastic Waste
+[   1 | 2026] Nanoplastics in Depolymerization Products from Hydrolysis of Poly(Ethylene Terephthalate) in the Solid State
+[   0 | 2026] Preparation of the carbon nanotubes by catalytic pyrolysis of waste plastic and application for electromagnetic shielding
+[   6 | 2025] Kinetic modeling of polyethylene pyrolysis under microwave irradiation toward predictive product distribution
+[  76 | 2023] Pyrolysis-plasma/catalytic reforming of post-consumer waste plastics for hydrogen production

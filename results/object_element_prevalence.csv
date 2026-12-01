@@ -1,43 +1,43 @@
 kind,item_id,label_zh,label_en,category,field,count,n_papers_in_denominator,prevalence,denominator
-object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,aging,48,170,0.282353,papers_with_nonempty_abstract
-object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,catalytic,73,172,0.424419,papers_with_nonempty_abstract
-object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,battery,18,184,0.097826,papers_with_nonempty_abstract
-object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,aging,14,170,0.082353,papers_with_nonempty_abstract
-object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,catalytic,69,172,0.401163,papers_with_nonempty_abstract
-object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,battery,0,184,0.000000,papers_with_nonempty_abstract
-object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,aging,2,170,0.011765,papers_with_nonempty_abstract
-object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,catalytic,1,172,0.005814,papers_with_nonempty_abstract
-object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,battery,48,184,0.260870,papers_with_nonempty_abstract
-object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,aging,20,170,0.117647,papers_with_nonempty_abstract
-object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,catalytic,18,172,0.104651,papers_with_nonempty_abstract
-object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,battery,3,184,0.016304,papers_with_nonempty_abstract
-object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,aging,0,170,0.000000,papers_with_nonempty_abstract
-object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,catalytic,0,172,0.000000,papers_with_nonempty_abstract
-object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,battery,23,184,0.125000,papers_with_nonempty_abstract
-object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,aging,14,170,0.082353,papers_with_nonempty_abstract
-object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,catalytic,19,172,0.110465,papers_with_nonempty_abstract
-object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,battery,1,184,0.005435,papers_with_nonempty_abstract
-object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,aging,23,170,0.135294,papers_with_nonempty_abstract
-object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,catalytic,14,172,0.081395,papers_with_nonempty_abstract
-object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,battery,33,184,0.179348,papers_with_nonempty_abstract
-object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,aging,11,170,0.064706,papers_with_nonempty_abstract
-object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,catalytic,10,172,0.058140,papers_with_nonempty_abstract
-object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,battery,1,184,0.005435,papers_with_nonempty_abstract
-object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,aging,33,170,0.194118,papers_with_nonempty_abstract
-object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,catalytic,6,172,0.034884,papers_with_nonempty_abstract
-object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,battery,33,184,0.179348,papers_with_nonempty_abstract
-object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,aging,108,170,0.635294,papers_with_nonempty_abstract
-object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,catalytic,7,172,0.040698,papers_with_nonempty_abstract
-object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,battery,4,184,0.021739,papers_with_nonempty_abstract
-object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,aging,6,170,0.035294,papers_with_nonempty_abstract
-object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,catalytic,70,172,0.406977,papers_with_nonempty_abstract
-object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,battery,1,184,0.005435,papers_with_nonempty_abstract
-object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,aging,28,170,0.164706,papers_with_nonempty_abstract
-object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,catalytic,7,172,0.040698,papers_with_nonempty_abstract
-object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,battery,21,184,0.114130,papers_with_nonempty_abstract
-object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,aging,16,170,0.094118,papers_with_nonempty_abstract
-object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,catalytic,2,172,0.011628,papers_with_nonempty_abstract
-object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,battery,23,184,0.125000,papers_with_nonempty_abstract
-object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,aging,8,170,0.047059,papers_with_nonempty_abstract
-object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,catalytic,2,172,0.011628,papers_with_nonempty_abstract
-object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,battery,110,184,0.597826,papers_with_nonempty_abstract
+object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,aging,189,770,0.245455,papers_with_nonempty_abstract
+object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,catalytic,308,695,0.443165,papers_with_nonempty_abstract
+object,polyolefin,聚烯烃 (PE/PP),Polyolefins (PE / PP),backbone,battery,9,88,0.102273,papers_with_nonempty_abstract
+object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,aging,76,770,0.098701,papers_with_nonempty_abstract
+object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,catalytic,238,695,0.342446,papers_with_nonempty_abstract
+object,polyester,聚酯 (PET/PLA/PCL),Polyesters (PET / PLA / PCL),backbone,battery,1,88,0.011364,papers_with_nonempty_abstract
+object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,aging,9,770,0.011688,papers_with_nonempty_abstract
+object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,catalytic,6,695,0.008633,papers_with_nonempty_abstract
+object,polyether,聚醚 (PEO/PEG),Polyethers (PEO / PEG),backbone,battery,28,88,0.318182,papers_with_nonempty_abstract
+object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,aging,88,770,0.114286,papers_with_nonempty_abstract
+object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,catalytic,75,695,0.107914,papers_with_nonempty_abstract
+object,pu_pa_pi,聚氨酯/酰胺/酰亚胺,Polyurethanes / polyamides / polyimides,backbone,battery,4,88,0.045455,papers_with_nonempty_abstract
+object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,aging,6,770,0.007792,papers_with_nonempty_abstract
+object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,catalytic,2,695,0.002878,papers_with_nonempty_abstract
+object,fluoro,含氟聚合物 (PVDF/PTFE),Fluoropolymers (PVDF / PTFE),backbone,battery,21,88,0.238636,papers_with_nonempty_abstract
+object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,aging,27,770,0.035065,papers_with_nonempty_abstract
+object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,catalytic,67,695,0.096403,papers_with_nonempty_abstract
+object,ps,聚苯乙烯 (PS),Polystyrene (PS),backbone,battery,1,88,0.011364,papers_with_nonempty_abstract
+object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,aging,158,770,0.205195,papers_with_nonempty_abstract
+object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,catalytic,39,695,0.056115,papers_with_nonempty_abstract
+object,epoxy_acryl,环氧/丙烯酸/PMMA/PAN,Epoxy / acrylates / PMMA / PAN,backbone,battery,12,88,0.136364,papers_with_nonempty_abstract
+object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,aging,37,770,0.048052,papers_with_nonempty_abstract
+object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,catalytic,32,695,0.046043,papers_with_nonempty_abstract
+object,scission,链断裂 / 键断裂,Chain scission / bond cleavage,physicochem,battery,3,88,0.034091,papers_with_nonempty_abstract
+object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,aging,91,770,0.118182,papers_with_nonempty_abstract
+object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,catalytic,41,695,0.058993,papers_with_nonempty_abstract
+object,crosslink,交联 / 凝胶化,Crosslinking / gelation,physicochem,battery,3,88,0.034091,papers_with_nonempty_abstract
+object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,aging,170,770,0.220779,papers_with_nonempty_abstract
+object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,catalytic,15,695,0.021583,papers_with_nonempty_abstract
+object,radicals,自由基 / 过氧化 / 氧化,Free radicals / peroxyl / ROS / oxidation,physicochem,battery,3,88,0.034091,papers_with_nonempty_abstract
+object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,aging,32,770,0.041558,papers_with_nonempty_abstract
+object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,catalytic,217,695,0.312230,papers_with_nonempty_abstract
+object,hydrolysis,水解 / 解聚,Hydrolysis / depolymerization,physicochem,battery,0,88,0.000000,papers_with_nonempty_abstract
+object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,aging,172,770,0.223377,papers_with_nonempty_abstract
+object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,catalytic,62,695,0.089209,papers_with_nonempty_abstract
+object,structure,结晶/无定形/Tg/链运动/扩散,Crystallinity / Tg / mobility / diffusion,physicochem,battery,14,88,0.159091,papers_with_nonempty_abstract
+object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,aging,102,770,0.132468,papers_with_nonempty_abstract
+object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,catalytic,46,695,0.066187,papers_with_nonempty_abstract
+object,thermal_stab,热稳定性 / 热分解,Thermal stability / decomposition,physicochem,battery,4,88,0.045455,papers_with_nonempty_abstract
+object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,aging,92,770,0.119481,papers_with_nonempty_abstract
+object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,catalytic,22,695,0.031655,papers_with_nonempty_abstract
+object,interface,界面 / 表面化学,Interface / surface chemistry / SEI,physicochem,battery,51,88,0.579545,papers_with_nonempty_abstract

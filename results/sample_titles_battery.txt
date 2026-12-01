@@ -1,31 +1,31 @@
-# 聚合物电池老化 / Polymer battery aging / degradation
-# n=264
+# 聚合物电池老化 / Battery aging
+# n=93
 
 ## Top 10 by OpenAlex cited_by_count
-[ 635 | 2022] Filler‐Integrated Composite Polymer Electrolyte for Solid‐State Lithium Batteries
-[ 552 | 2020] Deep‐Eutectic‐Solvent‐Based Self‐Healing Polymer Electrolyte for Safe and Long‐Life Lithium‐Metal Batteries
-[ 534 | 2020] Recent Advances in Polymer Electrolytes for Zinc Ion Batteries: Mechanisms, Properties, and Perspectives
-[ 512 | 2023] A reflection on polymer electrolytes for solid-state lithium metal batteries
-[ 484 | 2023] The Critical Role of Fillers in Composite Polymer Electrolytes for Lithium Battery
-[ 457 | 2021] 10 μm‐Thick High‐Strength Solid Polymer Electrolytes with Excellent Interface Compatibility for Flexible All‐Solid‐State Lithium‐Metal Batteries
-[ 452 | 2024] Single-phase local-high-concentration solid polymer electrolytes for lithium-metal batteries
-[ 438 | 2020] Reviewing the current status and development of polymer electrolytes for solid-state lithium batteries
-[ 434 | 2021] Polymer electrolytes and interfaces in solid-state lithium metal batteries
-[ 422 | 2021] Single‐Ion Conducting Polymer Electrolytes for Solid‐State Lithium–Metal Batteries: Design, Performance, and Challenges
+[ 364 | 2020] Enabling Stable Cycling of 4.2 V High‐Voltage All‐Solid‐State Batteries with PEO‐Based Solid Electrolyte
+[ 314 | 2020] Poly(Ethylene Oxide)-based Electrolyte for Solid-State-Lithium-Batteries with High Voltage Positive Electrodes: Evaluating the Role of Electrolyte Oxidation in Rapid Cell Failure
+[ 284 | 2023] Incombustible Polymer Electrolyte Boosting Safety of Solid‐State Lithium Batteries: A Review
+[ 255 | 2022] Are Polymer‐Based Electrolytes Ready for High‐Voltage Lithium Battery Applications? An Overview of Degradation Mechanisms and Battery Performance
+[ 227 | 2024] Achievements, challenges, and perspectives in the design of polymer binders for advanced lithium-ion batteries
+[ 167 | 2022] Interface‐Adaptive Binder Enabled by Supramolecular Interactions for High‐Capacity Si/C Composite Anodes in Lithium‐Ion Batteries
+[ 139 | 2020] Effective Optimization of High Voltage Solid‐State Lithium Batteries by Using Poly(ethylene oxide)‐Based Polymer Electrolyte with Semi‐Interpenetrating Network
+[  93 | 2023] Diagnosing and Correcting the Failure of the Solid‐State Polymer Electrolyte for Enhancing Solid‐State Lithium–Sulfur Batteries
+[  91 | 2021] Early-stage decomposition of solid polymer electrolytes in Li-metal batteries
+[  90 | 2023] Evaluation and Improvement of the Stability of Poly(ethylene oxide)‐based Solid‐state Batteries with High‐Voltage Cathodes
 
 ## Random 15 from the remaining sample (seed=42)
-[  90 | 2022] Enhancing Li ion transfer efficacy in PEO-based solid polymer electrolytes to promote cycling stability of Li-metal batteries
-[ 218 | 2020] Asymmetric Polymer Electrolyte Constructed by Metal–Organic Framework for Solid‐State, Dendrite‐Free Lithium Metal Battery
-[ 370 | 2024] Gel polymer electrolytes for rechargeable batteries toward wide-temperature applications
-[  83 | 2021] Low-Cost Gel Polymer Electrolyte for High-Performance Aluminum-Ion Batteries
-[ 139 | 2020] Effective Optimization of High Voltage Solid‐State Lithium Batteries by Using Poly(ethylene oxide)‐Based Polymer Electrolyte with Semi‐Interpenetrating Network
-[ 143 | 2020] Flexible, Self-Healing, and Fire-Resistant Polymer Electrolytes Fabricated via Photopolymerization for All-Solid-State Lithium Metal Batteries
-[ 152 | 2020] Stabilizing and understanding the interface between nickel-rich cathode and PEO-based electrolyte by lithium niobium oxide coating for high-performance all-solid-state batteries
-[ 195 | 2021] Safe, Flexible, and High-Performing Gel-Polymer Electrolyte for Rechargeable Lithium Metal Batteries
-[  83 | 2020] Facilitating Lithium-Ion Conduction in Gel Polymer Electrolyte by Metal-Organic Frameworks
-[ 226 | 2020] Self-Healing Solid Polymer Electrolyte Facilitated by a Dynamic Cross-Linked Polymer Matrix for Lithium-Ion Batteries
-[  87 | 2020] Toward high performance solid‐state lithium‐ion battery with a promising PEO / PPC blend solid polymer electrolyte
-[   3 | 2026] A step-channel gel polymer electrolyte for solid-state sodium batteries
-[  96 | 2024] Deep Eutectic Solvent‐Based Solid Polymer Electrolytes for High‐Voltage and High‐Safety Lithium Metal Batteries
-[ 243 | 2021] Quasi‐Ionic Liquid Enabling Single‐Phase Poly(vinylidene fluoride)‐Based Polymer Electrolytes for Solid‐State LiNi 0.6 Co 0.2 Mn 0.2 O 2 ||Li Batteries with Rigid‐Flexible Coupling Interphase
-[  92 | 2022] Composite polymer electrolytes: progress, challenges, and future outlook for sodium-ion batteries
+[   0 | 2026] Revealing Temperature‐Driven Interfacial Reactions of Succinonitrile in PEO‒LiTFSI Electrolytes and Suppressing Them via Dual PEDOT‐Based Interfacial Layers
+[  33 | 2022] Prediction of SEI Formation in All‐Solid‐State Batteries: Computational Insights from PCL‐based Polymer Electrolyte Decomposition on Lithium‐Metal
+[  64 | 2022] Binder Chemistry Dependent Electrolyte Reduction in Potassium‐Ion Batteries: A Successive, Two‐Step Reduction Way
+[  12 | 2025] Thermal decomposition mechanisms and strategies for enhancing fluorine removal from polyvinylidene fluoride binders in Li-ion battery cathode materials
+[  15 | 2021] Modeling and Simulation in Capacity Degradation and Control of All-Solid-State Lithium Battery Based on Time-Aging Polymer Electrolyte
+[  18 | 2025] Unveiling the Influence of Dehydrofluorination of Poly(vinylidene fluoride) Binder on the Failure of Graphite Anode in Potassium‐ion Batteries
+[  29 | 2022] The interphasial degradation of 4.2 V-class poly(ethylene oxide)-based solid batteries beyond electrochemical voltage limit
+[  34 | 2023] From lithium to potassium: Comparison of cations in poly(ethylene oxide)-based block copolymer electrolytes for solid-state alkali metal batteries
+[   0 | 2023] A Polyacrylonitrile Shutdown Film for Prevention of Thermal Runaway in Lithium-Ion Cells
+[  40 | 2020] Analysis of mechanical failure at the interface between graphite particles and polyvinylidene fluoride binder in lithium-ion batteries
+[   4 | 2026] Deciphering the Failure Mechanism and Improvement Strategy of High‐Sulfur‐Loading Na‐S Batteries and Promoting Polysulfide Conversion by Electrochemically Reconstructed Cu 1.84 Mo 6 S 8 /Na 2 Cu 4 S 3 Heterostructure
+[  62 | 2020] Cost-Effective Water-Soluble Poly(vinyl alcohol) as a Functional Binder for High-Sulfur-Loading Cathodes in Lithium–Sulfur Batteries
+[   0 | 2026] Mechanistic Control of Cathode–Electrolyte Interphase Formation in Gel Polymer Electrolyte for Lithium‐Ion Batteries
+[   0 | 2026] Siloxy-Functionalized Gel Polymer Electrolyte for High-Temperature Stable Lithium-Ion Batteries
+[  18 | 2025] Residual Monomer‐Induced Side Reactions in Gel Polymer Electrolytes: Unveiled High‐Ni Cathode Failure in Lithium Batteries
