@@ -1,0 +1,10 @@
+citing_sample,cited_pool,n_citing_papers,pool_size,papers_citing,paper_frac,matching_refs,total_refs,ref_frac,median_refs_per_paper
+aging,aging,1000,3791,543,0.543,1747,38598,0.045261412508420126,36.0
+aging,catalytic,1000,5324,34,0.034,59,38598,0.0015285766101870563,36.0
+aging,battery,1000,93,0,0.0,0,38598,0.0,36.0
+catalytic,aging,1000,3791,44,0.044,59,56097,0.0010517496479312619,48.0
+catalytic,catalytic,1000,5324,803,0.803,7615,56097,0.1357470096440095,48.0
+catalytic,battery,1000,93,0,0.0,0,56097,0.0,48.0
+battery,aging,93,3791,0,0.0,0,5690,0.0,51
+battery,catalytic,93,5324,0,0.0,0,5690,0.0,51
+battery,battery,93,93,31,0.3333333333333333,58,5690,0.010193321616871705,51
