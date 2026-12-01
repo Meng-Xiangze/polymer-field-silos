@@ -15,6 +15,9 @@ secrets/
 # raw API pulls, derived records and large inputs (see README)
 data/raw/
 data/scimagojr_2025.csv
+# SCImago data are not redistributed (see README, SCImago data)
+results/scimago_2025_matched.csv
+results/journal_scimago_by_journal.csv
 data/snapshot/pool_aging.jsonl
 data/snapshot/pool_catalytic.jsonl
 data/snapshot/works_aging.jsonl

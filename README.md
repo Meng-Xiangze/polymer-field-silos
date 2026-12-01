@@ -41,7 +41,7 @@ Journal-impact statistics and percentile matching: `scripts/impact_stats.py`. Cr
 - **Deduplication** across communities and of preprint or edition twins (`results/stage1/duplicates_removed.csv`).
 - **Pools and samples.** Qualifying pools of 3,791 / 5,324 / 93 works. Seeded random samples (seed 20261201) of 1,000 / 1,000 / all 93.
 - **Precision spot-check.** 30 random qualifying works per community (seed 20261202), judged on title and abstract with one on-topic standard: a study of the community's topic in which a polymer is central and aging, degradation, recycling or stability in the sense of that community is addressed. Results 28/30, 27/30 and 28/30. Per-record grades: `results/stage1/spotcheck_aging.tsv`, `spotcheck_catalytic.tsv`, `spotcheck_battery.tsv` (columns `no`, `openalex_id`, `journal`, `title`, `grade`).
-- **Journal citedness.** OpenAlex `2yr_mean_citedness` of the publishing journal, with SCImago 2025 Cites/Doc (2 years) and SJR as a second database. This is neither Clarivate JIF nor Elsevier CiteScore. All summaries use medians and percentiles.
+- **Journal citedness.** OpenAlex `2yr_mean_citedness` of the publishing journal, with SCImago 2025 Cites/Doc (2 years) and SJR as a second database (not redistributed, see **SCImago data**). This is neither Clarivate JIF nor Elsevier CiteScore. All summaries use medians and percentiles.
 - **Tests.** Paper-level two-sided Mann–Whitney U with Vargha–Delaney A, journal-level tests and a journal-clustered bootstrap.
 - **Percentile matching.** A reference journal's value is located in the Polymer aging distribution. Tied values occupy a range of percentiles and the midpoint is used. The value at the same percentile in the other two communities is read by linear interpolation and labelled with the nearest journal.
 
@@ -71,11 +71,35 @@ python scripts/reproduce_offline.py                                     # offlin
 python scripts/impact_stats.py && python scripts/plot_impact.py && python scripts/plot_journal_cards.py
 ```
 
-**Not tracked.** PNG, PDF and DOCX renderings are not tracked; the scripts write PNG/PDF next to the SVGs in `figures/`. The Polymer aging and Chemical recycling snapshots (`data/snapshot/pool_aging.jsonl`, `pool_catalytic.jsonl`, `works_aging.jsonl`, `works_catalytic.jsonl`, 11–68 MB each) and the raw API pulls are too large for this repository. Rebuild them with the Stage 1 steps above, or refetch the exact records by the OpenAlex IDs listed in `results/stage1/qualifying_*.csv` (sample flag `in_sample`). The SCImago 2025 journal file is not tracked either. Download the 2025 journal ranking export from https://www.scimagojr.com/journalrank.php and save it as `data/scimagojr_2025.csv`. Matched values are in `results/scimago_2025_matched.csv`.
+**Not tracked.** PNG, PDF and DOCX renderings are not tracked; the scripts write PNG/PDF next to the SVGs in `figures/`. The Polymer aging and Chemical recycling snapshots (`data/snapshot/pool_aging.jsonl`, `pool_catalytic.jsonl`, `works_aging.jsonl`, `works_catalytic.jsonl`, 11–68 MB each) and the raw API pulls are too large for this repository. They are deposited, gzipped and together with `data/raw/derived_records.jsonl` and the cached OpenAlex Sources records, at Zenodo (https://doi.org/10.5281/zenodo.24708400). Alternatively, rebuild them with the Stage 1 steps above, or refetch the exact records by the OpenAlex IDs listed in `results/stage1/qualifying_*.csv` (sample flag `in_sample`). SCImago data are not redistributed (see **SCImago data** below).
 
 **API key.** An optional OpenAlex API key is read only from the `OPENALEX_API_KEY` environment variable and is never written to disk. OpenAlex values change over time, so a fresh pull will differ slightly from the frozen results.
 
 The shared helper scripts carried over from the pilot (`analyze_journal_impact.py`, `analyze_journals.py`, `analyze_sensitivity.py`) still compute PDS-excluded variants when run. Those variants were removed from the published `results/` files, because the manuscript reports all-paper results only.
+
+## SCImago data
+
+The second citation database is the SCImago Journal & Country Rank (SJR), 2025 edition, computed from Scopus data. SCImago values are not redistributed in this repository or in the Zenodo deposit (https://doi.org/10.5281/zenodo.24708400). Aggregate statistics computed from them (percentiles, tests, bootstrap intervals in `results/impact_*.csv`, `results/journal_impact_*.csv` and `results/summary.json`) are included, but no journal-level SCImago values.
+
+To obtain the file:
+
+1. Open https://www.scimagojr.com/journalrank.php.
+2. Set **Year = 2025**. Keep every other filter at its default (all subject areas, all subject categories, all regions/countries, all types).
+3. Click **Download data**. SCImago serves a semicolon-separated CSV (`scimagojr 2025.csv`) with decimal commas.
+4. Save it unchanged as `data/scimagojr_2025.csv` (the path is in `.gitignore`).
+
+The export used for the paper had 32,193 records and SHA-256 `55f0e219587c1a056a03d02c3cac52228dcfd0ab4f3fa0ece5f5dfdd4479da2c`. SCImago may revise an edition, so a later download can differ slightly.
+
+Columns used: `Sourceid`, `Title`, `Issn`, `SJR`, `SJR Best Quartile`, `H index` and `Citations / Doc. (2years)`. The paper reports `Citations / Doc. (2years)` as Cites / Doc. (2years), and `SJR` in the supplementary tables.
+
+How the scripts match it (`scripts/analyze_journal_impact.py`, functions `build_scimago_matched` and `load_scimago`):
+
+- Every ISSN in the SCImago `Issn` field (comma-separated, without hyphens, leading zeros sometimes stripped) is normalised to eight characters.
+- For each journal in the cached OpenAlex Sources records (`results/openalex_sources.json`), the ISSN-L and all listed ISSNs are normalised the same way and looked up. The first SCImago record found is used.
+- Each paper then takes the values of its journal through the OpenAlex ISSN-L. Papers in sources without a match (mostly repositories and book series) have no SCImago value.
+- On first run, `load_scimago` builds `results/scimago_2025_matched.csv` from `data/scimagojr_2025.csv` automatically. Journal-level SCImago columns are written to `results/journal_scimago_by_journal.csv`. Both files stay local (`.gitignore`).
+
+If `data/scimagojr_2025.csv` is missing, the scripts that need SCImago values (`analyze_journal_impact.py`, `impact_stats.py`, `analyze_sensitivity.py`) stop with a message explaining these steps. `reproduce_offline.py` completes the OpenAlex-only steps (Figures 1 to 3) and then stops with the same message.
 
 ## License
 
