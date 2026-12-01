@@ -1,13 +1,7 @@
 metric,scope,field,community,n_with_metric,n_ge_10,n_ge_15,pct_ge_10,pct_ge_15,pct_ge_10_1dp,pct_ge_15_1dp
-openalex_2yr_mean_citedness,all,aging,Polymer aging,400,43,4,10.7500,1.0000,10.8,1.0
-openalex_2yr_mean_citedness,all,catalytic,Chemical recycling,308,112,61,36.3636,19.8052,36.4,19.8
-openalex_2yr_mean_citedness,all,battery,Battery aging,264,187,155,70.8333,58.7121,70.8,58.7
-openalex_2yr_mean_citedness,excluding_PDS,aging,Polymer aging,263,43,4,16.3498,1.5209,16.3,1.5
-openalex_2yr_mean_citedness,excluding_PDS,catalytic,Chemical recycling,223,112,61,50.2242,27.3543,50.2,27.4
-openalex_2yr_mean_citedness,excluding_PDS,battery,Battery aging,264,187,155,70.8333,58.7121,70.8,58.7
-scimago_2025_cites_per_doc_2yr,all,aging,Polymer aging,400,36,4,9.0000,1.0000,9.0,1.0
-scimago_2025_cites_per_doc_2yr,all,catalytic,Chemical recycling,306,109,60,35.6209,19.6078,35.6,19.6
-scimago_2025_cites_per_doc_2yr,all,battery,Battery aging,264,192,156,72.7273,59.0909,72.7,59.1
-scimago_2025_cites_per_doc_2yr,excluding_PDS,aging,Polymer aging,263,36,4,13.6882,1.5209,13.7,1.5
-scimago_2025_cites_per_doc_2yr,excluding_PDS,catalytic,Chemical recycling,221,109,60,49.3213,27.1493,49.3,27.1
-scimago_2025_cites_per_doc_2yr,excluding_PDS,battery,Battery aging,264,192,156,72.7273,59.0909,72.7,59.1
+openalex_2yr_mean_citedness,all,aging,Polymer aging,980,53,7,5.4082,0.7143,5.4,0.7
+openalex_2yr_mean_citedness,all,catalytic,Chemical recycling,968,262,114,27.0661,11.7769,27.1,11.8
+openalex_2yr_mean_citedness,all,battery,Battery aging,92,36,24,39.1304,26.0870,39.1,26.1
+scimago_2025_cites_per_doc_2yr,all,aging,Polymer aging,902,42,12,4.6563,1.3304,4.7,1.3
+scimago_2025_cites_per_doc_2yr,all,catalytic,Chemical recycling,894,244,111,27.2931,12.4161,27.3,12.4
+scimago_2025_cites_per_doc_2yr,all,battery,Battery aging,92,35,24,38.0435,26.0870,38.0,26.1
