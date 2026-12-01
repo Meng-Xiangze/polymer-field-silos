@@ -1,0 +1,4 @@
+subset,pair,U,p,A,n1,n2
+with_abstract,Polymer aging vs Chemical recycling,166273.0,5.692578817961879e-28,0.33161085738218227,754,665
+with_abstract,Polymer aging vs Battery aging,14547.5,1.7029446278399326e-17,0.22176743193390042,754,87
+with_abstract,Chemical recycling vs Battery aging,22173.5,0.00039207526622940265,0.3832598738224873,665,87
