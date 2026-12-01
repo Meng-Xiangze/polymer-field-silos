@@ -33,7 +33,7 @@
     }
   },
   "assignment": {
-    "design": "v2 symmetric: OpenAlex title_and_abstract pull 2020-2026, local regex v3, dedup, seeded random sample 20261201 (n=1000, battery all 109)"
+    "design": "v2 symmetric: OpenAlex title_and_abstract retrieval 2020-2026, local three-class filter (data/filter_terms.py), dedup, seeded random sample 20261201 (n=1000 per pool, Battery aging pool used in full, n=93)"
   },
   "counts": {
     "aging": {
