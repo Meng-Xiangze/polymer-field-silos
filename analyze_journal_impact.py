@@ -294,6 +294,8 @@ def describe(vals: np.ndarray) -> dict:
             "max": None,
             "pct_ge_10": None,
             "pct_ge_15": None,
+            "n_ge_10": 0,
+            "n_ge_15": 0,
             "tier_pct": {lab: None for lab, *_ in TIERS},
         }
     q25 = float(np.percentile(vals, 25))
@@ -317,6 +319,8 @@ def describe(vals: np.ndarray) -> dict:
         "max": float(np.max(vals)),
         "pct_ge_10": float(np.mean(vals >= 10) * 100.0),
         "pct_ge_15": float(np.mean(vals >= 15) * 100.0),
+        "n_ge_10": int(np.sum(vals >= 10)),
+        "n_ge_15": int(np.sum(vals >= 15)),
         "tier_pct": tier_pct,
     }
 
@@ -593,6 +597,59 @@ def write_summary_csv(summary: dict) -> None:
         w.writeheader()
         w.writerows(rows)
     print(f"Wrote {path}", flush=True)
+
+
+COMMUNITY_DISPLAY = {
+    "aging": "Polymer aging",
+    "catalytic": "Chemical recycling",
+    "battery": "Battery aging",
+}
+
+
+def write_tier_shares_csv(summary: dict) -> None:
+    """OpenAlex and SCImago cumulative shares in journals with 2yr citedness ≥10 and ≥15."""
+    path = OUT / "journal_impact_tier_shares.csv"
+    fields = [
+        "metric",
+        "scope",
+        "field",
+        "community",
+        "n_with_metric",
+        "n_ge_10",
+        "n_ge_15",
+        "pct_ge_10",
+        "pct_ge_15",
+        "pct_ge_10_1dp",
+        "pct_ge_15_1dp",
+    ]
+    metric_map = [
+        ("openalex_2yr_mean_citedness", summary["openalex_2yr"]),
+        ("scimago_2025_cites_per_doc_2yr", summary["scimago_cites_per_doc_2yr_2025"]),
+    ]
+    rows = []
+    for metric_name, block in metric_map:
+        for scope, scope_key in (("all", "all"), ("excluding_PDS", "excluding_PDS")):
+            for f in FIELD_ORDER:
+                d = block[scope_key][f]
+                rows.append({
+                    "metric": metric_name,
+                    "scope": scope,
+                    "field": f,
+                    "community": COMMUNITY_DISPLAY[f],
+                    "n_with_metric": d["n"],
+                    "n_ge_10": d.get("n_ge_10", ""),
+                    "n_ge_15": d.get("n_ge_15", ""),
+                    "pct_ge_10": _fmt(d["pct_ge_10"]),
+                    "pct_ge_15": _fmt(d["pct_ge_15"]),
+                    "pct_ge_10_1dp": f"{d['pct_ge_10']:.1f}",
+                    "pct_ge_15_1dp": f"{d['pct_ge_15']:.1f}",
+                })
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Wrote {path}", flush=True)
+
 
 
 def _fmt(v, nd=4) -> str:
@@ -1894,7 +1951,11 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     # Panel a is a broken y-axis (ax_bot + ax_top); panel b is one full-height
     # axis. Both panels share the same figure y0 and the same top (y0 + h) so
     # the x-axis baselines and the title baseline can be locked together.
-    y0, h = 0.175, 0.69
+    # Slightly shorter axes than before so two cumulative-share label
+    # rows can sit above panel b without colliding with the shared titles.
+    # Titles stay at a fixed figure-y so panels a and b remain dead-level.
+    y0, h = 0.175, 0.645
+    title_y = 0.965
     gap = 0.018
     h_top = 0.145
     h_bot = h - h_top - gap
@@ -2000,8 +2061,8 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
     # Titles are placed in figure coordinates at one shared y, not in
     # axes coordinates. y=1.22 on the short broken-axis ax_top is far
     # below the same axes-fraction on the full-height ax_b.
-    # Clear the panel-b ≥15% callouts (top ≈ figure y 0.923).
-    title_y = y0 + h + 0.100
+    # Titles share one fixed figure-y (set above with the axes), leaving
+    # room for two cumulative-share label rows above panel b.
     title_kw = dict(ha="left", va="bottom", fontsize=9, fontweight="bold",
                     color="#1a1a1a")
     fig.text(left_a - 0.048, title_y, f"a  {t_a}", **title_kw)
@@ -2034,7 +2095,12 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         ("battery", "all", pos_b["battery_all"]),
     ]
     width = 0.36
-    pct_y = 100.8
+    # Two stacked label rows above every bar, each on its own baseline:
+    # lower row = ≥15 (the top segment), upper row = ≥10 (cumulative).
+    pct_y_15 = 103.2
+    pct_y_10 = 111.0
+    ge10_labs = "≥10" if english else "≥10"
+    ge15_labs = "≥15" if english else "≥15"
     for field, scope, x in bar_specs:
         d = describe(oa[field][scope])
         bottom = 0.0
@@ -2050,14 +2116,19 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
                 linewidth=0.4,
                 zorder=2,
             )
-            if lab == "≥15" and hgt >= 0.5:
-                ax_b.text(
-                    x, pct_y, f"{hgt:.1f}%",
-                    ha="center", va="bottom", fontsize=6.6,
-                    color="#1a1a1a", fontweight="bold",
-                    clip_on=False, zorder=3,
-                )
             bottom += hgt
+        ax_b.text(
+            x, pct_y_15, f"{d['pct_ge_15']:.1f}%",
+            ha="center", va="bottom", fontsize=6.4,
+            color="#1a1a1a", fontweight="bold",
+            clip_on=False, zorder=3,
+        )
+        ax_b.text(
+            x, pct_y_10, f"{d['pct_ge_10']:.1f}%",
+            ha="center", va="bottom", fontsize=6.4,
+            color="#1a1a1a", fontweight="bold",
+            clip_on=False, zorder=3,
+        )
 
     ax_b.set_xticks(
         [pos_b["aging_all"], pos_b["aging_excl"], pos_b["catalytic_all"], pos_b["catalytic_excl"], pos_b["battery_all"]]
@@ -2077,6 +2148,16 @@ def plot_impact(papers: list[dict], summary: dict, out_path: Path, english: bool
         fig.text(_fig_x(ax_b, xmid), group_label_y, field_labs[field], **group_kw)
     ax_b.set_ylabel(ylab_b, fontsize=9)
     ax_b.set_ylim(0, 100)
+    def _fig_y(ax, ydata: float) -> float:
+        y0_, y1_ = ax.get_ylim()
+        pos = ax.get_position()
+        return pos.y0 + (ydata - y0_) / (y1_ - y0_) * pos.height
+    key_kw = dict(ha="right", va="bottom", fontsize=6.2, fontweight="bold",
+                  color="#1a1a1a")
+    # Row keys sit in the left margin, on the same baselines as the percentages.
+    # ylim must already be (0, 100), or these figure-y values land on the axis.
+    fig.text(_fig_x(ax_b, -0.42), _fig_y(ax_b, pct_y_10), ge10_labs, **key_kw)
+    fig.text(_fig_x(ax_b, -0.42), _fig_y(ax_b, pct_y_15), ge15_labs, **key_kw)
     ax_b.grid(axis="y", color="#E6E6E6", linewidth=0.5, zorder=0)
     ax_b.set_axisbelow(True)
     thin_spines(ax_b)
@@ -2526,6 +2607,7 @@ def main(argv: list[str] | None = None) -> int:
     write_journal_csv(jrows)
     summary = build_summary(papers)
     write_summary_csv(summary)
+    write_tier_shares_csv(summary)
     robust, robust_rows = robustness_checks(papers)
     joint, joint_rows = joint_bootstrap(papers)
     robust["joint_cluster_bootstrap"] = joint
